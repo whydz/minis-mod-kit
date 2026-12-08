@@ -1,0 +1,19 @@
+name: _macos_probe
+on:
+  workflow_dispatch:
+jobs:
+  probe15:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers && xcodebuild -version
+  probe14:
+    runs-on: macos-14
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers && xcodebuild -version
+  probelatest:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers && xcodebuild -version
