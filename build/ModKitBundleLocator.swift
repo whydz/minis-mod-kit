@@ -55,12 +55,4 @@ public enum ModKitBundleLocator {
         }
         return found
     }
-
-    /// 列出包内 ReverseBin 目录（诊断用）
-    public static func describeSearch() -> String {
-        let names = ["opainject", "ldid", "FuckEngine.dylib"]
-        return names
-            .map { "\($0): \(locate($0) ?? "未找到")" }
-            .joined(separator: "\n")
-    }
 }
