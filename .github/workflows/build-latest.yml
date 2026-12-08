@@ -8,8 +8,11 @@ on:
         required: true
 permissions:
   contents: read
+# 每个 run 独立分桶：允许并行排队，任一抢到 macOS 运行器即可开跑。
+# 早前用 group: integrated-ipa-${{ github.ref }}，新 pending 会取消旧 pending，
+# 导致反复 dispatch 时每次排队都活不过 15 分钟的分配窗口。
 concurrency:
-  group: integrated-ipa-${{ github.ref }}
+  group: integrated-ipa-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   reverse-tools:
@@ -146,6 +149,51 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild -project upstream/src/ios/Minis.xcodeproj -scheme Minis -configuration Release -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' build 2>&1 | tee logs/xcodebuild.log
+      - name: Stage reverse runtime into app bundle
+        run: |
+          # Xcode 同步组对无扩展名二进制/资源的落盘位置不确定，这里直接把运行时的
+          # 二进制与 Hook 模板再写一份进最终 .app，等价于最可靠的落点。
+          set -euo pipefail
+          mkdir -p logs
+          app=$(find dd/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' -print -quit)
+          test -n "$app"
+          echo "app=$app" | tee logs/bundle-stage.log
+          mkdir -p "$app/ReverseBin"
+          staged=0
+          for bin in opainject ldid decrypt_helper.dylib AVCodec.dylib ct_bypass \
+                     libcrypto.3.dylib libiosexec.1.dylib libxar.1.dylib \
+                     insert_dylib optool install_name_tool trollstorehelper; do
+            if test -f "kit/shared/bin/$bin"; then
+              cp "kit/shared/bin/$bin" "$app/ReverseBin/$bin"
+              chmod 755 "$app/ReverseBin/$bin"
+              staged=$((staged + 1))
+              echo "staged ReverseBin/$bin" | tee -a logs/bundle-stage.log
+            else
+              echo "missing kit/shared/bin/$bin" | tee -a logs/bundle-stage.log
+              exit 1
+            fi
+          done
+          cp "$app/ReverseBin/opainject" "$app/opainject"
+          cp "$app/ReverseBin/ldid" "$app/ldid"
+          echo "staged $staged binaries" | tee -a logs/bundle-stage.log
+          if test -f "$app/ReverseBin/FuckEngine.dylib"; then
+            echo "FuckEngine.dylib already staged by integration" | tee -a logs/bundle-stage.log
+          else
+            SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+            xcrun -sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 \
+              -dynamiclib -fobjc-arc -Os -isysroot "$SDK" -framework Foundation \
+              -install_name @rpath/FuckEngine.dylib \
+              -o "$app/ReverseBin/FuckEngine.dylib" \
+              kit/features/04-hook-compiler/src/Engine/FuckEngine.m \
+              kit/features/04-hook-compiler/src/Engine/FuckEngineStub.m \
+              2>&1 | tee -a logs/bundle-stage.log
+          fi
+          xcrun --sdk iphoneos llvm-objdump --macho -h "$app/ReverseBin/FuckEngine.dylib" \
+            | tee -a logs/bundle-stage.log | grep -q __fuckeng_hk \
+            || { echo "FuckEngine.dylib 缺 __fuckeng_hk" >> logs/bundle-stage.log; exit 1; }
+          "./$app/ReverseBin/ldid" -S "$app/ReverseBin/FuckEngine.dylib" \
+            2>&1 | tee -a logs/bundle-stage.log || true
+          ls -lh "$app/ReverseBin/" | tee -a logs/bundle-stage.log
       - name: Package unsigned IPA and integrated source
         run: |
           set -euo pipefail
