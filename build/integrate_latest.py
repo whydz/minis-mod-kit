@@ -21,7 +21,8 @@ assert 'PBXFileSystemSynchronizedRootGroup' in pbx and 'AA0838CB2F3CA8A900049557
 dest=ios/'iSH/Terminal/ModKit';dest.mkdir(parents=True,exist_ok=True)
 for f in dest.glob('*.swift'):f.unlink()
 for i,(file,s) in enumerate(texts.items()):(dest/(str(i)+'_'+pathlib.Path(file).name)).write_text(convert(s))
-(dest/'ModKitIntegration.swift').write_text((k/'build/ModKitIntegration.swift').read_text())
+mi=dest/'ModKitIntegration.swift'
+mi.write_text((k/'build/ModKitIntegration.swift').read_text())
 def patch(rel,old,new):
  f=ios/rel;s=f.read_text()
  if new in s:return
@@ -71,8 +72,36 @@ else:
  else:
   print('WARN: persona label anchor mismatch, skip', flush=True)
 
+# 08 反检测脚本：设置入口（名称对齐 GitHub features/08-stealth-js）
+t=mi.read_text()
+if 'ModKitStealthSettingsView' not in t:
+ anchor='            NavigationLink("思维注入") { ModKitPersonaView() }'
+ if t.count(anchor)==1:
+  t=t.replace(anchor, anchor+'\n            NavigationLink("反检测脚本") { ModKitStealthSettingsView() }')
+  t+='''
+
+@MainActor struct ModKitStealthSettingsView: View {
+    @AppStorage("reverse.stealth.enabled") private var enabled = true
+    @AppStorage("reverse.stealth.seed") private var seed = 20260101
+    var body: some View {
+        Form {
+            Toggle("启用反检测脚本", isOn: $enabled)
+            Stepper(value: $seed, in: 1...99999999) { Text("指纹种子 \\(seed)") }
+            Section {
+                Text("注入到内置浏览器：canvas / WebGL / AudioContext / WebRTC / permissions / chrome 缺失。固定种子使同一站点噪点稳定，避免会话间指纹漂移。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }.navigationTitle("反检测脚本")
+    }
+}
+'''
+  mi.write_text(t)
+  print('stealth settings wired', flush=True)
+ else:
+  print('WARN: stealth settings anchor mismatch', flush=True)
+
 subprocess.run([sys.executable,str(k/'build/fix_app_group_crash.py'),str(u)],check=True)
 subprocess.run([sys.executable,str(k/'build/complete_feature_hooks.py'),'--upstream',str(u),'--repo',str(k)],check=True)
-# 01/04/06/08/09/12/13：补运行时 + 逐字编入抓包/反检测/中转站 + 暂存二进制
+# 01/04/06/08/09/12/13：补运行时 + 逐字编入抓包/反检测脚本/中转站 + 暂存二进制
 subprocess.run([sys.executable,str(k/'build/install_reverse_runtime.py'),'--upstream',str(u),'--repo',str(k)],check=True)
 print(json.dumps({'modules':modules,'files':len(list(dest.glob('*.swift'))),'request_sites':s.count(newcall),'upstream_policy':'preserved'},indent=2))
