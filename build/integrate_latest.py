@@ -38,7 +38,7 @@ new='''        switch tu.name {
             guard ModKitRuntime.terminal.allowAIShell else { toolOutput = "AI 终端调用已关闭"; toolSuccess = false; break }'''
 patch('Agent/Chat/AIChatViewModel+ConcurrentTools.swift',old,new)
 f=ios/'Agent/Chat/AIChatViewModel+AgentLoop.swift';s=f.read_text()
-newcall='systemPrompt: ModKitRuntime.inject(userSystemPrompt, model: activeModel.id),'
+newcall='systemPrompt: ModKitRuntime.inject(userSystemPrompt, model: activeModel.id, target: ModKitRuntime.personaTarget(entryId: activeEntryId, groupId: activeGroupId)),'
 if newcall not in s:
  needle='systemPrompt: userSystemPrompt,'
  if s.count(needle)!=7:raise RuntimeError(f'Expected 7 request injection sites, found {s.count(needle)}')
@@ -52,4 +52,6 @@ s=s[:start]+'''    func resolvedContextWindow(for model: LLMModel) -> (window: I
 patch('Agent/Chat/AIChatViewModel+Compaction.swift','    func checkContextBeforeSend(site: String = "pre-send") -> ContextPolicy.CheckResult {','    func checkContextBeforeSend(site: String = "pre-send") -> ContextPolicy.CheckResult {\n        if !ModKitRuntime.context.resolve(modelWindow:0,session:sessionId).autoCompactEnabled { return .ok }')
 subprocess.run([sys.executable,str(k/'build/fix_app_group_crash.py'),str(u)],check=True)
 subprocess.run([sys.executable,str(k/'build/complete_feature_hooks.py'),'--upstream',str(u),'--repo',str(k)],check=True)
+# 01/04/06/08/12/13：补运行时 + 逐字编入抓包与反检测 + 暂存二进制
+subprocess.run([sys.executable,str(k/'build/install_reverse_runtime.py'),'--upstream',str(u),'--repo',str(k)],check=True)
 print(json.dumps({'modules':modules,'files':len(list(dest.glob('*.swift'))),'request_sites':s.count(newcall),'upstream_policy':'preserved'},indent=2))
