@@ -52,8 +52,8 @@ s=s[:start]+'''    func resolvedContextWindow(for model: LLMModel) -> (window: I
 '''+s[end:];f.write_text(s)
 patch('Agent/Chat/AIChatViewModel+Compaction.swift','    func checkContextBeforeSend(site: String = "pre-send") -> ContextPolicy.CheckResult {','    func checkContextBeforeSend(site: String = "pre-send") -> ContextPolicy.CheckResult {\n        if !ModKitRuntime.context.resolve(modelWindow:0,session:sessionId).autoCompactEnabled { return .ok }')
 
-# 07 UI：把「已启用 · 范围待匹配」改成显示当前启用的清单名
-pv=sorted(dest.glob('*07_PersonaViews.swift'))
+# 07 UI：改成显示当前启用的清单名（文件名不带模块号，用通配取）
+pv=sorted(dest.glob('*PersonaViews.swift'))
 if not pv:
  print('WARN: PersonaViews copy not found, skip label patch', flush=True)
 else:
@@ -100,8 +100,21 @@ if 'ModKitStealthSettingsView' not in t:
  else:
   print('WARN: stealth settings anchor mismatch', flush=True)
 
-subprocess.run([sys.executable,str(k/'build/fix_app_group_crash.py'),str(u)],check=True)
-subprocess.run([sys.executable,str(k/'build/complete_feature_hooks.py'),'--upstream',str(u),'--repo',str(k)],check=True)
-# 01/04/06/08/09/12/13：补运行时 + 逐字编入抓包/反检测脚本/中转站 + 暂存二进制
-subprocess.run([sys.executable,str(k/'build/install_reverse_runtime.py'),'--upstream',str(u),'--repo',str(k)],check=True)
+
+def run_step(name, argv):
+    sys.stdout.flush()
+    r=subprocess.run(argv, capture_output=True, text=True)
+    if r.stdout: print(r.stdout, flush=True)
+    if r.returncode!=0:
+        print('::error::STEP=%s exit=%s' % (name, r.returncode), flush=True)
+        for line in (r.stderr or '').splitlines()[-30:]:
+            print('::error::[%s] %s' % (name, line.replace('%','%25')), flush=True)
+        raise SystemExit(1)
+    if r.stderr: print(r.stderr, flush=True)
+    print('STEP=%s ok' % name, flush=True)
+
+
+run_step('fix_app_group_crash', [sys.executable, str(k/'build/fix_app_group_crash.py'), str(u)])
+run_step('complete_feature_hooks', [sys.executable, str(k/'build/complete_feature_hooks.py'), '--upstream', str(u), '--repo', str(k)])
+run_step('install_reverse_runtime', [sys.executable, str(k/'build/install_reverse_runtime.py'), '--upstream', str(u), '--repo', str(k)])
 print(json.dumps({'modules':modules,'files':len(list(dest.glob('*.swift'))),'request_sites':s.count(newcall),'upstream_policy':'preserved'},indent=2))
