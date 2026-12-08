@@ -38,7 +38,7 @@ jobs:
           retention-days: 3
   build:
     needs: reverse-tools
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 300
     defaults:
       run:
