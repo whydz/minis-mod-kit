@@ -8,7 +8,7 @@ on:
         required: true
 permissions:
   contents: read
-# 每个 run 独立分桶：允许并行排队，任一抢到 macOS 运行器即可开跑。
+# 每个 run 独立分桶，允许并行排队。
 concurrency:
   group: integrated-ipa-${{ github.run_id }}
   cancel-in-progress: false
@@ -39,14 +39,8 @@ jobs:
           retention-days: 3
   build:
     needs: reverse-tools
-    # GitHub 的限流注解只针对 macOS arm64；x64 池独立，同时挂两个池提高命中率。
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - macos-15
-          - macos-15-intel
-    runs-on: ${{ matrix.os }}
+    # arm64 池实测 15 分钟内零分配，只挂 intel 池（实测 2 分钟内出机）。
+    runs-on: macos-15-intel
     timeout-minutes: 300
     defaults:
       run:
@@ -77,8 +71,16 @@ jobs:
           cp upstream/src/ios/Configs/ProviderCustomization.xcconfig.example upstream/src/ios/Configs/ProviderCustomization.xcconfig
       - name: Integration preflight
         run: |
-          set -euo pipefail
-          python3 kit/build/integrate_latest.py --upstream upstream --repo kit 2>&1 | tee logs/integration.log
+          set -uo pipefail
+          rc=0
+          python3 kit/build/integrate_latest.py --upstream upstream --repo kit 2>&1 | tee logs/integration.log || rc=${PIPESTATUS[0]}
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::integrate_latest.py exit=$rc"
+            tail -n 40 logs/integration.log | sed 's/%/%25/g; s/\r//g' | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit 1
+          fi
           git -C upstream diff --stat | tee logs/patch-stat.txt
           git -C upstream diff > logs/upstream.patch
       - name: Compile reconstructed packages
@@ -208,12 +210,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: integration-logs-${{ github.run_number }}-${{ matrix.os }}
+          name: integration-logs-${{ github.run_number }}
           path: logs
           retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
-          name: OpenMinis-integrated-unsigned-${{ matrix.os }}
+          name: OpenMinis-integrated-unsigned
           path: |
             out/OpenMinis-integrated-unsigned.ipa
             out/SHA256SUMS
