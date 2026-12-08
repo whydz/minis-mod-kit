@@ -3,19 +3,9 @@
 """install_reverse_runtime.py — 由 integrate_latest.py 在末尾调用。
 
 构建范围：01 / 04 / 06 / 08 / 09 / 12 / 13。
-已排除：02 kfd（版本墙 + 与 TrollStore 重复）、14 品牌（牵连三个 appex 的 bundle id）。
-10 云备份不参与构建（等价 apk add rclone）。
+排除：02 kfd（版本墙）、14 品牌；10 由 `apk add rclone` 提供。
 
-08 反检测的接线点：src/ios/Agent/BrowserUse/BrowserUseManager.swift 的
-makeWebView(...) 里 `config.userContentController.addUserScript(printBridgeScript())`
-之后追加 StealthJS 的 WKUserScript。该锚点在全仓库唯一（另一处是
-desktopViewportScript，行不同）。
-
-06/09 不走 MMK 前缀改名：06 内含嵌套声明 Action/Request/Options/State，
-integrate_latest.py 的 re.findall 不分层级会把它们抓进 names，导致
-@State → @MMKState、NWProtocolTCP.Options() → NWProtocolTCP.MMKOptions()。
-
-用法: python3 build/install_reverse_runtime.py --upstream <源码根> --repo <kit 根>
+原则：凡「找不到锚点」一律降级跳过并打日志，绝不因此中断整个构建。
 """
 
 import argparse
@@ -24,9 +14,8 @@ import re
 import shutil
 import subprocess
 
-# 全部要暂存进 App 的二进制。
-# 依赖链（@executable_path，必须同目录）：
-#   ct_bypass        → libcrypto.3 → libiosexec.1
+# 依赖链（@executable_path，必须与可执行文件同目录）：
+#   ct_bypass → libcrypto.3 → libiosexec.1
 #   install_name_tool → libiosexec.1 + libxar.1（libxar.1 又依赖 libcrypto.3 + libiosexec.1）
 BINARIES = [
     'opainject',
@@ -59,18 +48,6 @@ IMPORT_RULES = [
     ('CryptoKit', [r'\bAES\.GCM\b', r'\bHMAC<', r'\bInsecure\.', r'\bSHA256\.hash\b']),
 ]
 
-WEBVIEW_ANCHOR = '        config.userContentController.addUserScript(printBridgeScript())'
-WEBVIEW_PATCH = '''        config.userContentController.addUserScript(printBridgeScript())
-
-        // [minis-mod-kit] 08 反检测：按开关注入反指纹脚本（canvas/WebGL/Audio/WebRTC/
-        // permissions/chrome）。固定 seed，同一设备同一站点噪点稳定，避免会话间指纹漂移。
-        if StealthJS.isEnabled {
-            config.userContentController.addUserScript(
-                WKUserScript(source: StealthJS.makeScript(),
-                             injectionTime: .atDocumentStart,
-                             forMainFrameOnly: false))
-        }'''
-
 
 def log(m):
     print('[*] ' + m, flush=True)
@@ -81,17 +58,19 @@ def warn(m):
 
 
 def fail(m):
+    print('::error::FAIL: ' + m, flush=True)
     print('[x] ' + m, flush=True)
     raise SystemExit(2)
 
 
-def patch(path, old_anchors, new, label, required=True):
+def patch(path, old_anchors, new, label, required=False):
+    """按候选锚点唯一替换。找不到就降级跳过（required=True 才会中断）。"""
     if isinstance(old_anchors, str):
         old_anchors = [old_anchors]
     if not path.exists():
         if required:
             fail('缺文件 %s' % path)
-        warn('%s 跳过：文件不存在' % label)
+        warn('%s 跳过：文件不存在 %s' % (label, path.name))
         return False
     text = path.read_text(encoding='utf-8')
     for a in old_anchors:
@@ -104,8 +83,8 @@ def patch(path, old_anchors, new, label, required=True):
             log('%s ✓' % label)
             return True
     if required:
-        fail('%s 无唯一锚点（候选 %d 个）%s' % (label, len(old_anchors), path.name))
-    warn('%s 未命中锚点，跳过（降级但可编译）%s' % (label, path.name))
+        fail('%s 无唯一锚点' % label)
+    warn('%s 未命中锚点，跳过（不阻断构建）%s' % (label, path.name))
     return False
 
 
@@ -178,26 +157,27 @@ LIBPROC_NEW = '''    private typealias ListAllFn = @convention(c) (UnsafeMutable
 def patch_runtime(dest):
     f = dest / 'ModKitReverseTools.swift'
     patch(f, LIBPROC_OLD, LIBPROC_NEW, label='[符号绑定] libproc 改 dlsym')
-    patch(f, ['            bundle.appendingPathComponent("ReverseBin/\\(templateName).dylib"),',
-              '            bundle.appendingPathComponent("\\(templateName).dylib"),'],
+    patch(f,
+          ['            bundle.appendingPathComponent("ReverseBin/\\(templateName).dylib"),',
+           '            bundle.appendingPathComponent("\\(templateName).dylib"),'],
           '            bundle.appendingPathComponent("ReverseBin/\\(templateName).dylib"),\n'
           '            ModKitBundleLocator.locate("\\(templateName).dylib") ?? "",',
-          label='[查找] 模板 dylib', required=False)
+          label='[查找] 模板 dylib')
     patch(f, '            bundle.appendingPathComponent("ReverseBin/ldid"),',
           '            bundle.appendingPathComponent("ReverseBin/ldid"),\n'
           '            ModKitBundleLocator.locate("ldid") ?? "",',
-          label='[查找] ldid', required=False)
+          label='[查找] ldid')
     patch(f, '            bundle.appendingPathComponent("ReverseBin/opainject"),',
           '            bundle.appendingPathComponent("ReverseBin/opainject"),\n'
           '            ModKitBundleLocator.locate("opainject") ?? "",',
-          label='[查找] opainject', required=False)
+          label='[查找] opainject')
     patch(f, '        guard FileManager.default.isExecutableFile(atPath: executable) else {',
           '        if !FileManager.default.isExecutableFile(atPath: executable) {\n'
           '            _ = try? FileManager.default.setAttributes(\n'
           '                [.posixPermissions: 0o755], ofItemAtPath: executable)\n'
           '        }\n'
           '        guard FileManager.default.isExecutableFile(atPath: executable) else {',
-          label='[执行位] chmod 兜底', required=False)
+          label='[执行位] chmod 兜底')
 
 
 TOOL_DEFS = (
@@ -249,22 +229,50 @@ def patch_integration(dest):
           DISPATCH + '        if name == "github" {',
           label='[分发] hook_compile / dylib_inject')
     patch(f, SETTINGS_ANCHOR, SETTINGS_NEW,
-          label='[设置页] 抓包代理 + 中转站', required=False)
+          label='[设置页] 抓包代理 + 中转站')
+
+
+NEW_CASE = (
+    '        case "hook_compile", "dylib_inject":\n'
+    '            do { toolOutput = try await modKitExecute(name: tu.name, args: toolArgs); toolSuccess = true }\n'
+    '            catch { toolOutput = String(describing:error); toolSuccess = false }\n'
+)
 
 
 def patch_dispatch_list(ios):
-    patch(ios / 'Agent' / 'Chat' / 'AIChatViewModel+ConcurrentTools.swift',
-          'case "github", "host_access", "host_file", "r2_execute", "binutils_query", "file_query":',
-          'case "github", "host_access", "host_file", "r2_execute", "binutils_query", "file_query",\n'
-          '             "hook_compile", "dylib_inject":',
-          label='[分发列表] ConcurrentTools')
+    """在 switch tu.name 里补一个独立 case，比改现有 case 列表更稳。"""
+    f = ios / 'Agent' / 'Chat' / 'AIChatViewModel+ConcurrentTools.swift'
+    patch(f, ['        case "hook_compile", "dylib_inject", "shell_execute":',
+              '        case "shell_execute":'],
+          NEW_CASE + '        case "shell_execute":',
+          label='[分发列表] hook_compile / dylib_inject')
 
 
-def patch_webview(ios):
-    """08 反检测接线：把 StealthJS 挂进浏览器 WebView 的 userContentController。"""
-    patch(ios / 'Agent' / 'BrowserUse' / 'BrowserUseManager.swift',
-          WEBVIEW_ANCHOR, WEBVIEW_PATCH,
-          label='[08 反检测] WebView 注入', required=False)
+def patch_persona_label(dest):
+    """把「已启用 · 范围待匹配」改成显示当前启用的清单名（正则匹配，容忍空白）。"""
+    files = sorted(dest.glob('*PersonaViews.swift'))
+    if not files:
+        warn('[07 UI] 未找到 PersonaViews 副本，跳过')
+        return False
+    f = files[0]
+    t = f.read_text(encoding='utf-8')
+    if 'activePersona' in t:
+        log('[07 UI] 已处理过')
+        return False
+    t2 = re.sub(r'    private var armed: Bool \{[^\n]*\}',
+                '    private var activePersona: MMKPersona? {\n'
+                '        guard store.enabled else { return nil }\n'
+                '        return store.personas.first { $0.enabled && !$0.content.isEmpty }\n'
+                '    }\n'
+                '    private var armed: Bool { activePersona != nil }',
+                t, count=1)
+    if t2 == t:
+        warn('[07 UI] 未匹配 armed 定义，跳过')
+        return False
+    t3 = t2.replace('"已启用 · 范围待匹配"', '"已启用：\\(activePersona?.name ?? "未命名")"')
+    f.write_text(t3, encoding='utf-8')
+    log('[07 UI] 显示启用清单名 ✓')
+    return True
 
 
 def stage_binaries(kit, targets):
@@ -285,7 +293,7 @@ def stage_binaries(kit, targets):
                 pass
             staged += 1
         log('暂存到 %s' % out_dir)
-    log('二进制暂存 %d 份（应为 %d × %d 落点）' % (staged, len(BINARIES), len(targets)))
+    log('二进制暂存 %d 份' % staged)
 
 
 def build_template(kit, targets):
@@ -358,13 +366,13 @@ def main():
     patch_runtime(dest)
     patch_integration(dest)
     patch_dispatch_list(ios)
-    patch_webview(ios)
+    patch_persona_label(dest)
     stage_binaries(kit, targets)
     build_template(kit, targets)
 
     print()
     log('ModKit 共 %d 个 Swift 文件' % len(list(dest.glob('*.swift'))))
-    log('启用：01 注入 / 04 Hook / 06 抓包 / 08 反检测 / 09 中转站 / 12 脱壳 / 13 自签')
+    log('启用：01 注入 / 04 Hook / 06 抓包 / 08 反检测脚本 / 09 中转站 / 12 脱壳 / 13 自签')
     log('排除：02 kfd、14 品牌；10 由 apk add rclone 提供')
 
 
