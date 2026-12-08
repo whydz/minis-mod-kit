@@ -1,0 +1,28 @@
+name: _p2
+on:
+  workflow_dispatch:
+jobs:
+  pre:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  heavyNeedsTimeout:
+    needs: pre
+    runs-on: macos-15
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: sw_vers
+  heavyTimeoutOnly:
+    runs-on: macos-15
+    timeout-minutes: 300
+    steps:
+      - run: sw_vers
+  needsOnly:
+    needs: pre
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers
