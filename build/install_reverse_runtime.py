@@ -2,57 +2,56 @@
 # -*- coding: utf-8 -*-
 """install_reverse_runtime.py — 由 integrate_latest.py 在末尾调用。
 
-补入 01 / 04 / 06 / 08 / 09 / 12 / 13（02 kfd 与 14 品牌按需求排除）：
+补入 01 / 04 / 06 / 08 / 09 / 12 / 13（02 kfd 与 14 品牌按需求排除）。
 
-  1. build/ModKitReverseTools.swift   → src/ios/iSH/Terminal/ModKit/
-  2. build/ModKitBundleLocator.swift  → 同上
-  3. ModKitReverseTools.swift         → 查找路径接 locator、可执行位兜底
-  4. ModKitIntegration.swift          → 01/04 工具定义与分发 + 06/09 设置入口
-  5. AIChatViewModel+ConcurrentTools.swift → 分发 case 列表补两个工具名
-  6. features/06、08、09 的 src → 逐字拷入（不加 MMK 前缀）
-  7. shared/bin 二进制                → <ModKit>/ReverseBin/ 与 src/ios/default_mount/ReverseBin/
-  8. 编译 FuckEngine.dylib（64KB __DATA,__fuckeng_hk）→ 同上两处
+处理顺序：
+  1. 拷 build/ModKitReverseTools.swift + ModKitBundleLocator.swift
+  2. 逐字拷 06 / 08 / 09 的 src，并按符号自动补 import（见 ensure_imports）
+  3. 补丁：资源查找接 locator、执行位兜底、libproc 绑定改 dlsym
+  4. 补丁：01/04 工具定义 + 分发；06/09 设置页入口；ConcurrentTools case 列表
+  5. 暂存二进制 + 编译 FuckEngine 模板 dylib
 
-为什么 06 / 08 / 09 不能走 integrate_latest.py 的 MMK 前缀改名：
-  06-mitm-proxy 里有嵌套声明 Action / Request / Options / State，integrate_latest.py 的
-  re.findall 会连嵌套的一起抓进 names，随后全文件替换会命中
+为什么 06/09 不能走 MMK 前缀改名：
+  06 里有嵌套声明 Action / Request / Options / State。integrate_latest.py 的
+  re.findall 不分层级，会把它们抓进 names，随后全文件替换命中
       @State                   → @MMKState
       NWProtocolTCP.Options()  → NWProtocolTCP.MMKOptions()
-  两者都直接编译失败。这三个模块本身自包含，逐字拷贝即可。
+  两者都直接编译失败。三个模块自包含，逐字拷贝即可。
 
-09 的撞名核查（对已装包符号表）：
-  RelayAccount / RelayStore / RelayClient / RelayTokenStore / RelaySettingsView
-  RelayAccountEditor  → 上游全部 0 处
-  RelayError          → 上游仅 1 处，是 Tailscale 的 metricSendPeerRelayError 子串
-  RelayQuota          → 上游 126 处全部是 RelayQuotaAdapter 的子串，不冲突
-  Payload             → 嵌套在 RelayTokenStore 内，不参与顶层命名
+为什么用 dlsym 而不是 @_silgen_name：
+  @_silgen_name 是编译器内部属性，作用在类型内的静态方法上行为未定义；
+  libproc 的 proc_listallpids / proc_pidpath 用 RTLD_DEFAULT 查符号更稳。
 
 用法: python3 build/install_reverse_runtime.py --upstream <源码根> --repo <kit 根>
 """
 
 import argparse
 import pathlib
+import re
 import shutil
 import subprocess
 
-# 02 kfd 与 14 品牌不做，对应二进制不进包
 BINARIES = [
-    'opainject',              # 01 注入器
-    'ldid',                   # 04 签名器
-    'decrypt_helper.dylib',   # 12 脱壳
-    'AVCodec.dylib',          # 12 脱壳
-    'ct_bypass',              # 13 CoreTrust
-    'insert_dylib',           # 13 静态注入
-    'optool',                 # 13 静态注入
-    'install_name_tool',      # 13 改 install_name
-    'trollstorehelper',       # 13 应用内装包
+    'opainject', 'ldid',
+    'decrypt_helper.dylib', 'AVCodec.dylib',
+    'ct_bypass', 'insert_dylib', 'optool', 'install_name_tool', 'trollstorehelper',
 ]
 
-# 逐字拷贝，不加 MMK 前缀（原因见文件头）
 VERBATIM_MODULES = [
     ('06-mitm-proxy', 'src'),
     ('08-stealth-js', 'src'),
     ('09-relay-quota', 'src'),
+]
+
+# 符号 -> 需要 import 的模块。自动补齐，避免"漏 import"型编译失败。
+IMPORT_RULES = [
+    ('Combine', [r'\bObservableObject\b', r'@Published\b', r'\bPassThroughSubject\b',
+                 r'\bCurrentValueSubject\b', r'\bAnyCancellable\b']),
+    ('Security', [r'\bSecItem\w+', r'\bkSec\w+', r'\bSecCertificate\w*', r'\bSecTrust\w*',
+                  r'\bSecKey\w*', r'\bsec_protocol_\w+']),
+    ('Network', [r'\bNWListener\b', r'\bNWConnection\b', r'\bNWParameters\b',
+                 r'\bNWProtocol\w+', r'\bNWEndpoint\b']),
+    ('CryptoKit', [r'\bAES\.GCM\b', r'\bHMAC<\b', r'\bInsecure\.', r'\bSHA256\.hash\b']),
 ]
 
 
@@ -70,7 +69,6 @@ def fail(msg):
 
 
 def patch(path, old_anchors, new, label, required=True):
-    """按候选锚点列表依次尝试唯一替换。已改过则跳过。"""
     if isinstance(old_anchors, str):
         old_anchors = [old_anchors]
     if not path.exists():
@@ -78,7 +76,6 @@ def patch(path, old_anchors, new, label, required=True):
             fail('缺文件 %s' % path)
         warn('%s 跳过：文件不存在 %s' % (label, path))
         return False
-
     text = path.read_text(encoding='utf-8')
     for anchor in old_anchors:
         if new in text and anchor not in text:
@@ -92,8 +89,32 @@ def patch(path, old_anchors, new, label, required=True):
     if required:
         fail('%s 找不到唯一锚点（候选 %d 个），需人工确认 %s'
              % (label, len(old_anchors), path.name))
-    warn('%s 未命中锚点，跳过（功能降级但可编译）' % label)
+    warn('%s 未命中锚点，跳过（降级但可编译）' % label)
     return False
+
+
+# ---------------------------------------------------------------- import 补齐
+
+def ensure_imports(path):
+    """按代码里实际出现的符号补 import，返回补了哪些。"""
+    src = path.read_text(encoding='utf-8')
+    imports = set(re.findall(r'^import\s+(\w+)', src, re.M))
+    body = re.sub(r'//[^\n]*', '', src)
+    body = re.sub(r'/\*[\s\S]*?\*/', '', body)
+    body = re.sub(r'"(?:\\.|[^"\\])*"', '""', body)
+
+    needed = []
+    for module, pats in IMPORT_RULES:
+        if module in imports:
+            continue
+        if any(re.search(p, body) for p in pats):
+            needed.append(module)
+    if not needed:
+        return []
+
+    lines = ['import %s\n' % m for m in needed]
+    path.write_text(''.join(lines) + src, encoding='utf-8')
+    return needed
 
 
 # ---------------------------------------------------------------- 拷源码
@@ -108,7 +129,7 @@ def copy_sources(kit, dest):
 
 
 def copy_verbatim(kit, dest):
-    total = 0
+    total, fixed = 0, 0
     for module, sub in VERBATIM_MODULES:
         root = kit / 'features' / module / sub
         if not root.exists():
@@ -118,14 +139,45 @@ def copy_verbatim(kit, dest):
             target = dest / ('v%02d_%s_%s' % (i, module.split('-')[0], swift.name))
             target.write_text(swift.read_text(encoding='utf-8'), encoding='utf-8')
             total += 1
-            log('逐字拷入 %s' % target.name)
-    log('06/08/09 共 %d 个文件（未加 MMK 前缀）' % total)
+            added = ensure_imports(target)
+            if added:
+                fixed += 1
+                log('补 import %s → %s' % (','.join(added), target.name))
+    log('06/08/09 共 %d 个文件，其中 %d 个补了 import' % (total, fixed))
 
 
 # ---------------------------------------------------------------- 打补丁
 
+LIBPROC_OLD = '''    @_silgen_name("proc_listallpids")
+    private static func proc_listallpids(_ buffer: UnsafeMutableRawPointer?, _ buffersize: Int32) -> Int32
+
+    @_silgen_name("proc_pidpath")
+    private static func proc_pidpath(_ pid: Int32, _ buffer: UnsafeMutableRawPointer?, _ buffersize: UInt32) -> Int32'''
+
+LIBPROC_NEW = '''    private typealias ListAllFn = @convention(c) (UnsafeMutableRawPointer?, Int32) -> Int32
+    private typealias PidPathFn = @convention(c) (Int32, UnsafeMutableRawPointer?, UInt32) -> Int32
+
+    private static let rtldDefault = UnsafeMutableRawPointer(bitPattern: -2)
+
+    private static let proc_listallpids: ListAllFn = {
+        guard let sym = dlsym(rtldDefault, "proc_listallpids") else {
+            return { _, _ in -1 }
+        }
+        return unsafeBitCast(sym, to: ListAllFn.self)
+    }()
+
+    private static let proc_pidpath: PidPathFn = {
+        guard let sym = dlsym(rtldDefault, "proc_pidpath") else {
+            return { _, _, _ in -1 }
+        }
+        return unsafeBitCast(sym, to: PidPathFn.self)
+    }()'''
+
+
 def patch_runtime(dest):
     f = dest / 'ModKitReverseTools.swift'
+
+    patch(f, LIBPROC_OLD, LIBPROC_NEW, label='[符号绑定] libproc 改 dlsym')
 
     patch(f,
           ['            bundle.appendingPathComponent("ReverseBin/\\(templateName).dylib"),',
@@ -251,7 +303,7 @@ def build_template(kit, targets):
         warn('缺 FuckEngine 源码，跳过模板编译')
         return False
     if shutil.which('xcrun') is None:
-        warn('没有 xcrun（非 macOS），跳过模板编译；hook_compile 会报缺模板')
+        warn('没有 xcrun（非 macOS），跳过模板编译')
         return False
 
     try:
@@ -326,7 +378,7 @@ def main():
     print()
     log('ModKit 目录共 %d 个 Swift 文件' % len(list(dest.glob('*.swift'))))
     log('启用：01 注入 / 04 Hook / 06 抓包 / 08 反检测 / 09 中转站 / 12 脱壳 / 13 自签')
-    log('未启用：02 kfd、14 品牌（按需求排除）；10 由 apk add rclone 提供')
+    log('未启用：02 kfd、14 品牌；10 由 apk add rclone 提供')
 
 
 if __name__ == '__main__':
