@@ -2,17 +2,14 @@
 # -*- coding: utf-8 -*-
 """install_reverse_runtime.py — 由 integrate_latest.py 在末尾调用。
 
-补入 01 / 04 / 06 / 09 / 12 / 13。已排除：02 kfd、08 反检测、14 品牌。
-  - 08 的 StealthJS 无任何调用点（未接 WKUserScript），编入即死代码，故拷贝通道移除。
-  - 06 只做明文 HTTP 与 HTTPS 域名记录；HTTPS 正文解密需自建 CA（BundledCertificateAuthority
-    是桩，certificateChain / identity 直接抛错），见 docs/ACTIVE-FEATURES.md。
+构建范围：01 / 04 / 06 / 08 / 09 / 12 / 13。
+已排除：02 kfd（版本墙 + 与 TrollStore 重复）、14 品牌（牵连三个 appex 的 bundle id）。
+10 云备份不参与构建（等价 apk add rclone）。
 
-顺序：
-  1. 拷 ModKitReverseTools.swift / ModKitBundleLocator.swift
-  2. 逐字拷 06 / 09 的 src，并按符号自动补 import
-  3. 补丁：locator 接入、执行位兜底、libproc 改 dlsym
-  4. 补丁：01/04 工具定义与分发、06/09 设置入口、ConcurrentTools case 列表
-  5. 暂存二进制（含 @executable_path 依赖库）+ 编译 FuckEngine 模板
+08 反检测的接线点：src/ios/Agent/BrowserUse/BrowserUseManager.swift 的
+makeWebView(...) 里 `config.userContentController.addUserScript(printBridgeScript())`
+之后追加 StealthJS 的 WKUserScript。该锚点在全仓库唯一（另一处是
+desktopViewportScript，行不同）。
 
 06/09 不走 MMK 前缀改名：06 内含嵌套声明 Action/Request/Options/State，
 integrate_latest.py 的 re.findall 不分层级会把它们抓进 names，导致
@@ -27,21 +24,28 @@ import re
 import shutil
 import subprocess
 
-# ct_bypass 与 install_name_tool 依赖 libcrypto.3 / libiosexec.1 / libxar.1
-# （@executable_path 相对路径，必须与可执行文件同目录）
+# 全部要暂存进 App 的二进制。
+# 依赖链（@executable_path，必须同目录）：
+#   ct_bypass        → libcrypto.3 → libiosexec.1
+#   install_name_tool → libiosexec.1 + libxar.1（libxar.1 又依赖 libcrypto.3 + libiosexec.1）
 BINARIES = [
-    'opainject', 'ldid',
-    'decrypt_helper.dylib', 'AVCodec.dylib',
-    'ct_bypass', 'libcrypto.3.dylib', 'libxcrypto_placeholder_never_used',
-    'insert_dylib', 'optool',
-    'install_name_tool', 'libiosexec.1.dylib', 'libxar.1.dylib',
+    'opainject',
+    'ldid',
+    'decrypt_helper.dylib',
+    'AVCodec.dylib',
+    'ct_bypass',
+    'libcrypto.3.dylib',
+    'libiosexec.1.dylib',
+    'libxar.1.dylib',
+    'insert_dylib',
+    'optool',
+    'install_name_tool',
     'trollstorehelper',
 ]
-# 上面占位项不会命中，仅用于说明依赖关系；实际列表见下
-BINARIES = [b for b in BINARIES if not b.startswith('libxcrypto_placeholder')]
 
 VERBATIM_MODULES = [
     ('06-mitm-proxy', 'src'),
+    ('08-stealth-js', 'src'),
     ('09-relay-quota', 'src'),
 ]
 
@@ -54,6 +58,18 @@ IMPORT_RULES = [
                  r'\bNWProtocol\w+', r'\bNWEndpoint\b']),
     ('CryptoKit', [r'\bAES\.GCM\b', r'\bHMAC<', r'\bInsecure\.', r'\bSHA256\.hash\b']),
 ]
+
+WEBVIEW_ANCHOR = '        config.userContentController.addUserScript(printBridgeScript())'
+WEBVIEW_PATCH = '''        config.userContentController.addUserScript(printBridgeScript())
+
+        // [minis-mod-kit] 08 反检测：按开关注入反指纹脚本（canvas/WebGL/Audio/WebRTC/
+        // permissions/chrome）。固定 seed，同一设备同一站点噪点稳定，避免会话间指纹漂移。
+        if StealthJS.isEnabled {
+            config.userContentController.addUserScript(
+                WKUserScript(source: StealthJS.makeScript(),
+                             injectionTime: .atDocumentStart,
+                             forMainFrameOnly: false))
+        }'''
 
 
 def log(m):
@@ -89,7 +105,7 @@ def patch(path, old_anchors, new, label, required=True):
             return True
     if required:
         fail('%s 无唯一锚点（候选 %d 个）%s' % (label, len(old_anchors), path.name))
-    warn('%s 未命中锚点，跳过（降级但可编译）' % label)
+    warn('%s 未命中锚点，跳过（降级但可编译）%s' % (label, path.name))
     return False
 
 
@@ -130,7 +146,7 @@ def copy_verbatim(kit, dest):
             if added:
                 fixed += 1
                 log('补 import %s → %s' % (','.join(added), target.name))
-    log('06/09 共 %d 个文件，其中 %d 个补了 import' % (total, fixed))
+    log('06/08/09 共 %d 个文件，其中 %d 个补了 import' % (total, fixed))
 
 
 LIBPROC_OLD = '''    @_silgen_name("proc_listallpids")
@@ -244,6 +260,13 @@ def patch_dispatch_list(ios):
           label='[分发列表] ConcurrentTools')
 
 
+def patch_webview(ios):
+    """08 反检测接线：把 StealthJS 挂进浏览器 WebView 的 userContentController。"""
+    patch(ios / 'Agent' / 'BrowserUse' / 'BrowserUseManager.swift',
+          WEBVIEW_ANCHOR, WEBVIEW_PATCH,
+          label='[08 反检测] WebView 注入', required=False)
+
+
 def stage_binaries(kit, targets):
     src_dir = kit / 'shared' / 'bin'
     staged = 0
@@ -262,7 +285,7 @@ def stage_binaries(kit, targets):
                 pass
             staged += 1
         log('暂存到 %s' % out_dir)
-    log('二进制暂存 %d 份' % staged)
+    log('二进制暂存 %d 份（应为 %d × %d 落点）' % (staged, len(BINARIES), len(targets)))
 
 
 def build_template(kit, targets):
@@ -335,13 +358,14 @@ def main():
     patch_runtime(dest)
     patch_integration(dest)
     patch_dispatch_list(ios)
+    patch_webview(ios)
     stage_binaries(kit, targets)
     build_template(kit, targets)
 
     print()
     log('ModKit 共 %d 个 Swift 文件' % len(list(dest.glob('*.swift'))))
-    log('启用：01 注入 / 04 Hook / 06 抓包(HTTP) / 09 中转站 / 12 脱壳 / 13 自签')
-    log('排除：02 kfd、08 反检测(无调用点)、14 品牌')
+    log('启用：01 注入 / 04 Hook / 06 抓包 / 08 反检测 / 09 中转站 / 12 脱壳 / 13 自签')
+    log('排除：02 kfd、14 品牌；10 由 apk add rclone 提供')
 
 
 if __name__ == '__main__':
