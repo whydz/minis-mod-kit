@@ -2,23 +2,30 @@
 # -*- coding: utf-8 -*-
 """install_reverse_runtime.py — 由 integrate_latest.py 在末尾调用。
 
-补入 01 / 04 / 06 / 08 / 12 / 13（02 kfd 与 14 品牌按需求排除）：
+补入 01 / 04 / 06 / 08 / 09 / 12 / 13（02 kfd 与 14 品牌按需求排除）：
 
   1. build/ModKitReverseTools.swift   → src/ios/iSH/Terminal/ModKit/
   2. build/ModKitBundleLocator.swift  → 同上
   3. ModKitReverseTools.swift         → 查找路径接 locator、可执行位兜底
-  4. ModKitIntegration.swift          → hook_compile / dylib_inject 定义与分发、抓包入口
+  4. ModKitIntegration.swift          → 01/04 工具定义与分发 + 06/09 设置入口
   5. AIChatViewModel+ConcurrentTools.swift → 分发 case 列表补两个工具名
-  6. features/06-mitm-proxy/src、features/08-stealth-js/src → 逐字拷入（不加 MMK 前缀）
+  6. features/06、08、09 的 src → 逐字拷入（不加 MMK 前缀）
   7. shared/bin 二进制                → <ModKit>/ReverseBin/ 与 src/ios/default_mount/ReverseBin/
   8. 编译 FuckEngine.dylib（64KB __DATA,__fuckeng_hk）→ 同上两处
 
-06 / 08 为什么不能走 integrate_latest.py 的 MMK 前缀改名：
+为什么 06 / 08 / 09 不能走 integrate_latest.py 的 MMK 前缀改名：
   06-mitm-proxy 里有嵌套声明 Action / Request / Options / State，integrate_latest.py 的
   re.findall 会连嵌套的一起抓进 names，随后全文件替换会命中
       @State                   → @MMKState
       NWProtocolTCP.Options()  → NWProtocolTCP.MMKOptions()
-  两者都会直接编译失败。06 / 08 本身自包含，逐字拷贝即可。
+  两者都直接编译失败。这三个模块本身自包含，逐字拷贝即可。
+
+09 的撞名核查（对已装包符号表）：
+  RelayAccount / RelayStore / RelayClient / RelayTokenStore / RelaySettingsView
+  RelayAccountEditor  → 上游全部 0 处
+  RelayError          → 上游仅 1 处，是 Tailscale 的 metricSendPeerRelayError 子串
+  RelayQuota          → 上游 126 处全部是 RelayQuotaAdapter 的子串，不冲突
+  Payload             → 嵌套在 RelayTokenStore 内，不参与顶层命名
 
 用法: python3 build/install_reverse_runtime.py --upstream <源码根> --repo <kit 根>
 """
@@ -41,9 +48,11 @@ BINARIES = [
     'trollstorehelper',       # 13 应用内装包
 ]
 
+# 逐字拷贝，不加 MMK 前缀（原因见文件头）
 VERBATIM_MODULES = [
     ('06-mitm-proxy', 'src'),
     ('08-stealth-js', 'src'),
+    ('09-relay-quota', 'src'),
 ]
 
 
@@ -110,7 +119,7 @@ def copy_verbatim(kit, dest):
             target.write_text(swift.read_text(encoding='utf-8'), encoding='utf-8')
             total += 1
             log('逐字拷入 %s' % target.name)
-    log('06/08 共 %d 个文件（未加 MMK 前缀）' % total)
+    log('06/08/09 共 %d 个文件（未加 MMK 前缀）' % total)
 
 
 # ---------------------------------------------------------------- 打补丁
@@ -178,6 +187,13 @@ DISPATCH = (
     '        }\n'
 )
 
+SETTINGS_ANCHOR = '            NavigationLink("思维注入") { ModKitPersonaView() }'
+SETTINGS_NEW = (
+    '            NavigationLink("思维注入") { ModKitPersonaView() }\n'
+    '            NavigationLink("抓包代理") { ProxySettingsView() }\n'
+    '            NavigationLink("中转站与额度") { RelaySettingsView() }'
+)
+
 
 def patch_integration(dest):
     f = dest / 'ModKitIntegration.swift'
@@ -192,10 +208,8 @@ def patch_integration(dest):
           DISPATCH + '        if name == "github" {',
           label='[分发] hook_compile / dylib_inject')
 
-    patch(f, '            NavigationLink("思维注入") { ModKitPersonaView() }',
-          '            NavigationLink("思维注入") { ModKitPersonaView() }\n'
-          '            NavigationLink("抓包代理") { ProxySettingsView() }',
-          label='[设置页] 抓包代理', required=False)
+    patch(f, SETTINGS_ANCHOR, SETTINGS_NEW,
+          label='[设置页] 抓包代理 + 中转站', required=False)
 
 
 def patch_dispatch_list(ios):
@@ -311,8 +325,8 @@ def main():
 
     print()
     log('ModKit 目录共 %d 个 Swift 文件' % len(list(dest.glob('*.swift'))))
-    log('启用：01 注入 / 04 Hook / 06 抓包 / 08 反检测 / 12 脱壳 / 13 自签')
-    log('未启用：02 kfd、14 品牌（按需求排除）')
+    log('启用：01 注入 / 04 Hook / 06 抓包 / 08 反检测 / 09 中转站 / 12 脱壳 / 13 自签')
+    log('未启用：02 kfd、14 品牌（按需求排除）；10 由 apk add rclone 提供')
 
 
 if __name__ == '__main__':
