@@ -50,8 +50,29 @@ s=s[:start]+'''    func resolvedContextWindow(for model: LLMModel) -> (window: I
     }
 '''+s[end:];f.write_text(s)
 patch('Agent/Chat/AIChatViewModel+Compaction.swift','    func checkContextBeforeSend(site: String = "pre-send") -> ContextPolicy.CheckResult {','    func checkContextBeforeSend(site: String = "pre-send") -> ContextPolicy.CheckResult {\n        if !ModKitRuntime.context.resolve(modelWindow:0,session:sessionId).autoCompactEnabled { return .ok }')
+
+# 07 UI：把「已启用 · 范围待匹配」改成显示当前启用的清单名
+pv=sorted(dest.glob('*07_PersonaViews.swift'))
+if not pv:
+ print('WARN: PersonaViews copy not found, skip label patch', flush=True)
+else:
+ f=pv[0];t=f.read_text()
+ old_armed='    private var armed: Bool { store.enabled && store.personas.contains { $0.enabled && !$0.content.isEmpty } }'
+ new_armed='''    private var activePersona: MMKPersona? {
+        guard store.enabled else { return nil }
+        return store.personas.first { $0.enabled && !$0.content.isEmpty }
+    }
+    private var armed: Bool { activePersona != nil }'''
+ if 'activePersona' not in t and t.count(old_armed)==1:
+  t=t.replace(old_armed,new_armed)
+  t=t.replace('"已启用 · 范围待匹配"','"已启用：\\(activePersona?.name ?? "未命名")"')
+  f.write_text(t)
+  print('persona label patched ->', f.name, flush=True)
+ else:
+  print('WARN: persona label anchor mismatch, skip', flush=True)
+
 subprocess.run([sys.executable,str(k/'build/fix_app_group_crash.py'),str(u)],check=True)
 subprocess.run([sys.executable,str(k/'build/complete_feature_hooks.py'),'--upstream',str(u),'--repo',str(k)],check=True)
-# 01/04/06/08/12/13：补运行时 + 逐字编入抓包与反检测 + 暂存二进制
+# 01/04/06/08/09/12/13：补运行时 + 逐字编入抓包/反检测/中转站 + 暂存二进制
 subprocess.run([sys.executable,str(k/'build/install_reverse_runtime.py'),'--upstream',str(u),'--repo',str(k)],check=True)
 print(json.dumps({'modules':modules,'files':len(list(dest.glob('*.swift'))),'request_sites':s.count(newcall),'upstream_policy':'preserved'},indent=2))
