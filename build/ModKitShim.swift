@@ -5,17 +5,16 @@
 //  作用：让 features/01 与 features/04 的**作者原封源码**能在 ModKit 同步组里编译，
 //  而无需 ObjC Bridging Header，也无需修改 project.pbxproj。
 //
-//  原封源码依赖面（已逐一核实）：
-//    core/ToolError.swift        → 8 行，可直接原封拷入
-//    core/POSIXRunner.swift      → 151 行，纯 Swift + Darwin
+//  原封源码的依赖面（已逐行核实）：
+//    core/ToolError.swift        → 7 行，纯 Swift
+//    core/POSIXRunner.swift      → 151 行，纯 Swift + Darwin（提供 POSIX.run / ShellResult）
 //    core/JailbreakRoot.swift    → 19 行，内部仅一处 ObjC 调用 FuckScanJailbreakRoot()
-//    features/04 HookKit.swift   → 只用上述三者；FuckEngine 仅为字符串常量
-//    features/01 DynamicInjector.swift → 用 FuckDynamicInjector(ObjC) / FuckScanJailbreakRoot / FuckInject
+//    features/04 HookKit.swift   → 只用上述三者；FuckEngine 仅作字符串常量
+//    features/01 DynamicInjector.swift → 调用 FuckDynamicInjector 的两个类方法 + FuckScanJailbreakRoot
 //
-//  因此本文件提供：
-//    1. FuckScanJailbreakRoot()  —— Swift 实现，替代 ObjC 版
-//    2. FuckDynamicInjector      —— Swift 实现，CLI 签名与 ObjC 版一致
-//                               （opainject <pid> <dylib> [--trustcache]）
+//  **签名必须与原 ObjC 版逐字一致**（否则原封源码编译失败）：
+//    +[FuckDynamicInjector cliInjectWithDylibPath:bundleID:mode:]
+//    +[FuckDynamicInjector injectDylib:intoBundleID:mode:progress:completion:]
 //
 //  GPL-3.0
 //
@@ -25,8 +24,7 @@ import Darwin
 
 // MARK: - 越狱根扫描（替代 FuckDynamicInjector.m 的 FuckScanJailbreakRoot）
 
-/// 扫描常见越狱根路径。原 ObjC 实现按 `/var/jb`、`/` 等候选顺序探测，
-/// 这里保持同样的语义：命中可执行 `bin/sh` 或 `usr/bin/ldid` 即认为有效。
+/// 扫描常见越狱根路径。命中 ldid / opainject / sh 任一即认为有效。
 public func FuckScanJailbreakRoot() -> String? {
     let fm = FileManager.default
     let candidates = ["/var/jb", "/", "/private/preboot/jb"]
@@ -41,23 +39,31 @@ public func FuckScanJailbreakRoot() -> String? {
     return nil
 }
 
-// MARK: - 注入器（签名与 features/01 的 ObjC 版一致）
+// MARK: - 注入模式（与 FuckDynamicInjector.h 的 FuckInjectMode 对齐）
 
-/// 与 FuckDynamicInjector.h 的 `FuckInjectMode` 对齐
 public enum FuckInjectMode: Int32 {
     case standard = 0   // task_for_pid + dlopen
     case clean = 1      // opainject + sandbox extension（默认）
 }
 
-/// 与 FuckDynamicInjector.h 的类方法一一对应，签名保持一致，
-/// 使 features/01/src/DynamicInjector.swift 可以原封编译。
+// MARK: - 注入器（方法签名与 ObjC 版逐字对齐）
+
 public final class FuckDynamicInjector: NSObject {
 
+    /// `+[FuckDynamicInjector cliInjectWithDylibPath:bundleID:mode:]`
     /// 子进程入口（root 自举后由 main() 转发过来）。返回值即进程 exit code。
     @discardableResult
     public static func cliInject(withDylibPath dylibPath: String,
                                  bundleID: String,
                                  mode: FuckInjectMode) -> Int32 {
+        cliInjectWithDylibPath(dylibPath, bundleID: bundleID, mode: mode)
+    }
+
+    /// Swift 侧的原始名（ObjC selector 的直译），供 01 源码直接调用。
+    @discardableResult
+    public static func cliInjectWithDylibPath(_ dylibPath: String,
+                                              bundleID: String,
+                                              mode: FuckInjectMode) -> Int32 {
         guard let opainject = findOpainject() else {
             FileHandle.standardError.write(Data("opainject not found\n".utf8))
             return 1
@@ -73,7 +79,7 @@ public final class FuckDynamicInjector: NSObject {
         return rc
     }
 
-    /// 与 ObjC 版 `+injectDylib:intoBundleID:mode:progress:completion:` 对齐。
+    /// `+[FuckDynamicInjector injectDylib:intoBundleID:mode:progress:completion:]`
     /// progress / completion 均切回主线程回调。
     public static func injectDylib(_ dylibPath: String,
                                    intoBundleID bundleID: String,
