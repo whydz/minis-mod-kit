@@ -1,19 +1,8 @@
 #!/usr/bin/env bash
-# 依赖与工具链准备 —— 由 build-latest.yml 的 "Toolchain and provenance" 调用。
-#
-# 关键点：GitHub 的 `shell: bash` 以 `bash -e -o pipefail` 运行，脚本里写
-# `set -uo pipefail` 并不能关掉 -e，任何一条命令失败都会让整步中止。
-# 这里显式 `set +e`，逐条记录 rc，全部降级为 warning，保证这一步永远成功。
-
-set +e +o pipefail
-set -u
-
-say() { printf '\n==> %s\n' "$*"; }
-rc_of() { printf '    rc=%s\n' "$1"; }
-
+# 工具链准备：brew 依赖 + Liquid Glass 垫片投放。本步永不失败。
+set +e
 mkdir -p logs
-BREW_LOG=logs/brew-install.log
-: > "$BREW_LOG"
+say() { printf '\n==> %s\n' "$*"; }
 
 export HOMEBREW_NO_AUTO_UPDATE=1
 export HOMEBREW_NO_INSTALL_CLEANUP=1
@@ -22,61 +11,32 @@ export HOMEBREW_NO_ENV_HINTS=1
 export HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
 
 say "环境"
-{
-  sw_vers
-  xcodebuild -version
-  echo "swift: $(swift --version 2>&1 | head -2)"
-  echo "clang: $(clang --version | head -1)"
-  echo "brew:  $(brew --version | head -1)"
-} 2>&1
+sw_vers
+xcodebuild -version 2>&1 | head -2
+brew --version | head -1
 
-say "brew 依赖（llvm / go 已剔除：clang 用 Xcode 自带，rclone 不在范围内）"
-BREW_PKGS=(ninja libarchive pkg-config autoconf automake libtool)
-for pkg in "${BREW_PKGS[@]}"; do
-  if brew list --versions "$pkg" >/dev/null 2>&1; then
-    printf '    %-16s 已安装\n' "$pkg"
-    continue
-  fi
-  start=$SECONDS
-  printf '    安装 %-16s ... ' "$pkg"
-  out=$(brew install "$pkg" 2>&1)
-  rc=$?
-  printf 'rc=%s 用时 %ss\n' "$rc" "$((SECONDS - start))"
-  printf '%s\n' "$out" >> "$BREW_LOG"
-  if [ "$rc" -ne 0 ]; then
-    printf '::warning::brew install %s 失败（非阻断）\n' "$pkg"
-    printf '%s\n' "$out" | tail -5
-  fi
-done
-
-say "python / ruby 侧依赖（失败仅告警）"
-python3 -m pip install --quiet --user pyyaml 2>&1 | tail -3 || \
-  printf '::warning::pyyaml 安装失败（非阻断）\n'
-ruby -e 'require "xcodeproj"' 2>/dev/null || \
-  gem install --no-document xcodeproj 2>&1 | tail -3 || \
-  printf '::warning::xcodeproj 安装失败（非阻断）\n'
-
-say "Liquid Glass 编译期垫片"
-SHIM_DEST=upstream/src/ios/iSH/Terminal/ModKit/MMKIOS26Compat.swift
-if [ -f kit/build/MMKIOS26Compat.swift ]; then
-  mkdir -p "$(dirname "$SHIM_DEST")"
-  if cp kit/build/MMKIOS26Compat.swift "$SHIM_DEST"; then
-    printf '    已投放 %s（%s 字节）\n' "$SHIM_DEST" "$(wc -c < "$SHIM_DEST" | tr -d ' ')"
-  else
-    printf '::error::垫片投放失败\n'
-  fi
-else
-  printf '::warning::kit/build/MMKIOS26Compat.swift 不存在\n'
+say "brew 依赖（一条命令装齐，避免逐个 formula 触发元数据刷新）"
+brew install ninja llvm libarchive pkg-config go 2>&1 | tee logs/brew.log | tail -4
+rc=${PIPESTATUS[0]}
+printf '    brew rc=%s\n' "$rc"
+if [ "$rc" -ne 0 ]; then
+  printf '::warning::brew rc=%s，重试关键三项\n' "$rc"
+  brew install ninja libarchive pkg-config 2>&1 | tee -a logs/brew.log | tail -3
 fi
 
-say "关键工具自检"
-for tool in clang clang++ make cmake ninja meson pkg-config python3 git zip tar shasum; do
-  if command -v "$tool" >/dev/null 2>&1; then
-    printf '    %-12s %s\n' "$tool" "$(command -v "$tool")"
-  else
-    printf '    %-12s 缺失\n' "$tool"
-  fi
+say "工具自检"
+for t in clang make ninja meson pkg-config python3 git zip shasum; do
+  printf '    %-14s %s\n' "$t" "$(command -v "$t" || echo 缺失)"
 done
 
-say "toolchain done"
+say "Liquid Glass 垫片"
+D=upstream/src/ios/iSH/Terminal/ModKit/MMKIOS26Compat.swift
+mkdir -p "$(dirname "$D")"
+if cp kit/build/MMKIOS26Compat.swift "$D"; then
+  printf '    已投放 %s 字节\n' "$(wc -c < "$D" | tr -d ' ')"
+else
+  printf '::error::垫片投放失败\n'
+fi
+
+say done
 exit 0
