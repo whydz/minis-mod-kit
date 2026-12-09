@@ -43,6 +43,11 @@ jobs:
     defaults:
       run:
         shell: bash
+    env:
+      # 与 deps/prepare_alpine_rootfs.sh 的默认值保持一致
+      ALPINE_VERSION: "3.21"
+      ALPINE_MINOR: "0"
+      ALPINE_ARCH: "aarch64"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,7 +60,7 @@ jobs:
           path: upstream
       - name: Toolchain and provenance
         run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p logs
           xcodebuild -version | tee logs/xcode.txt
           git -C upstream rev-parse HEAD > logs/upstream-sha.txt
@@ -92,7 +97,7 @@ jobs:
           done
       - name: Metal toolchain probe
         # Xcode 16（macos-15-intel）已内置 Metal；-downloadComponent 在部分 runner 上返回 exit 64。
-        # 这里只做可用性探测，不阻断构建。
+        # 仅作可用性探测，不阻断构建。
         continue-on-error: true
         run: |
           set -uo pipefail
@@ -110,7 +115,50 @@ jobs:
             upstream/deps/libs
             upstream/deps/include
             upstream/deps/resources
-          key: native-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('upstream/deps/build_*.sh', 'upstream/deps/prepare_alpine_rootfs.sh', 'upstream/.gitmodules', 'upstream/deps/rclone-mobile/go.sum') }}-v2
+            upstream/deps/.cache
+          key: native-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('upstream/deps/build_*.sh', 'upstream/deps/prepare_alpine_rootfs.sh', 'upstream/.gitmodules', 'upstream/deps/rclone-mobile/go.sum') }}-v3
+      - name: Prefetch Alpine minirootfs (multi-mirror, retry)
+        # 上游 prepare_alpine_rootfs.sh 用 set -e + 单镜像 curl，网络抖动即整体失败。
+        # 这里提前把文件放进 deps/.cache，脚本会走 "Using cached rootfs" 分支跳过下载。
+        run: |
+          set -uo pipefail
+          mkdir -p upstream/deps/.cache logs
+          FILE="alpine-minirootfs-${ALPINE_VERSION}.${ALPINE_MINOR}-${ALPINE_ARCH}.tar.gz"
+          DEST="upstream/deps/.cache/${FILE}"
+          if [ -s "$DEST" ]; then
+            echo "already cached: $(du -h "$DEST" | cut -f1)" | tee logs/rootfs-prefetch.log
+            exit 0
+          fi
+          MIRRORS=(
+            "https://dl-cdn.alpinelinux.org/alpine"
+            "https://mirrors.aliyun.com/alpine"
+            "https://mirrors.tuna.tsinghua.edu.cn/alpine"
+            "https://mirror.clarkson.edu/alpine"
+            "https://uk.alpinelinux.org/alpine"
+            "https://mirror.leaseweb.com/alpine"
+          )
+          ok=0
+          for M in "${MIRRORS[@]}"; do
+            URL="${M}/v${ALPINE_VERSION}/releases/${ALPINE_ARCH}/${FILE}"
+            echo "==> trying ${URL}" | tee -a logs/rootfs-prefetch.log
+            if curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors \
+                    --connect-timeout 20 --max-time 420 \
+                    -o "${DEST}.part" "$URL" 2>&1 | tee -a logs/rootfs-prefetch.log; then
+              if [ -s "${DEST}.part" ]; then
+                mv "${DEST}.part" "$DEST"
+                echo "OK from ${M}: $(du -h "$DEST" | cut -f1)" | tee -a logs/rootfs-prefetch.log
+                ok=1
+                break
+              fi
+            fi
+            rm -f "${DEST}.part"
+            echo "::warning::mirror failed: ${M}" | tee -a logs/rootfs-prefetch.log
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::all Alpine mirrors failed; cannot build rootfs" | tee -a logs/rootfs-prefetch.log
+            exit 1
+          fi
+          tar -tzf "$DEST" > /dev/null && echo "archive integrity OK" | tee -a logs/rootfs-prefetch.log
       - name: LAME
         if: steps.native-cache.outputs.cache-hit != 'true'
         run: |
@@ -132,8 +180,17 @@ jobs:
       - name: Alpine rootfs
         if: steps.native-cache.outputs.cache-hit != 'true'
         run: |
-          set -euo pipefail
-          (cd upstream && ./deps/prepare_alpine_rootfs.sh) 2>&1 | tee logs/rootfs.log
+          set -uo pipefail
+          rc=0
+          (cd upstream && ./deps/prepare_alpine_rootfs.sh) 2>&1 | tee logs/rootfs.log || rc=${PIPESTATUS[0]}
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::prepare_alpine_rootfs.sh exit=$rc"
+            tail -n 50 logs/rootfs.log | sed 's/%/%25/g; s/\r//g' | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit 1
+          fi
+          test -f upstream/deps/resources/alpine-rootfs.zip
       - name: Rclone
         if: steps.native-cache.outputs.cache-hit != 'true'
         env:
@@ -153,7 +210,7 @@ jobs:
         if: always()
         run: |
           mkdir -p logs/meson
-          find upstream/deps/ish -name meson-log.txt -exec cp {} logs/meson/ \;
+          find upstream/deps/ish -name meson-log.txt -exec cp {} logs/meson/ \; 2>/dev/null || true
           if test -f logs/ish.log; then tail -100 logs/ish.log; fi
       - name: Build integrated iOS app
         run: |
