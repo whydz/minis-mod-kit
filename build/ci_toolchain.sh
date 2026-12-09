@@ -9,7 +9,6 @@ set +e +o pipefail
 set -u
 
 say() { printf '\n==> %s\n' "$*"; }
-rc_of() { printf '    rc=%s\n' "$1"; }
 
 mkdir -p logs
 BREW_LOG=logs/brew-install.log
@@ -31,37 +30,14 @@ say "环境"
 } 2>&1
 
 say "brew 依赖（关闭自动更新，逐条容错）"
-BREW_PKGS=(
-  autoconf automake libtool pkg-config
-  ninja meson
-  libarchive libpng libiconv
-  gmp mpfr isl
-  cmake
-)
+BREW_PKGS=(ninja llvm libarchive pkg-config go autoconf automake libtool)
 for pkg in "${BREW_PKGS[@]}"; do
   if brew list --versions "$pkg" >/dev/null 2>&1; then
     printf '    %-16s 已安装\n' "$pkg"
     continue
   fi
-  printf '    安装 %-16s ... ' "$pkg"
-  out=$(brew install "$pkg" 2>&1)
-  rc=$?
-  printf 'rc=%s\n' "$rc"
-  printf '%s\n' "$out" >> "$BREW_LOG"
-  if [ "$rc" -ne 0 ]; then
-    printf '::warning::brew install %s 失败（非阻断）\n' "$pkg"
-    printf '%s\n' "$out" | tail -5
-  fi
-done
-
-say "brew 依赖树收尾（llvm / go 体积大，单独计时）"
-for pkg in llvm go; do
-  if brew list --versions "$pkg" >/dev/null 2>&1; then
-    printf '    %-6s 已安装\n' "$pkg"
-    continue
-  fi
   start=$SECONDS
-  printf '    安装 %-6s ... ' "$pkg"
+  printf '    安装 %-16s ... ' "$pkg"
   out=$(brew install "$pkg" 2>&1)
   rc=$?
   printf 'rc=%s 用时 %ss\n' "$rc" "$((SECONDS - start))"
