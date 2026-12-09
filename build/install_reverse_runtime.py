@@ -2,18 +2,11 @@
 # -*- coding: utf-8 -*-
 """install_reverse_runtime.py — 由 integrate_latest.py 在末尾调用。
 
-构建范围：01 / 04 / 06 / 08 / 09 / 10 / 12 / 13（名称严格对齐 FEATURES.md）。
+构建范围：01 / 04 / 06 / 08 / 09 / 10 / 12 / 13。
 排除：02 kfd、14 品牌。
 
-入口命名（FEATURES.md 正式名）：
-  01 动态注入器      → 「动态注入器」
-  04 Hook 编译器     → 「Hook 编译器」
-  06 抓包代理        → 「HTTP/HTTPS 抓包代理」
-  08 反检测脚本      → 「反检测脚本」
-  09 中转站与额度    → 「中转站与额度」
-  10 云备份          → 「云备份（rclone）」
-  12 脱壳器          → 「脱壳器」
-  13 自签工具包      → 「自签/注入工具包」
+入口命名：面向用户，不带实现细节（如「云备份」而非「云备份（rclone）」）。
+实现细节放在页面内的 Section footer 里说明。
 
 UI 风格严格对齐上游 GitHubSettingsView：
   Form { Section(header: Text(...), footer: Text(...)) { Label(...) } }.navigationTitle(...)
@@ -193,7 +186,7 @@ DISPATCH = (
     '        }\n'
 )
 
-# 入口名称严格对齐 FEATURES.md，顺序按编号
+# 入口名称面向用户，不带实现细节
 SETTINGS_ANCHOR = '            NavigationLink("思维注入") { ModKitPersonaView() }'
 SETTINGS_NEW = (
     '            NavigationLink("思维注入") { ModKitPersonaView() }\n'
@@ -202,7 +195,7 @@ SETTINGS_NEW = (
     '            NavigationLink("HTTP/HTTPS 抓包代理") { ProxySettingsView() }\n'
     '            NavigationLink("反检测脚本") { ModKitStealthSettingsView() }\n'
     '            NavigationLink("中转站与额度") { RelaySettingsView() }\n'
-    '            NavigationLink("云备份（rclone）") { ModKitCloudBackupView() }\n'
+    '            NavigationLink("云备份") { ModKitCloudBackupView() }\n'
     '            NavigationLink("脱壳器") { ModKitDecryptorView() }\n'
     '            NavigationLink("自签/注入工具包") { ModKitSideloadView() }'
 )
@@ -219,7 +212,8 @@ SETTINGS_VIEWS = r'''
             Section(header: Text("开关")) {
                 Toggle("启用反检测脚本", isOn: $enabled)
             }
-            Section(header: Text("指纹种子"), footer: Text("固定种子使同一站点在同一设备上的噪点保持稳定，避免会话间指纹漂移。")) {
+            Section(header: Text("指纹种子"),
+                    footer: Text("固定种子使同一站点在同一设备上的噪点保持稳定，避免会话间指纹漂移。")) {
                 Stepper(value: $seed, in: 1...99999999) { Text("种子 \(seed)") }
             }
             Section(header: Text("覆盖范围")) {
@@ -259,8 +253,9 @@ SETTINGS_VIEWS = r'''
                     Text("暂无").foregroundColor(.secondary)
                 } else {
                     ForEach(dylibs, id: \.self) { name in
-                        Button(name) { dylibPath = "/var/mobile/Documents/DynamicLibraries/" + name }
-                            .font(.system(.caption, design: .monospaced))
+                        Button(name) {
+                            dylibPath = "/var/mobile/Documents/DynamicLibraries/" + name
+                        }.font(.system(.caption, design: .monospaced))
                     }
                 }
             }
@@ -355,7 +350,8 @@ SETTINGS_VIEWS = r'''
                     TextField("返回值 / 属性值", text: $returnValue).disableAutocorrection(true)
                 }
             }
-            Section(header: Text("产物"), footer: Text("写入模板 dylib 的 __DATA,__fuckeng_hk 后用 ldid 签名。")) {
+            Section(header: Text("产物"),
+                    footer: Text("写入模板 dylib 的 __DATA,__fuckeng_hk 后用 ldid 签名。")) {
                 TextField("文件名", text: $outputName).disableAutocorrection(true)
                 Button("编译并签名") { compile() }
                     .disabled(busy || className.isEmpty || methodName.isEmpty)
@@ -389,7 +385,8 @@ SETTINGS_VIEWS = r'''
     private func compile() {
         busy = true
         status = "编译中…"
-        var item = "{\"className\":\"\(className)\",\"methodName\":\"\(methodName)\",\"isClassMethod\":\(isClassMethod),\"hookType\":\"\(hookType)\""
+        var item = "{\"className\":\"\(className)\",\"methodName\":\"\(methodName)\","
+        item += "\"isClassMethod\":\(isClassMethod),\"hookType\":\"\(hookType)\""
         if !returnValue.isEmpty { item += ",\"returnValue\":\"\(returnValue)\"" }
         item += "}"
         let json = "[\(item)]"
@@ -416,12 +413,13 @@ SETTINGS_VIEWS = r'''
             }
             Section(header: Text("使用方式"),
                     footer: Text("需要先用「动态注入器」把 decrypt_helper.dylib 注入目标进程，再在目标内触发 dump。脱壳产物落到 Documents 目录。")) {
-                Label("1. 动态注入器 → 选择 decrypt_helper.dylib", systemImage: "1.circle")
-                Label("2. 启动目标 App 并进入主界面", systemImage: "2.circle")
-                Label("3. 注入后在目标内触发 dump", systemImage: "3.circle")
+                Label("选择 decrypt_helper.dylib 并注入", systemImage: "1.circle")
+                Label("启动目标 App 并进入主界面", systemImage: "2.circle")
+                Label("注入后在目标内触发 dump", systemImage: "3.circle")
             }
             Section(header: Text("限制")) {
-                Label("App Store 签名 App 需要内核级授权，普通环境无法脱壳", systemImage: "exclamationmark.triangle")
+                Label("App Store 签名 App 需要内核级授权，普通环境无法脱壳",
+                      systemImage: "exclamationmark.triangle")
             }
         }.navigationTitle("脱壳器")
     }
@@ -493,12 +491,12 @@ SETTINGS_VIEWS = r'''
     }
 }
 
-// MARK: - 10 云备份（rclone）
+// MARK: - 10 云备份
 
 @MainActor struct ModKitCloudBackupView: View {
     private let configDir = "/var/minis/home/.config/rclone"
     private let recipes: [(String, String)] = [
-        ("安装 rclone", "apk add rclone"),
+        ("安装备份组件", "apk add rclone"),
         ("查看版本", "rclone version"),
         ("交互式配置", "rclone config"),
         ("列出远端", "rclone lsd remote:"),
@@ -511,21 +509,21 @@ SETTINGS_VIEWS = r'''
     var body: some View {
         Form {
             Section(header: Text("状态"),
-                    footer: Text("rclone 运行在 App 内置 Alpine 终端里，不在 iOS 主机上。")) {
+                    footer: Text("备份组件运行在 App 内置终端环境里，不在 iOS 主机上。")) {
                 HStack {
-                    Text("rclone 配置目录")
+                    Text("配置目录")
                     Spacer()
                     Text(installed ? "已存在" : "未创建")
                         .foregroundColor(installed ? .green : .secondary)
                 }
-                Button("重新检测") { }
             }
             Section(header: Text("支持的远端")) {
                 Label("S3 / WebDAV / SFTP / FTP", systemImage: "externaldrive.connected.to.line.below")
                 Label("Azure Blob / OneDrive / Google Drive / Dropbox", systemImage: "cloud")
                 Label("共 70+ 种后端", systemImage: "square.stack.3d.up")
             }
-            Section(header: Text("命令"), footer: Text("点击复制，粘贴到「终端」执行。配置写入 \(configDir)，随 App 数据保留。")) {
+            Section(header: Text("命令"),
+                    footer: Text("点击复制，粘贴到「终端」执行。配置写入 \(configDir)，随 App 数据保留。")) {
                 ForEach(recipes, id: \.0) { item in
                     Button {
                         UIPasteboard.general.string = item.1
@@ -539,7 +537,7 @@ SETTINGS_VIEWS = r'''
                     }
                 }
             }
-        }.navigationTitle("云备份（rclone）")
+        }.navigationTitle("云备份")
     }
 
     private var installed: Bool {
@@ -559,11 +557,11 @@ def patch_integration(dest):
     patch(f, '        if name == "github" {',
           DISPATCH + '        if name == "github" {',
           label='[分发] hook_compile / dylib_inject')
-    patch(f, SETTINGS_ANCHOR, SETTINGS_NEW, label='[设置页] 8 个 FEATURES.md 正式名入口')
+    patch(f, SETTINGS_ANCHOR, SETTINGS_NEW, label='[设置页] 8 个入口')
     t = f.read_text(encoding='utf-8')
     if 'ModKitCloudBackupView' not in t:
         f.write_text(t + SETTINGS_VIEWS, encoding='utf-8')
-        log('[设置页] 反检测/注入器/Hook/脱壳/自签/云备份 视图 ✓')
+        log('[设置页] 6 个新页面视图 ✓')
 
 
 NEW_CASE = (
@@ -707,7 +705,7 @@ def main():
     log('01/04 原封源码 + ModKitShim（无需桥接头）')
     log('入口：宿主访问/GitHub/终端/上下文/单会话/逆向分析/目标App/思维注入/'
         '动态注入器/Hook编译器/HTTP-HTTPS抓包代理/反检测脚本/中转站与额度/'
-        '云备份(rclone)/脱壳器/自签-注入工具包')
+        '云备份/脱壳器/自签-注入工具包')
     log('排除：02 kfd、14 品牌')
 
 
