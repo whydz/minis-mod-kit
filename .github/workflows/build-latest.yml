@@ -63,37 +63,7 @@ jobs:
           HOMEBREW_NO_INSTALL_CLEANUP: "1"
           HOMEBREW_NO_ANALYTICS: "1"
           HOMEBREW_NO_ENV_HINTS: "1"
-        run: |
-          set -uo pipefail
-          mkdir -p logs
-          # 每条外部命令独立看门狗：超时即杀，绝不让单条命令吃掉整个 job。
-          # 关闭 brew 自动更新（brew update 会先克隆 homebrew-core，实测 40 分钟未完成）。
-          run_limited() {
-            local secs="$1"; local label="$2"; shift 2
-            echo "==> [$label] $*" | tee -a logs/toolchain.log
-            "$@" >> logs/toolchain.log 2>&1 &
-            local pid=$!
-            ( sleep "$secs"; kill -0 "$pid" 2>/dev/null && {
-                echo "::warning::[$label] timeout ${secs}s" | tee -a logs/toolchain.log
-                kill -9 "$pid" 2>/dev/null
-              } ) &
-            local watcher=$!
-            wait "$pid"; local rc=$?
-            kill "$watcher" 2>/dev/null; wait "$watcher" 2>/dev/null
-            echo "==> [$label] rc=$rc" | tee -a logs/toolchain.log
-            return 0
-          }
-          xcodebuild -version | tee logs/xcode.txt
-          git -C upstream rev-parse HEAD > logs/upstream-sha.txt
-          git -C kit rev-parse HEAD > logs/kit-sha.txt
-          run_limited 900 brew brew install ninja llvm libarchive pkg-config go
-          run_limited 180 venv python3 -m venv "$RUNNER_TEMP/build-tools"
-          run_limited 300 pip "$RUNNER_TEMP/build-tools/bin/pip" install meson
-          echo "$RUNNER_TEMP/build-tools/bin" >> "$GITHUB_PATH" || true
-          echo "$(brew --prefix llvm 2>/dev/null)/bin" >> "$GITHUB_PATH" || true
-          run_limited 240 gem gem install --user-install xcodeproj --no-document
-          cp upstream/src/ios/Configs/ProviderCustomization.xcconfig.example upstream/src/ios/Configs/ProviderCustomization.xcconfig
-          echo "toolchain done" | tee -a logs/toolchain.log
+        run: bash kit/build/ci_toolchain.sh
       - name: Provide librt shim for meson sanity check
         run: |
           set -uo pipefail
