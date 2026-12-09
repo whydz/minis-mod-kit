@@ -3,7 +3,16 @@
 """install_reverse_runtime.py — 由 integrate_latest.py 在末尾调用。
 
 构建范围：01 / 04 / 06 / 08 / 09 / 12 / 13。
-排除：02 kfd（版本墙）、14 品牌；10 由 `apk add rclone` 提供。
+排除：02 kfd、14 品牌；10 由 `apk add rclone` 提供。
+
+关键设计（2026-12-09 修订）：
+  01 与 04 改为**作者原封源码**接入，不再使用重写实现。
+  - 04：拷 features/04-hook-compiler/src/HookKit.swift（原封）
+  - 01：拷 features/01-dynamic-injector/src/DynamicInjector.swift（原封）
+  - 两者共同依赖 core/{ToolError,POSIXRunner,JailbreakRoot}.swift（原封）
+  - 原封源码里的 ObjC 依赖由 build/ModKitShim.swift 用纯 Swift 等价实现满足
+    （FuckScanJailbreakRoot / FuckDynamicInjector），因此**无需 Bridging Header**、
+    也**无需修改 project.pbxproj**。
 
 原则：凡「找不到锚点」一律降级跳过并打日志，绝不因此中断整个构建。
 """
@@ -32,11 +41,22 @@ BINARIES = [
     'trollstorehelper',
 ]
 
+# 逐字拷贝、不加 MMK 前缀（原因见文件头）
 VERBATIM_MODULES = [
     ('06-mitm-proxy', 'src'),
     ('08-stealth-js', 'src'),
     ('09-relay-quota', 'src'),
 ]
+
+# 作者原封源码（01 / 04）+ 其共同依赖 core
+UPSTREAM_VERBATIM = [
+    ('01-dynamic-injector', 'src/DynamicInjector.swift'),
+    ('04-hook-compiler', 'src/HookKit.swift'),
+    ('04-hook-compiler', 'src/Engine/FuckEngine.m'),
+    ('04-hook-compiler', 'src/Engine/FuckEngineStub.m'),
+]
+
+CORE_FILES = ['ToolError.swift', 'POSIXRunner.swift', 'JailbreakRoot.swift']
 
 IMPORT_RULES = [
     ('Combine', [r'\bObservableObject\b', r'@Published\b', r'\bPassThroughSubject\b',
@@ -101,13 +121,40 @@ def ensure_imports(path):
     return needed
 
 
-def copy_sources(kit, dest):
-    for name in ('ModKitReverseTools.swift', 'ModKitBundleLocator.swift'):
+def copy_build_files(kit, dest):
+    for name in ('ModKitReverseTools.swift', 'ModKitBundleLocator.swift', 'ModKitShim.swift'):
         src = kit / 'build' / name
         if not src.exists():
             fail('缺 %s' % src)
         (dest / name).write_text(src.read_text(encoding='utf-8'), encoding='utf-8')
         log('拷入 %s' % name)
+
+
+def copy_upstream_verbatim(kit, dest):
+    """01 / 04 的作者原封源码 + core 依赖，逐字拷贝，不改一个字符。"""
+    n = 0
+    for module, rel in UPSTREAM_VERBATIM:
+        src = kit / 'features' / module / rel
+        if not src.exists():
+            warn('缺 %s' % src)
+            continue
+        target = dest / ('upstream_' + src.name.replace('.swift', '.swift.txt_swift'))
+        if src.suffix == '.swift':
+            target = dest / ('upstream_' + src.name)
+        else:
+            target = dest / ('upstream_' + src.name)
+        target.write_text(src.read_text(encoding='utf-8'), encoding='utf-8')
+        n += 1
+        log('原封拷入 %s' % src.name)
+    for name in CORE_FILES:
+        src = kit / 'core' / name
+        if not src.exists():
+            warn('缺 core/%s' % name)
+            continue
+        (dest / ('core_' + name)).write_text(src.read_text(encoding='utf-8'), encoding='utf-8')
+        n += 1
+        log('原封拷入 core/%s' % name)
+    log('01/04 原封源码 + core 共 %d 个文件' % n)
 
 
 def copy_verbatim(kit, dest):
@@ -128,58 +175,6 @@ def copy_verbatim(kit, dest):
     log('06/08/09 共 %d 个文件，其中 %d 个补了 import' % (total, fixed))
 
 
-LIBPROC_OLD = '''    @_silgen_name("proc_listallpids")
-    private static func proc_listallpids(_ buffer: UnsafeMutableRawPointer?, _ buffersize: Int32) -> Int32
-
-    @_silgen_name("proc_pidpath")
-    private static func proc_pidpath(_ pid: Int32, _ buffer: UnsafeMutableRawPointer?, _ buffersize: UInt32) -> Int32'''
-
-LIBPROC_NEW = '''    private typealias ListAllFn = @convention(c) (UnsafeMutableRawPointer?, Int32) -> Int32
-    private typealias PidPathFn = @convention(c) (Int32, UnsafeMutableRawPointer?, UInt32) -> Int32
-
-    private static let rtldDefault = UnsafeMutableRawPointer(bitPattern: -2)
-
-    private static let proc_listallpids: ListAllFn = {
-        guard let sym = dlsym(rtldDefault, "proc_listallpids") else {
-            return { _, _ in -1 }
-        }
-        return unsafeBitCast(sym, to: ListAllFn.self)
-    }()
-
-    private static let proc_pidpath: PidPathFn = {
-        guard let sym = dlsym(rtldDefault, "proc_pidpath") else {
-            return { _, _, _ in -1 }
-        }
-        return unsafeBitCast(sym, to: PidPathFn.self)
-    }()'''
-
-
-def patch_runtime(dest):
-    f = dest / 'ModKitReverseTools.swift'
-    patch(f, LIBPROC_OLD, LIBPROC_NEW, label='[符号绑定] libproc 改 dlsym')
-    patch(f,
-          ['            bundle.appendingPathComponent("ReverseBin/\\(templateName).dylib"),',
-           '            bundle.appendingPathComponent("\\(templateName).dylib"),'],
-          '            bundle.appendingPathComponent("ReverseBin/\\(templateName).dylib"),\n'
-          '            ModKitBundleLocator.locate("\\(templateName).dylib") ?? "",',
-          label='[查找] 模板 dylib')
-    patch(f, '            bundle.appendingPathComponent("ReverseBin/ldid"),',
-          '            bundle.appendingPathComponent("ReverseBin/ldid"),\n'
-          '            ModKitBundleLocator.locate("ldid") ?? "",',
-          label='[查找] ldid')
-    patch(f, '            bundle.appendingPathComponent("ReverseBin/opainject"),',
-          '            bundle.appendingPathComponent("ReverseBin/opainject"),\n'
-          '            ModKitBundleLocator.locate("opainject") ?? "",',
-          label='[查找] opainject')
-    patch(f, '        guard FileManager.default.isExecutableFile(atPath: executable) else {',
-          '        if !FileManager.default.isExecutableFile(atPath: executable) {\n'
-          '            _ = try? FileManager.default.setAttributes(\n'
-          '                [.posixPermissions: 0o755], ofItemAtPath: executable)\n'
-          '        }\n'
-          '        guard FileManager.default.isExecutableFile(atPath: executable) else {',
-          label='[执行位] chmod 兜底')
-
-
 TOOL_DEFS = (
     '        result.append(AgentToolDefinition(name:"hook_compile",'
     'description:"把 hook 配置写进模板 dylib 的 __DATA,__fuckeng_hk 并签名。'
@@ -194,19 +189,25 @@ TOOL_DEFS = (
     'required:["tool_title","dylib_path","bundle_id"]))\n'
 )
 
+# 调用作者原封实现：HookConfigParser / HookConfigBuilder（来自 HookKit.swift）
 DISPATCH = (
     '        if name == "hook_compile" {\n'
-    '            let hooks = (args["hooks"] as? String) ?? ""\n'
+    '            let rawHooks = (args["hooks"] as? String) ?? "[]"\n'
     '            let outputName = (args["name"] as? String) ?? "HookPayload"\n'
-    '            let built = try ModKitHookCompiler.build(hooksJSON: hooks, name: outputName)\n'
-    '            return "产物路径：\\(built.path)\\n共 \\(built.count) 条 hook，签名：'
-    '\\(built.signed ? "ldid 已签" : "未签（交给 TrollStore）")"\n'
+    '            let hooks = try HookConfigParser.parse(rawHooks)\n'
+    '            let url = try HookConfigBuilder.build(hooks: hooks, name: outputName)\n'
+    '            return "产物路径：\\(url.path)\\n共 \\(hooks.count) 条 hook（已 ldid 签名）"\n'
     '        }\n'
     '        if name == "dylib_inject" {\n'
     '            let dylib = try need("dylib_path")\n'
     '            let bundleID = try need("bundle_id")\n'
-    '            let mode = (args["mode"] as? String) ?? "clean"\n'
-    '            return try ModKitInjector.inject(dylibPath: dylib, bundleID: bundleID, mode: mode)\n'
+    '            let rawMode = (args["mode"] as? String) ?? "clean"\n'
+    '            let mode: DynamicInjectMode = (rawMode == "standard") ? .standard : .clean\n'
+    '            return await withCheckedContinuation { (cont: CheckedContinuation<String, Never>) in\n'
+    '                DynamicInjector.inject(dylibPath: dylib, bundleID: bundleID, mode: mode) { outcome in\n'
+    '                    cont.resume(returning: outcome.message)\n'
+    '                }\n'
+    '            }\n'
     '        }\n'
 )
 
@@ -214,8 +215,148 @@ SETTINGS_ANCHOR = '            NavigationLink("思维注入") { ModKitPersonaVie
 SETTINGS_NEW = (
     '            NavigationLink("思维注入") { ModKitPersonaView() }\n'
     '            NavigationLink("抓包代理") { ProxySettingsView() }\n'
-    '            NavigationLink("中转站与额度") { RelaySettingsView() }'
+    '            NavigationLink("中转站与额度") { RelaySettingsView() }\n'
+    '            NavigationLink("注入与 Hook") { ModKitReverseSettingsView() }\n'
+    '            NavigationLink("逆向工具箱") { ModKitToolboxView() }'
 )
+
+SETTINGS_VIEWS = '''
+
+// MARK: - 01/04 设置入口（显示工具链状态 + 手动注入）
+
+@MainActor struct ModKitReverseSettingsView: View {
+    @State private var cap: DynamicInjector.Capability?
+    @State private var dylibs: [String] = []
+    @State private var status = ""
+    @State private var dylibPath = ""
+    @State private var bundleID = ""
+    @State private var mode = "clean"
+
+    var body: some View {
+        Form {
+            Section("工具链状态") {
+                row("opainject", cap?.hasOpainject ?? false)
+                row("ldid", cap?.hasLdid ?? false)
+                row("FuckEngine.dylib", FileManager.default.fileExists(
+                    atPath: (try? ModKitToolchain.templateURL().path) ?? ""))
+                row("越狱根", cap?.jailbreakRoot != nil, detail: cap?.jailbreakRoot)
+            }
+            Section("已生成 dylib") {
+                if dylibs.isEmpty {
+                    Text("（空）").foregroundStyle(.secondary)
+                } else {
+                    ForEach(dylibs, id: \\.self) { Text($0).font(.system(.caption, design: .monospaced)) }
+                }
+            }
+            Section("手动注入") {
+                TextField("dylib 绝对路径", text: $dylibPath)
+                    .textInputAutocapitalization(.never).disableAutocorrection(true)
+                TextField("目标 bundle id", text: $bundleID)
+                    .textInputAutocapitalization(.never).disableAutocorrection(true)
+                Picker("模式", selection: $mode) {
+                    Text("无痕 clean").tag("clean")
+                    Text("普通 standard").tag("standard")
+                }
+                Button("执行注入") {
+                    guard !dylibPath.isEmpty, !bundleID.isEmpty else {
+                        status = "请填写 dylib 路径与 bundle id"; return
+                    }
+                    status = "注入中…"
+                    DynamicInjector.inject(dylibPath: dylibPath, bundleID: bundleID,
+                                           mode: mode == "standard" ? .standard : .clean) { outcome in
+                        status = outcome.message
+                    }
+                }
+            }
+            if !status.isEmpty {
+                Section("结果") { Text(status).font(.caption).textSelection(.enabled) }
+            }
+            Section {
+                Text("opainject 只能注入自签或 TrollStore 签名的目标；App Store 签名 App 需要内核级授权。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle("注入与 Hook")
+        .onAppear(perform: refresh)
+    }
+
+    private func row(_ label: String, _ ok: Bool, detail: String? = nil) -> some View {
+        HStack {
+            Text(label)
+            Spacer()
+            Text(ok ? "就绪" : "缺失")
+                .foregroundStyle(ok ? Color.green : Color.red)
+            if let detail { Text(detail).font(.caption2).foregroundStyle(.secondary) }
+        }
+    }
+
+    private func refresh() {
+        cap = DynamicInjector.probe()
+        let dir = "/var/mobile/Documents/DynamicLibraries"
+        dylibs = ((try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? [])
+            .filter { $0.hasSuffix(".dylib") }.sorted()
+    }
+}
+
+// MARK: - 12/13 设置入口（工具清单 + 命令复制）
+
+@MainActor struct ModKitToolboxView: View {
+    private let tools = [
+        "insert_dylib", "optool", "install_name_tool",
+        "ct_bypass", "trollstorehelper",
+        "decrypt_helper.dylib", "AVCodec.dylib"
+    ]
+    private let recipes: [(String, String)] = [
+        ("静态注入 dylib",
+         "insert_dylib --strip-codesig --inplace @executable_path/Payload.dylib Target.app/Target"),
+        ("optool 加 load command",
+         "optool install -c load -p @executable_path/Payload.dylib -t Target.app/Target"),
+        ("改 install_name",
+         "install_name_tool -change @executable_path/old.dylib @executable_path/new.dylib Binary"),
+        ("CoreTrust 绕过",
+         "ct_bypass -r Minis.app/Minis")
+    ]
+
+    var body: some View {
+        Form {
+            Section("ReverseBin 工具") {
+                ForEach(tools, id: \\.self) { t in
+                    HStack {
+                        Text(t).font(.system(.caption, design: .monospaced))
+                        Spacer()
+                        Text(exists(t) ? "就绪" : "缺失")
+                            .font(.caption)
+                            .foregroundStyle(exists(t) ? Color.green : Color.red)
+                    }
+                }
+            }
+            Section("常用命令（点击复制）") {
+                ForEach(recipes, id: \\.self.0) { item in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(item.0).font(.caption).foregroundStyle(.secondary)
+                        Button {
+                            UIPasteboard.general.string = item.1
+                        } label: {
+                            Text(item.1)
+                                .font(.system(.caption2, design: .monospaced))
+                                .multilineTextAlignment(.leading)
+                        }
+                    }
+                }
+            }
+            Section {
+                Text("这些工具需在终端里手动执行，路径为 App 包内 ReverseBin/。静态注入修改的是二进制，重装 App 后失效。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle("逆向工具箱")
+    }
+
+    private func exists(_ name: String) -> Bool {
+        ModKitBundleLocator.locate(name) != nil
+    }
+}
+'''
 
 
 def patch_integration(dest):
@@ -228,8 +369,11 @@ def patch_integration(dest):
     patch(f, '        if name == "github" {',
           DISPATCH + '        if name == "github" {',
           label='[分发] hook_compile / dylib_inject')
-    patch(f, SETTINGS_ANCHOR, SETTINGS_NEW,
-          label='[设置页] 抓包代理 + 中转站')
+    patch(f, SETTINGS_ANCHOR, SETTINGS_NEW, label='[设置页] 抓包/中转站/注入Hook/工具箱')
+    t = f.read_text(encoding='utf-8')
+    if 'ModKitReverseSettingsView' not in t:
+        f.write_text(t + SETTINGS_VIEWS, encoding='utf-8')
+        log('[设置页] 注入与 Hook + 逆向工具箱 视图 ✓')
 
 
 NEW_CASE = (
@@ -240,7 +384,6 @@ NEW_CASE = (
 
 
 def patch_dispatch_list(ios):
-    """在 switch tu.name 里补一个独立 case，比改现有 case 列表更稳。"""
     f = ios / 'Agent' / 'Chat' / 'AIChatViewModel+ConcurrentTools.swift'
     patch(f, ['        case "hook_compile", "dylib_inject", "shell_execute":',
               '        case "shell_execute":'],
@@ -249,7 +392,6 @@ def patch_dispatch_list(ios):
 
 
 def patch_persona_label(dest):
-    """把「已启用 · 范围待匹配」改成显示当前启用的清单名（正则匹配，容忍空白）。"""
     files = sorted(dest.glob('*PersonaViews.swift'))
     if not files:
         warn('[07 UI] 未找到 PersonaViews 副本，跳过')
@@ -361,9 +503,9 @@ def main():
     else:
         warn('无 src/ios/default_mount，仅同步组落点')
 
-    copy_sources(kit, dest)
+    copy_build_files(kit, dest)
+    copy_upstream_verbatim(kit, dest)
     copy_verbatim(kit, dest)
-    patch_runtime(dest)
     patch_integration(dest)
     patch_dispatch_list(ios)
     patch_persona_label(dest)
@@ -372,6 +514,7 @@ def main():
 
     print()
     log('ModKit 共 %d 个 Swift 文件' % len(list(dest.glob('*.swift'))))
+    log('01/04 使用作者原封源码 + ModKitShim 提供 ObjC 等价实现（无需桥接头）')
     log('启用：01 注入 / 04 Hook / 06 抓包 / 08 反检测脚本 / 09 中转站 / 12 脱壳 / 13 自签')
     log('排除：02 kfd、14 品牌；10 由 apk add rclone 提供')
 
