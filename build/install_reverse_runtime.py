@@ -5,11 +5,12 @@
 构建范围：01 / 04 / 06 / 08 / 09 / 10 / 12 / 13。
 排除：02 kfd、14 品牌。
 
-入口命名：面向用户，不带实现细节（如「云备份」而非「云备份（rclone）」）。
-实现细节放在页面内的 Section footer 里说明。
-
+入口命名：面向用户，不带实现细节。
 UI 风格严格对齐上游 GitHubSettingsView：
   Form { Section(header: Text(...), footer: Text(...)) { Label(...) } }.navigationTitle(...)
+
+01 / 04 使用作者原封源码 + core 依赖；ObjC 依赖由 ModKitShim 以纯 Swift 等价实现满足，
+因此无需 Bridging Header、无需改 project.pbxproj。
 """
 
 import argparse
@@ -186,7 +187,6 @@ DISPATCH = (
     '        }\n'
 )
 
-# 入口名称面向用户，不带实现细节
 SETTINGS_ANCHOR = '            NavigationLink("思维注入") { ModKitPersonaView() }'
 SETTINGS_NEW = (
     '            NavigationLink("思维注入") { ModKitPersonaView() }\n'
@@ -579,7 +579,19 @@ def patch_dispatch_list(ios):
           label='[分发列表] hook_compile / dylib_inject')
 
 
+PERSONA_ARMED_RE = r'    private var armed: Bool \{[^\n]*\}'
+
+PERSONA_ARMED_NEW = (
+    '    private var activePersona: MMKPersona? {\n'
+    '        guard store.enabled else { return nil }\n'
+    '        return store.personas.first { $0.enabled && !$0.content.isEmpty }\n'
+    '    }\n'
+    '    private var armed: Bool { activePersona != nil }'
+)
+
+
 def patch_persona_label(dest):
+    """三处同步：armed 计算属性、Label 文案、Section 副标题。"""
     files = sorted(dest.glob('*PersonaViews.swift'))
     if not files:
         warn('[07 UI] 未找到 PersonaViews 副本，跳过')
@@ -589,19 +601,25 @@ def patch_persona_label(dest):
     if 'activePersona' in t:
         log('[07 UI] 已处理过')
         return False
-    t2 = re.sub(r'    private var armed: Bool \{[^\n]*\}',
-                '    private var activePersona: MMKPersona? {\n'
-                '        guard store.enabled else { return nil }\n'
-                '        return store.personas.first { $0.enabled && !$0.content.isEmpty }\n'
-                '    }\n'
-                '    private var armed: Bool { activePersona != nil }',
-                t, count=1)
-    if t2 == t:
+
+    t2, n1 = re.subn(PERSONA_ARMED_RE, PERSONA_ARMED_NEW, t, count=1)
+    if n1 != 1:
         warn('[07 UI] 未匹配 armed 定义，跳过')
         return False
+
     t3 = t2.replace('"已启用 · 范围待匹配"', '"已启用：\\(activePersona?.name ?? "未命名")"')
-    f.write_text(t3, encoding='utf-8')
-    log('[07 UI] 显示启用清单名 ✓')
+    if t3 == t2:
+        warn('[07 UI] 未匹配 Label 文案，跳过')
+        return False
+
+    t4 = t3.replace(
+        '"清单同时只启用一份。是否实际匹配还取决于正文、目标和模型筛选。"',
+        '"清单同时只启用一份。目标与模型筛选在「编辑」页配置。"')
+    if t4 == t3:
+        warn('[07 UI] 未匹配 Section 副标题（不影响功能）')
+
+    f.write_text(t4, encoding='utf-8')
+    log('[07 UI] armed + Label + 副标题 三处同步 ✓')
     return True
 
 
