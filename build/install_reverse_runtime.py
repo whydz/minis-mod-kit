@@ -11,8 +11,7 @@ UI 风格严格对齐上游 GitHubSettingsView。
 01 / 04 使用作者原封源码 + core 依赖；ObjC 依赖由 ModKitShim 以纯 Swift 等价实现满足，
 因此无需 Bridging Header、无需改 project.pbxproj。
 
-幂等性：patch() 用独立的 marker 判断是否已打过补丁，
-不能依赖 "new 在 text 里而 old 不在"（new 通常包含 old，该判断恒假）。
+幂等性：patch() 用独立 marker 判断，不依赖 "new 在 text 里而 old 不在"。
 """
 
 import argparse
@@ -596,47 +595,51 @@ def patch_dispatch_list(ios):
           marker='case "hook_compile", "dylib_inject":')
 
 
-PERSONA_ARMED_RE = r'    private var armed: Bool \{[^\n]*\}'
-
-PERSONA_ARMED_NEW = (
-    '    private var activePersona: MMKPersona? {\n'
-    '        guard store.enabled else { return nil }\n'
-    '        return store.personas.first { $0.enabled && !$0.content.isEmpty }\n'
-    '    }\n'
-    '    private var armed: Bool { activePersona != nil }'
+# --- 07 思维注入：按当前源码结构（active 版）改文案 ---
+# 当前源码关键行：
+#   private var active: Persona? { store.personas.first { $0.enabled } }
+#   Label("（已激活破甲·\(active.name)）", systemImage: "checkmark.seal.fill")
+# 目标：
+#   Label("已启用·\(active.name)", ...)
+#   并在其后补一行说明「清单同时只启用一份。目标与模型筛选在「编辑」页配置。」
+PERSONA_LABEL_OLD = 'Label("（已激活破甲·\\(active.name)）", systemImage: "checkmark.seal.fill")'
+PERSONA_LABEL_NEW = (
+    'Label("已启用·\\(active.name)", systemImage: "checkmark.seal.fill")\n'
+    '                    Text("清单同时只启用一份。目标与模型筛选在「编辑」页配置。")\n'
+    '                        .font(.caption).foregroundColor(.secondary)'
 )
 
 
 def patch_persona_label(dest):
-    """三处同步：armed 计算属性、Label 文案、Section 副标题。"""
     files = sorted(dest.glob('*PersonaViews.swift'))
     if not files:
         warn('[07 UI] 未找到 PersonaViews 副本，跳过')
         return False
     f = files[0]
     t = f.read_text(encoding='utf-8')
-    if 'activePersona' in t:
+
+    if '已启用·' in t and '目标与模型筛选在「编辑」页配置' in t:
         log('[07 UI] 已处理过')
         return False
 
-    t2, n1 = re.subn(PERSONA_ARMED_RE, PERSONA_ARMED_NEW, t, count=1)
-    if n1 != 1:
-        warn('[07 UI] 未匹配 armed 定义，跳过')
+    if PERSONA_LABEL_OLD not in t:
+        warn('[07 UI] 未找到目标 Label（源码结构可能又变了），跳过')
         return False
 
-    t3 = t2.replace('"已启用 · 范围待匹配"', '"已启用：\\(activePersona?.name ?? "未命名")"')
-    if t3 == t2:
-        warn('[07 UI] 未匹配 Label 文案，跳过')
-        return False
+    t2 = t.replace(PERSONA_LABEL_OLD, PERSONA_LABEL_NEW, 1)
 
-    t4 = t3.replace(
-        '"清单同时只启用一份。是否实际匹配还取决于正文、目标和模型筛选。"',
-        '"清单同时只启用一份。目标与模型筛选在「编辑」页配置。"')
-    if t4 == t3:
-        warn('[07 UI] 未匹配 Section 副标题（不影响功能）')
+    # 兼容旧版 armed 结构（如果上游回退）
+    if 'private var armed: Bool' in t2 and 'activePersona' not in t2:
+        t2 = re.sub(r'    private var armed: Bool \{[^\n]*\}',
+                    '    private var activePersona: MMKPersona? {\n'
+                    '        guard store.enabled else { return nil }\n'
+                    '        return store.personas.first { $0.enabled && !$0.content.isEmpty }\n'
+                    '    }\n'
+                    '    private var armed: Bool { activePersona != nil }',
+                    t2, count=1)
 
-    f.write_text(t4, encoding='utf-8')
-    log('[07 UI] armed + Label + 副标题 三处同步 ✓')
+    f.write_text(t2, encoding='utf-8')
+    log('[07 UI] Label 改为「已启用·名称」+ 副标题同步 ✓')
     return True
 
 
