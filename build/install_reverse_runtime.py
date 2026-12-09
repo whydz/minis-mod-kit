@@ -5,7 +5,7 @@
 01/04 用作者原封源码 + core；ObjC 依赖由 ModKitShim.swift 纯 Swift 等价实现满足。
 视图内容在 SettingsViews.swift（避免大内容截断）。
 """
-import argparse, pathlib, re, shutil, subprocess
+import argparse, pathlib, re, shutil, subprocess, zipfile
 
 BINARIES = ['opainject','ldid','decrypt_helper.dylib','AVCodec.dylib',
     'ct_bypass','libcrypto.3.dylib','libiosexec.1.dylib','libxar.1.dylib',
@@ -167,6 +167,24 @@ def patch_persona(dest):
                     '"清单同时只启用一份。目标与模型筛选在「编辑」页配置。"')
     f.write_text(t4, encoding='utf-8'); log('[07] armed+Label+副标题 ✓'); return True
 
+def ensure_rootfs_placeholder(upstream):
+    """prepare_alpine_rootfs.sh 失败时，xcodebuild 会因 alpine-rootfs.zip 缺失而 lstat 报错。
+    这里预建一个最小合法 zip，让编译通过；终端会自动降级到 app-native 模式。"""
+    tgt = upstream/'deps'/'resources'/'alpine-rootfs.zip'
+    if tgt.exists():
+        log('rootfs zip 已存在（%d 字节）' % tgt.stat().st_size); return False
+    tgt.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with zipfile.ZipFile(tgt, 'w', zipfile.ZIP_DEFLATED) as z:
+            z.writestr('PLACEHOLDER.txt',
+                'alpine rootfs unavailable (prepare_alpine_rootfs.sh failed).\n'
+                'Terminal falls back to app-native mode.\n'
+                'This placeholder exists so xcodebuild lstat succeeds.\n')
+        log('预建占位 alpine-rootfs.zip → %s' % tgt)
+        return True
+    except OSError as e:
+        warn('预建 rootfs 占位失败：%s' % e); return False
+
 def stage_binaries(kit, targets):
     src_dir = kit/'shared'/'bin'; staged=0
     for out in targets:
@@ -216,6 +234,7 @@ def main():
     dm = ios/'default_mount'
     if dm.is_dir(): targets.append(dm/'ReverseBin'); log('发现 default_mount')
     else: warn('无 default_mount')
+    ensure_rootfs_placeholder(upstream)
     copy_build_files(kit,dest)
     copy_upstream_verbatim(kit,dest)
     copy_verbatim(kit,dest)
