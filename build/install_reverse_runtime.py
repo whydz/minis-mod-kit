@@ -6,11 +6,13 @@
 排除：02 kfd、14 品牌。
 
 入口命名：面向用户，不带实现细节。
-UI 风格严格对齐上游 GitHubSettingsView：
-  Form { Section(header: Text(...), footer: Text(...)) { Label(...) } }.navigationTitle(...)
+UI 风格严格对齐上游 GitHubSettingsView。
 
 01 / 04 使用作者原封源码 + core 依赖；ObjC 依赖由 ModKitShim 以纯 Swift 等价实现满足，
 因此无需 Bridging Header、无需改 project.pbxproj。
+
+幂等性：patch() 用独立的 marker 判断是否已打过补丁，
+不能依赖 "new 在 text 里而 old 不在"（new 通常包含 old，该判断恒假）。
 """
 
 import argparse
@@ -66,24 +68,35 @@ def fail(m):
     raise SystemExit(2)
 
 
-def patch(path, old_anchors, new, label, required=False):
+def patch(path, old_anchors, new, label, marker=None, required=False):
+    """按候选锚点唯一替换。
+
+    marker：幂等判断用的独立特征串（默认取 new 的最后一行非空内容）。
+    不能依赖 "new in text and old not in text"——new 通常包含 old，恒为假。
+    """
     if isinstance(old_anchors, str):
         old_anchors = [old_anchors]
+    if marker is None:
+        tail = [ln.strip() for ln in new.strip().splitlines() if ln.strip()]
+        marker = tail[-1] if tail else new.strip()
+
     if not path.exists():
         if required:
             fail('缺文件 %s' % path)
         warn('%s 跳过：文件不存在 %s' % (label, path.name))
         return False
+
     text = path.read_text(encoding='utf-8')
-    for a in old_anchors:
-        if new in text and a not in text:
-            log('%s 已是目标状态' % label)
-            return False
+    if marker in text:
+        log('%s 已打过补丁，跳过' % label)
+        return False
+
     for a in old_anchors:
         if text.count(a) == 1:
             path.write_text(text.replace(a, new), encoding='utf-8')
             log('%s ✓' % label)
             return True
+
     if required:
         fail('%s 无唯一锚点' % label)
     warn('%s 未命中锚点，跳过（不阻断构建）%s' % (label, path.name))
@@ -553,11 +566,15 @@ def patch_integration(dest):
         fail('缺 ModKitIntegration.swift（integrate_latest.py 必须先跑）')
     patch(f, '        return result\n    }\n}',
           TOOL_DEFS + '        return result\n    }\n}',
-          label='[工具定义] hook_compile / dylib_inject')
+          label='[工具定义] hook_compile / dylib_inject',
+          marker='name:"hook_compile"')
     patch(f, '        if name == "github" {',
           DISPATCH + '        if name == "github" {',
-          label='[分发] hook_compile / dylib_inject')
-    patch(f, SETTINGS_ANCHOR, SETTINGS_NEW, label='[设置页] 8 个入口')
+          label='[分发] hook_compile / dylib_inject',
+          marker='if name == "hook_compile" {')
+    patch(f, SETTINGS_ANCHOR, SETTINGS_NEW,
+          label='[设置页] 8 个入口',
+          marker='NavigationLink("自签/注入工具包")')
     t = f.read_text(encoding='utf-8')
     if 'ModKitCloudBackupView' not in t:
         f.write_text(t + SETTINGS_VIEWS, encoding='utf-8')
@@ -573,10 +590,10 @@ NEW_CASE = (
 
 def patch_dispatch_list(ios):
     f = ios / 'Agent' / 'Chat' / 'AIChatViewModel+ConcurrentTools.swift'
-    patch(f, ['        case "hook_compile", "dylib_inject", "shell_execute":',
-              '        case "shell_execute":'],
+    patch(f, '        case "shell_execute":',
           NEW_CASE + '        case "shell_execute":',
-          label='[分发列表] hook_compile / dylib_inject')
+          label='[分发列表] hook_compile / dylib_inject',
+          marker='case "hook_compile", "dylib_inject":')
 
 
 PERSONA_ARMED_RE = r'    private var armed: Bool \{[^\n]*\}'
