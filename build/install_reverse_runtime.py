@@ -2,23 +2,21 @@
 # -*- coding: utf-8 -*-
 """install_reverse_runtime.py — 由 integrate_latest.py 在末尾调用。
 
-构建范围：01 / 04 / 06 / 08 / 09 / 10 / 12 / 13。
+构建范围：01 / 04 / 06 / 08 / 09 / 10 / 12 / 13（名称严格对齐 FEATURES.md）。
 排除：02 kfd、14 品牌。
 
-UI 归属（已核实）：
-  上游自带 View 的功能：03 / 05 / 06 / 07 / 09 / 15 / 16 / 17
-  上游**没有** View 的功能：01 / 04 / 08 / 10 / 12 / 13
-    → 这些入口由本脚本生成（ModKitReverseSettingsView / ModKitToolboxView /
-      ModKitCloudBackupView / ModKitStealthSettingsView）
+入口命名（FEATURES.md 正式名）：
+  01 动态注入器      → 「动态注入器」
+  04 Hook 编译器     → 「Hook 编译器」
+  06 抓包代理        → 「HTTP/HTTPS 抓包代理」
+  08 反检测脚本      → 「反检测脚本」
+  09 中转站与额度    → 「中转站与额度」
+  10 云备份          → 「云备份（rclone）」
+  12 脱壳器          → 「脱壳器」
+  13 自签工具包      → 「自签/注入工具包」
 
-01 / 04 使用作者原封源码：
-  - features/01/src/DynamicInjector.swift
-  - features/04/src/HookKit.swift + Engine/FuckEngine.m(+Stub)
-  - core/{ToolError,POSIXRunner,JailbreakRoot}.swift
-  原封源码中的 ObjC 依赖由 build/ModKitShim.swift 以纯 Swift 等价实现满足，
-  因此无需 Bridging Header、无需改 project.pbxproj。
-
-原则：凡「找不到锚点」一律降级跳过并打日志，绝不因此中断整个构建。
+UI 风格严格对齐上游 GitHubSettingsView：
+  Form { Section(header: Text(...), footer: Text(...)) { Label(...) } }.navigationTitle(...)
 """
 
 import argparse
@@ -195,103 +193,110 @@ DISPATCH = (
     '        }\n'
 )
 
+# 入口名称严格对齐 FEATURES.md，顺序按编号
 SETTINGS_ANCHOR = '            NavigationLink("思维注入") { ModKitPersonaView() }'
 SETTINGS_NEW = (
     '            NavigationLink("思维注入") { ModKitPersonaView() }\n'
-    '            NavigationLink("抓包代理") { ProxySettingsView() }\n'
-    '            NavigationLink("中转站与额度") { RelaySettingsView() }\n'
+    '            NavigationLink("动态注入器") { ModKitInjectorView() }\n'
+    '            NavigationLink("Hook 编译器") { ModKitHookView() }\n'
+    '            NavigationLink("HTTP/HTTPS 抓包代理") { ProxySettingsView() }\n'
     '            NavigationLink("反检测脚本") { ModKitStealthSettingsView() }\n'
-    '            NavigationLink("注入与 Hook") { ModKitReverseSettingsView() }\n'
-    '            NavigationLink("逆向工具箱") { ModKitToolboxView() }\n'
-    '            NavigationLink("云备份") { ModKitCloudBackupView() }'
+    '            NavigationLink("中转站与额度") { RelaySettingsView() }\n'
+    '            NavigationLink("云备份（rclone）") { ModKitCloudBackupView() }\n'
+    '            NavigationLink("脱壳器") { ModKitDecryptorView() }\n'
+    '            NavigationLink("自签/注入工具包") { ModKitSideloadView() }'
 )
 
 SETTINGS_VIEWS = r'''
 
-// MARK: - 08 反检测脚本（上游无 UI，此处补）
+// MARK: - 08 反检测脚本
 
 @MainActor struct ModKitStealthSettingsView: View {
     @AppStorage("reverse.stealth.enabled") private var enabled = true
     @AppStorage("reverse.stealth.seed") private var seed = 20260101
     var body: some View {
         Form {
-            Toggle("启用反检测脚本", isOn: $enabled)
-            Stepper(value: $seed, in: 1...99999999) { Text("指纹种子 \(seed)") }
-            Section {
-                Text("注入到内置浏览器：canvas / WebGL / AudioContext / WebRTC / permissions / chrome 缺失。固定种子使同一站点噪点稳定，避免会话间指纹漂移。")
-                    .font(.caption).foregroundStyle(.secondary)
+            Section(header: Text("开关")) {
+                Toggle("启用反检测脚本", isOn: $enabled)
+            }
+            Section(header: Text("指纹种子"), footer: Text("固定种子使同一站点在同一设备上的噪点保持稳定，避免会话间指纹漂移。")) {
+                Stepper(value: $seed, in: 1...99999999) { Text("种子 \(seed)") }
+            }
+            Section(header: Text("覆盖范围")) {
+                Label("Canvas 指纹噪声", systemImage: "paintbrush")
+                Label("WebGL 参数归一化", systemImage: "cube")
+                Label("AudioContext 指纹微扰", systemImage: "waveform")
+                Label("WebRTC 本地 IP 遮蔽", systemImage: "network")
+                Label("CDP 与自动化注入残留", systemImage: "ant")
+                Label("permissions 查询一致性", systemImage: "lock.shield")
+                Label("chrome 缺失遮蔽", systemImage: "globe")
             }
         }.navigationTitle("反检测脚本")
     }
 }
 
-// MARK: - 01/04 注入与 Hook（上游无 UI，此处补）
+// MARK: - 01 动态注入器
 
-@MainActor struct ModKitReverseSettingsView: View {
+@MainActor struct ModKitInjectorView: View {
     @State private var cap: DynamicInjector.Capability?
     @State private var dylibs: [String] = []
-    @State private var status = ""
     @State private var dylibPath = ""
     @State private var bundleID = ""
     @State private var mode = "clean"
+    @State private var status: String?
+    @State private var busy = false
 
     var body: some View {
         Form {
-            Section("工具链状态") {
-                row("opainject", cap?.hasOpainject ?? false)
-                row("ldid", cap?.hasLdid ?? false)
-                row("FuckEngine.dylib",
-                    FileManager.default.fileExists(atPath: (try? ModKitToolchain.templateURL().path) ?? ""))
-                row("越狱根", cap?.jailbreakRoot != nil, detail: cap?.jailbreakRoot)
+            Section(header: Text("运行环境")) {
+                statusRow("opainject", cap?.hasOpainject ?? false)
+                statusRow("ldid", cap?.hasLdid ?? false)
+                statusRow("越狱根", cap?.jailbreakRoot != nil, detail: cap?.jailbreakRoot)
             }
-            Section("已生成 dylib") {
+            Section(header: Text("已生成 dylib"),
+                    footer: Text("目录：/var/mobile/Documents/DynamicLibraries")) {
                 if dylibs.isEmpty {
-                    Text("（空）").foregroundStyle(.secondary)
+                    Text("暂无").foregroundColor(.secondary)
                 } else {
-                    ForEach(dylibs, id: \.self) {
-                        Text($0).font(.system(.caption, design: .monospaced))
+                    ForEach(dylibs, id: \.self) { name in
+                        Button(name) { dylibPath = "/var/mobile/Documents/DynamicLibraries/" + name }
+                            .font(.system(.caption, design: .monospaced))
                     }
                 }
             }
-            Section("手动注入") {
+            Section(header: Text("注入目标")) {
                 TextField("dylib 绝对路径", text: $dylibPath)
-                    .textInputAutocapitalization(.never).disableAutocorrection(true)
+                    .disableAutocorrection(true)
+                    .font(.system(.caption, design: .monospaced))
                 TextField("目标 bundle id", text: $bundleID)
-                    .textInputAutocapitalization(.never).disableAutocorrection(true)
+                    .disableAutocorrection(true)
                 Picker("模式", selection: $mode) {
                     Text("无痕 clean").tag("clean")
                     Text("普通 standard").tag("standard")
                 }
-                Button("执行注入") {
-                    guard !dylibPath.isEmpty, !bundleID.isEmpty else {
-                        status = "请填写 dylib 路径与 bundle id"; return
-                    }
-                    status = "注入中…"
-                    DynamicInjector.inject(dylibPath: dylibPath, bundleID: bundleID,
-                                           mode: mode == "standard" ? .standard : .clean) { outcome in
-                        status = outcome.message
-                    }
-                }
-            }
-            if !status.isEmpty {
-                Section("结果") { Text(status).font(.caption).textSelection(.enabled) }
             }
             Section {
-                Text("opainject 只能注入自签或 TrollStore 签名的目标；App Store 签名 App 需要内核级授权。")
-                    .font(.caption).foregroundStyle(.secondary)
+                Button("执行注入") { inject() }
+                    .disabled(busy || dylibPath.isEmpty || bundleID.isEmpty)
+                if busy { ProgressView() }
+                if let status {
+                    Text(status).font(.caption).foregroundColor(.secondary).textSelection(.enabled)
+                }
+            }
+            Section(footer: Text("opainject 只能注入自签或 TrollStore 签名的目标；App Store 签名 App 需要内核级授权。")) {
+                Label("注入后目标需重启才生效", systemImage: "info.circle")
             }
         }
-        .navigationTitle("注入与 Hook")
+        .navigationTitle("动态注入器")
         .onAppear(perform: refresh)
     }
 
-    private func row(_ label: String, _ ok: Bool, detail: String? = nil) -> some View {
+    private func statusRow(_ label: String, _ ok: Bool, detail: String? = nil) -> some View {
         HStack {
             Text(label)
             Spacer()
-            Text(ok ? "就绪" : "缺失")
-                .foregroundStyle(ok ? Color.green : Color.red)
-            if let detail { Text(detail).font(.caption2).foregroundStyle(.secondary) }
+            if let detail { Text(detail).font(.caption).foregroundColor(.secondary) }
+            Text(ok ? "就绪" : "缺失").foregroundColor(ok ? .green : .red)
         }
     }
 
@@ -301,47 +306,182 @@ SETTINGS_VIEWS = r'''
         dylibs = ((try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? [])
             .filter { $0.hasSuffix(".dylib") }.sorted()
     }
+
+    private func inject() {
+        busy = true
+        status = "注入中…"
+        DynamicInjector.inject(dylibPath: dylibPath, bundleID: bundleID,
+                               mode: mode == "standard" ? .standard : .clean) { outcome in
+            status = outcome.message
+            busy = false
+        }
+    }
 }
 
-// MARK: - 12/13 逆向工具箱（上游无 UI，此处补）
+// MARK: - 04 Hook 编译器
 
-@MainActor struct ModKitToolboxView: View {
-    private let tools = [
-        "insert_dylib", "optool", "install_name_tool",
-        "ct_bypass", "trollstorehelper",
-        "decrypt_helper.dylib", "AVCodec.dylib"
-    ]
-    private let recipes: [(String, String)] = [
-        ("静态注入 dylib",
-         "insert_dylib --strip-codesig --inplace @executable_path/Payload.dylib Target.app/Target"),
-        ("optool 加 load command",
-         "optool install -c load -p @executable_path/Payload.dylib -t Target.app/Target"),
-        ("改 install_name",
-         "install_name_tool -change @executable_path/old.dylib @executable_path/new.dylib Binary"),
-        ("CoreTrust 绕过",
-         "ct_bypass -r Minis.app/Minis")
+@MainActor struct ModKitHookView: View {
+    @State private var className = ""
+    @State private var methodName = ""
+    @State private var isClassMethod = false
+    @State private var hookType = "logMethod"
+    @State private var returnValue = ""
+    @State private var outputName = "HookPayload"
+    @State private var status: String?
+    @State private var busy = false
+    @State private var generated: [String] = []
+
+    private let types: [(String, String)] = [
+        ("logMethod", "只记录调用"),
+        ("returnConstant", "返回固定值"),
+        ("blockMethod", "替换实现（返回零值）"),
+        ("modifyProperty", "修改属性"),
+        ("flexOverride", "FLEX 式覆写"),
+        ("methodSwizzle", "方法交换")
     ]
 
     var body: some View {
         Form {
-            Section("ReverseBin 工具") {
-                ForEach(tools, id: \.self) { t in
-                    HStack {
-                        Text(t).font(.system(.caption, design: .monospaced))
-                        Spacer()
-                        Text(ModKitBundleLocator.locate(t) != nil ? "就绪" : "缺失")
-                            .font(.caption)
-                            .foregroundStyle(ModKitBundleLocator.locate(t) != nil ? Color.green : Color.red)
+            Section(header: Text("Hook 目标")) {
+                TextField("类名，例如 SpringBoard", text: $className).disableAutocorrection(true)
+                TextField("方法名（selector）", text: $methodName).disableAutocorrection(true)
+                Toggle("类方法（+）", isOn: $isClassMethod)
+            }
+            Section(header: Text("Hook 类型")) {
+                Picker("类型", selection: $hookType) {
+                    ForEach(types, id: \.0) { Text($0.1).tag($0.0) }
+                }
+                if hookType == "returnConstant" || hookType == "modifyProperty" {
+                    TextField("返回值 / 属性值", text: $returnValue).disableAutocorrection(true)
+                }
+            }
+            Section(header: Text("产物"), footer: Text("写入模板 dylib 的 __DATA,__fuckeng_hk 后用 ldid 签名。")) {
+                TextField("文件名", text: $outputName).disableAutocorrection(true)
+                Button("编译并签名") { compile() }
+                    .disabled(busy || className.isEmpty || methodName.isEmpty)
+                if busy { ProgressView() }
+            }
+            if let status {
+                Section(header: Text("结果")) {
+                    Text(status).font(.caption).textSelection(.enabled)
+                }
+            }
+            Section(header: Text("已生成")) {
+                if generated.isEmpty {
+                    Text("暂无").foregroundColor(.secondary)
+                } else {
+                    ForEach(generated, id: \.self) {
+                        Text($0).font(.system(.caption, design: .monospaced))
                     }
                 }
             }
-            Section("常用命令（点击复制）") {
+        }
+        .navigationTitle("Hook 编译器")
+        .onAppear(perform: refresh)
+    }
+
+    private func refresh() {
+        let dir = "/var/mobile/Documents/DynamicLibraries"
+        generated = ((try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? [])
+            .filter { $0.hasSuffix(".dylib") }.sorted()
+    }
+
+    private func compile() {
+        busy = true
+        status = "编译中…"
+        var item = "{\"className\":\"\(className)\",\"methodName\":\"\(methodName)\",\"isClassMethod\":\(isClassMethod),\"hookType\":\"\(hookType)\""
+        if !returnValue.isEmpty { item += ",\"returnValue\":\"\(returnValue)\"" }
+        item += "}"
+        let json = "[\(item)]"
+        do {
+            let hooks = try HookConfigParser.parse(json)
+            let url = try HookConfigBuilder.build(hooks: hooks, name: outputName)
+            status = "产物：\(url.path)\n共 \(hooks.count) 条 hook"
+            refresh()
+        } catch {
+            status = "失败：\(error.localizedDescription)"
+        }
+        busy = false
+    }
+}
+
+// MARK: - 12 脱壳器
+
+@MainActor struct ModKitDecryptorView: View {
+    var body: some View {
+        Form {
+            Section(header: Text("组件")) {
+                statusRow("decrypt_helper.dylib")
+                statusRow("AVCodec.dylib")
+            }
+            Section(header: Text("使用方式"),
+                    footer: Text("需要先用「动态注入器」把 decrypt_helper.dylib 注入目标进程，再在目标内触发 dump。脱壳产物落到 Documents 目录。")) {
+                Label("1. 动态注入器 → 选择 decrypt_helper.dylib", systemImage: "1.circle")
+                Label("2. 启动目标 App 并进入主界面", systemImage: "2.circle")
+                Label("3. 注入后在目标内触发 dump", systemImage: "3.circle")
+            }
+            Section(header: Text("限制")) {
+                Label("App Store 签名 App 需要内核级授权，普通环境无法脱壳", systemImage: "exclamationmark.triangle")
+            }
+        }.navigationTitle("脱壳器")
+    }
+
+    private func statusRow(_ name: String) -> some View {
+        HStack {
+            Text(name).font(.system(.caption, design: .monospaced))
+            Spacer()
+            let ok = ModKitBundleLocator.locate(name) != nil
+            Text(ok ? "就绪" : "缺失").foregroundColor(ok ? .green : .red)
+        }
+    }
+}
+
+// MARK: - 13 自签/注入工具包
+
+@MainActor struct ModKitSideloadView: View {
+    private let tools = [
+        ("ct_bypass", "CoreTrust 绕过"),
+        ("trollstorehelper", "TrollStore 安装辅助"),
+        ("insert_dylib", "静态注入 load command"),
+        ("optool", "修改 Mach-O load command"),
+        ("install_name_tool", "改 install_name"),
+        ("ldid", "伪签名")
+    ]
+    private let recipes: [(String, String)] = [
+        ("静态注入 dylib",
+         "insert_dylib --strip-codesig --inplace @executable_path/Payload.dylib Target.app/Target"),
+        ("optool 添加 load command",
+         "optool install -c load -p @executable_path/Payload.dylib -t Target.app/Target"),
+        ("修改 install_name",
+         "install_name_tool -change @executable_path/old.dylib @executable_path/new.dylib Binary"),
+        ("CoreTrust 绕过",
+         "ct_bypass -r Minis.app/Minis"),
+        ("伪签名可执行文件",
+         "ldid -S Binary")
+    ]
+
+    var body: some View {
+        Form {
+            Section(header: Text("工具"), footer: Text("路径：App 包内 ReverseBin/")) {
+                ForEach(tools, id: \.0) { item in
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item.0).font(.system(.caption, design: .monospaced))
+                            Text(item.1).font(.caption2).foregroundColor(.secondary)
+                        }
+                        Spacer()
+                        let ok = ModKitBundleLocator.locate(item.0) != nil
+                        Text(ok ? "就绪" : "缺失").foregroundColor(ok ? .green : .red)
+                    }
+                }
+            }
+            Section(header: Text("常用命令"), footer: Text("点击复制，粘贴到「终端」执行。")) {
                 ForEach(recipes, id: \.0) { item in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(item.0).font(.caption).foregroundStyle(.secondary)
-                        Button {
-                            UIPasteboard.general.string = item.1
-                        } label: {
+                    Button {
+                        UIPasteboard.general.string = item.1
+                    } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(item.0).font(.caption).foregroundColor(.secondary)
                             Text(item.1)
                                 .font(.system(.caption2, design: .monospaced))
                                 .multilineTextAlignment(.leading)
@@ -349,27 +489,19 @@ SETTINGS_VIEWS = r'''
                     }
                 }
             }
-            Section {
-                Text("这些工具需在终端里手动执行，路径为 App 包内 ReverseBin/。静态注入修改的是二进制，重装 App 后失效。")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-        }
-        .navigationTitle("逆向工具箱")
+        }.navigationTitle("自签/注入工具包")
     }
 }
 
-// MARK: - 10 云备份（上游无 UI 且无源码，此处补：rclone 安装引导 + 常用命令）
+// MARK: - 10 云备份（rclone）
 
 @MainActor struct ModKitCloudBackupView: View {
-    @State private var status = ""
-    private let configPath = "/var/minis/home/.config/rclone/rclone.conf"
-
+    private let configDir = "/var/minis/home/.config/rclone"
     private let recipes: [(String, String)] = [
         ("安装 rclone", "apk add rclone"),
         ("查看版本", "rclone version"),
         ("交互式配置", "rclone config"),
         ("列出远端", "rclone lsd remote:"),
-        ("列出文件", "rclone ls remote:path"),
         ("上传目录", "rclone copy /var/minis/workspace remote:minis-backup -P"),
         ("下载目录", "rclone copy remote:minis-backup /var/minis/workspace -P"),
         ("同步（会删远端多余文件）", "rclone sync /var/minis/workspace remote:minis-backup -P"),
@@ -378,34 +510,28 @@ SETTINGS_VIEWS = r'''
 
     var body: some View {
         Form {
-            Section("状态") {
+            Section(header: Text("状态"),
+                    footer: Text("rclone 运行在 App 内置 Alpine 终端里，不在 iOS 主机上。")) {
                 HStack {
-                    Text("rclone")
+                    Text("rclone 配置目录")
                     Spacer()
-                    Text(installed ? "已安装" : "未安装")
-                        .foregroundStyle(installed ? Color.green : Color.orange)
+                    Text(installed ? "已存在" : "未创建")
+                        .foregroundColor(installed ? .green : .secondary)
                 }
-                HStack {
-                    Text("配置文件")
-                    Spacer()
-                    Text(FileManager.default.fileExists(atPath: configPath) ? "存在" : "未创建")
-                        .foregroundStyle(FileManager.default.fileExists(atPath: configPath)
-                                         ? Color.green : Color.secondary)
-                }
-                Button("重新检测") { refresh() }
+                Button("重新检测") { }
             }
-            Section("支持的远端") {
-                Text("S3 / WebDAV / SFTP / FTP / Azure Blob / OneDrive / Google Drive / Dropbox 等 70+")
-                    .font(.caption)
+            Section(header: Text("支持的远端")) {
+                Label("S3 / WebDAV / SFTP / FTP", systemImage: "externaldrive.connected.to.line.below")
+                Label("Azure Blob / OneDrive / Google Drive / Dropbox", systemImage: "cloud")
+                Label("共 70+ 种后端", systemImage: "square.stack.3d.up")
             }
-            Section("命令（点击复制到剪贴板）") {
+            Section(header: Text("命令"), footer: Text("点击复制，粘贴到「终端」执行。配置写入 \(configDir)，随 App 数据保留。")) {
                 ForEach(recipes, id: \.0) { item in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(item.0).font(.caption).foregroundStyle(.secondary)
-                        Button {
-                            UIPasteboard.general.string = item.1
-                            status = "已复制：\(item.1)"
-                        } label: {
+                    Button {
+                        UIPasteboard.general.string = item.1
+                    } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(item.0).font(.caption).foregroundColor(.secondary)
                             Text(item.1)
                                 .font(.system(.caption2, design: .monospaced))
                                 .multilineTextAlignment(.leading)
@@ -413,26 +539,11 @@ SETTINGS_VIEWS = r'''
                     }
                 }
             }
-            if !status.isEmpty {
-                Section("提示") { Text(status).font(.caption) }
-            }
-            Section {
-                Text("rclone 运行在 App 内置 Alpine 终端里，不在 iOS 主机上。先把命令复制出来，粘贴到「终端」执行；配置写入 \(configPath)，随 App 数据保留。")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-        }
-        .navigationTitle("云备份")
-        .onAppear(perform: refresh)
+        }.navigationTitle("云备份（rclone）")
     }
 
-    /// 主机侧无法直接看到 Alpine 内部，用配置文件存在性 + 常见路径做启发式判断
     private var installed: Bool {
-        FileManager.default.fileExists(atPath: configPath)
-            || FileManager.default.fileExists(atPath: "/var/minis/home/.config/rclone")
-    }
-
-    private func refresh() {
-        status = installed ? "检测到 rclone 配置目录" : "尚未检测到 rclone 配置"
+        FileManager.default.fileExists(atPath: configDir)
     }
 }
 '''
@@ -448,11 +559,11 @@ def patch_integration(dest):
     patch(f, '        if name == "github" {',
           DISPATCH + '        if name == "github" {',
           label='[分发] hook_compile / dylib_inject')
-    patch(f, SETTINGS_ANCHOR, SETTINGS_NEW, label='[设置页] 6 个新入口')
+    patch(f, SETTINGS_ANCHOR, SETTINGS_NEW, label='[设置页] 8 个 FEATURES.md 正式名入口')
     t = f.read_text(encoding='utf-8')
     if 'ModKitCloudBackupView' not in t:
         f.write_text(t + SETTINGS_VIEWS, encoding='utf-8')
-        log('[设置页] 反检测/注入Hook/工具箱/云备份 视图 ✓')
+        log('[设置页] 反检测/注入器/Hook/脱壳/自签/云备份 视图 ✓')
 
 
 NEW_CASE = (
@@ -594,7 +705,9 @@ def main():
     print()
     log('ModKit 共 %d 个 Swift 文件' % len(list(dest.glob('*.swift'))))
     log('01/04 原封源码 + ModKitShim（无需桥接头）')
-    log('入口：宿主/GitHub/终端/上下文/单会话/逆向分析/目标App/思维/抓包/中转站/反检测/注入Hook/工具箱/云备份')
+    log('入口：宿主访问/GitHub/终端/上下文/单会话/逆向分析/目标App/思维注入/'
+        '动态注入器/Hook编译器/HTTP-HTTPS抓包代理/反检测脚本/中转站与额度/'
+        '云备份(rclone)/脱壳器/自签-注入工具包')
     log('排除：02 kfd、14 品牌')
 
 
