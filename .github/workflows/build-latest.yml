@@ -136,7 +136,7 @@ jobs:
             upstream/deps/resources
             upstream/deps/.cache
             upstream/deps/ish/build-native
-          key: native-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('upstream/deps/build_*.sh', 'upstream/deps/prepare_alpine_rootfs.sh', 'upstream/.gitmodules', 'upstream/deps/rclone-mobile/go.sum') }}-v6
+          key: native-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('upstream/deps/build_*.sh', 'upstream/deps/prepare_alpine_rootfs.sh', 'upstream/.gitmodules', 'upstream/deps/rclone-mobile/go.sum') }}-v7
       - name: Prefetch Alpine minirootfs (multi-mirror, retry)
         continue-on-error: true
         run: |
@@ -198,8 +198,6 @@ jobs:
           (cd upstream && ./deps/build_ish.sh) 2>&1 | tee logs/ish.log
       - name: Alpine rootfs
         # rootfs 只影响 App 内置 Alpine 终端，不影响主程序编译。
-        # meson 在 macOS 上的编译器探测会追加 -lrt（已用 shim 缓解），
-        # 但仍可能因 fakefsify 构建失败 —— 不让它阻断 IPA 产出。
         continue-on-error: true
         if: steps.native-cache.outputs.cache-hit != 'true'
         run: |
