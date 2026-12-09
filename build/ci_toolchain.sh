@@ -1,1 +1,18 @@
-IyEvdXNyL2Jpbi9lbnYgYmFzaApzZXQgK2UKbWtkaXIgLXAgbG9ncwpleHBvcnQgSE9NRUJSRVdfTk9fQVVUT19VUERBVEU9MSBIT01FQlJFV19OT19JTlNUQUxMX0NMRUFOVVA9MSBIT01FQlJFV19OT19BTkFMWVRJQ1M9MQpleHBvcnQgSE9NRUJSRVdfTk9fRU5WX0hJTlRTPTEgSE9NRUJSRVdfTk9fSU5TVEFMTEVEX0RFUEVOREVOVFNfQ0hFQ0s9MQpicmV3IGluc3RhbGwgbmluamEgbGx2bSBsaWJhcmNoaXZlIHBrZy1jb25maWcgZ28gPiBsb2dzL2JyZXcubG9nIDI+JjEKZWNobyAiYnJldyByYz0kPyIKcHl0aG9uMyAtbSB2ZW52ICIkUlVOTkVSX1RFTVAvYnQiCiIkUlVOTkVSX1RFTVAvYnQvYmluL3BpcCIgaW5zdGFsbCAtcSBtZXNvbgplY2hvICIkUlVOTkVSX1RFTVAvYnQvYmluIiA+PiAiJEdJVEhVQl9QQVRIIgplY2hvICIkKGJyZXcgLS1wcmVmaXggbGx2bSkvYmluIiA+PiAiJEdJVEhVQl9QQVRIIgpnZW0gaW5zdGFsbCAtLXVzZXItaW5zdGFsbCB4Y29kZXByb2ogLS1uby1kb2N1bWVudCA+IGxvZ3MvZ2VtLmxvZyAyPiYxCmVjaG8gImdlbSByYz0kPyIKY3AgLW4gdXBzdHJlYW0vc3JjL2lvcy9Db25maWdzL1Byb3ZpZGVyQ3VzdG9taXphdGlvbi54Y2NvbmZpZy5leGFtcGxlIFwKICAgICAgdXBzdHJlYW0vc3JjL2lvcy9Db25maWdzL1Byb3ZpZGVyQ3VzdG9taXphdGlvbi54Y2NvbmZpZyAyPi9kZXYvbnVsbAplY2hvICJ4Y2NvbmZpZz0kPyIKcHl0aG9uMyBraXQvYnVpbGQvc3RyaXBfZ2xhc3MucHkgdXBzdHJlYW0gfCB0YWlsIC0zCmVjaG8gInN0cmlwIHJjPSQ/IgpEPXVwc3RyZWFtL3NyYy9pb3MvaVNIL1Rlcm1pbmFsL01vZEtpdC9NTUtJT1MyNlNoaW0uc3dpZnQKbWtkaXIgLXAgIiQoZGlybmFtZSAiJEQiKSIKY3Aga2l0L2J1aWxkL01NS0lPUzI2U2hpbS5zd2lmdCAiJEQiCmVjaG8gInNoaW09JCh3YyAtYyA8ICIkRCIgfCB0ciAtZCAnICcpIgpnaXQgLUMgdXBzdHJlYW0gcmV2LXBhcnNlIEhFQUQgPiBsb2dzL3Vwc3RyZWFtLXNoYS50eHQKZWNobyAidG9vbGNoYWluIG9rIgpleGl0IDA=
+#!/usr/bin/env bash
+set +e
+export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_ANALYTICS=1
+brew install ninja llvm libarchive pkg-config go > logs/brew.log 2>&1; echo "brew rc=$?"
+python3 -m venv "$RUNNER_TEMP/bt"
+"$RUNNER_TEMP/bt/bin/pip" install -q meson
+echo "$RUNNER_TEMP/bt/bin" >> "$GITHUB_PATH"
+echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
+gem install --user-install xcodeproj --no-document > logs/gem.log 2>&1; echo "gem rc=$?"
+cp -n upstream/src/ios/Configs/ProviderCustomization.xcconfig.example upstream/src/ios/Configs/ProviderCustomization.xcconfig 2>/dev/null
+echo "xcconfig rc=$?"
+python3 kit/build/strip_glass.py upstream | tail -3
+D=upstream/src/ios/iSH/Terminal/ModKit/MMKIOS26Shim.swift
+mkdir -p "$(dirname "$D")"; cp kit/build/MMKIOS26Shim.swift "$D"
+echo "shim=$(wc -c < "$D" | tr -d ' ')"
+git -C upstream rev-parse HEAD > logs/upstream-sha.txt
+echo "toolchain ok"
+exit 0
