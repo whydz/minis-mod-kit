@@ -14,9 +14,9 @@ echo "gem rc=$?"
 cp -n upstream/src/ios/Configs/ProviderCustomization.xcconfig.example \
       upstream/src/ios/Configs/ProviderCustomization.xcconfig 2>/dev/null
 echo "xcconfig=$?"
-D=upstream/src/ios/iSH/Terminal/ModKit/MMKIOS26Compat.swift
+D=upstream/src/ios/iSH/Terminal/ModKit/MMKIOS26Shim.swift
 mkdir -p "$(dirname "$D")"
-cp kit/build/MMKIOS26Compat.swift "$D"
+cp kit/build/MMKIOS26Shim.swift "$D"
 echo "shim=$(wc -c < "$D" | tr -d ' ')"
 git -C upstream rev-parse HEAD > logs/upstream-sha.txt
 echo "toolchain ok"
