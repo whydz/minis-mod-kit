@@ -197,7 +197,6 @@ jobs:
           export PKG_CONFIG_PATH="$(brew --prefix libarchive)/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
           (cd upstream && ./deps/build_ish.sh) 2>&1 | tee logs/ish.log
       - name: Alpine rootfs
-        # rootfs 只影响 App 内置 Alpine 终端，不影响主程序编译。
         continue-on-error: true
         if: steps.native-cache.outputs.cache-hit != 'true'
         run: |
@@ -244,8 +243,16 @@ jobs:
           if test -f logs/ish.log; then tail -100 logs/ish.log; fi
       - name: Build integrated iOS app
         run: |
-          set -euo pipefail
-          xcodebuild -project upstream/src/ios/Minis.xcodeproj -scheme Minis -configuration Release -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' build 2>&1 | tee logs/xcodebuild.log
+          set -uo pipefail
+          rc=0
+          xcodebuild -project upstream/src/ios/Minis.xcodeproj -scheme Minis -configuration Release -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' build 2>&1 | tee logs/xcodebuild.log || rc=${PIPESTATUS[0]}
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::xcodebuild exit=$rc"
+            grep -E "error: |fatal error: " logs/xcodebuild.log | head -40 | sed 's/%/%25/g; s/\r//g' | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit "$rc"
+          fi
       - name: Stage reverse runtime into app bundle
         run: |
           set -euo pipefail
