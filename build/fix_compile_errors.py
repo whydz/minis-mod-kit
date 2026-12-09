@@ -2,8 +2,14 @@
 # -*- coding: utf-8 -*-
 """fix_compile_errors.py — 修复 ModKit 层与上游的编译期不匹配。
 
-由 install_reverse_runtime.py 末尾调用。每项修复都幂等、可重入。
-设计原则：只做"补齐缺失的最小适配"，不改动任何业务逻辑。
+由 integrate_latest.py 末尾调用（在 install_reverse_runtime.py 之后）。
+每项修复都幂等、可重入。只做"补齐缺失的最小适配"，不改动业务逻辑。
+
+修复清单：
+  1. core_POSIXRunner   补 import Darwin（WIFEXITED / WEXITSTATUS）
+  2. RelaySettingsView  插值 specifier → String(format:)
+  3. MMKBinaryDelivery  补 3 参数 init（install_analysis_runtime 按此调用）
+  4. ModKitIntegration  补 personaTarget + inject(target:)
 """
 import pathlib
 import sys
@@ -17,20 +23,18 @@ def warn(msg):
     print('[!] fix: ' + msg, flush=True)
 
 
-# ---------------------------------------------------------------- 1
 def fix_posix_macros(dest):
     """core_POSIXRunner 使用 WIFEXITED/WEXITSTATUS，需 Darwin 可见。"""
     for path in dest.glob('core_POSIXRunner.swift'):
         text = path.read_text(encoding='utf-8')
         if 'import Darwin' in text:
-            return
+            continue
         path.write_text('import Darwin\n' + text, encoding='utf-8')
         log('core_POSIXRunner: 补 import Darwin')
 
 
-# ---------------------------------------------------------------- 2
 def fix_relay_format(dest):
-    """LabeledContent(value:) 是 StringProtocol，不支持插值 specifier。"""
+    """LabeledContent(value:) 接受 StringProtocol，不支持插值 specifier。"""
     replacements = [
         (
             'LabeledContent("余额", value: "\\(quota.balance, specifier: "%.2f") \\(quota.currency)")',
@@ -55,10 +59,9 @@ def fix_relay_format(dest):
             log('RelaySettingsView: specifier → String(format:)')
 
 
-# ---------------------------------------------------------------- 3
 def add_binary_delivery_compat(dest):
-    """install_analysis_runtime.py 按 3 参数调用 MMKBinaryDelivery，
-    但 release 版 BinaryDelivery 只有 workspace 一个参数。加兼容 init。"""
+    """install_analysis_runtime.py 按 3 参数构造 MMKBinaryDelivery，
+    而 release 版 BinaryDelivery 只有 workspace。补兼容 init。"""
     target = dest / 'ModKitCompat.swift'
     if target.exists():
         return
@@ -76,12 +79,11 @@ def add_binary_delivery_compat(dest):
         '}\n',
         encoding='utf-8',
     )
-    log('生成 ModKitCompat.swift: MMKBinaryDelivery 3 参数 init')
+    log('ModKitCompat.swift: MMKBinaryDelivery 3 参数 init')
 
 
-# ---------------------------------------------------------------- 4
 def add_persona_target(dest):
-    """AgentLoop 调用 ModKitRuntime.personaTarget(entryId:groupId:)，
+    """AIChatViewModel+AgentLoop 调用 ModKitRuntime.personaTarget(entryId:groupId:)，
     需在 ModKitIntegration 中提供。"""
     path = dest / 'ModKitIntegration.swift'
     if not path.exists():
@@ -113,31 +115,16 @@ def add_persona_target(dest):
     log('ModKitIntegration: 补 personaTarget + inject(target:)')
 
 
-# ---------------------------------------------------------------- 5
-def strip_duplicate_views(dest):
-    """若 ModKitIntegration 末尾已含视图块，先剥离，保证只有一份声明。"""
-    path = dest / 'ModKitIntegration.swift'
-    if not path.exists():
-        return
-    text = path.read_text(encoding='utf-8')
-    marker = '// MARK: - 反检测脚本'
-    index = text.find(marker)
-    if index < 0:
-        return
-    if 'ModKitSideloadView' not in text[index:]:
-        return
-    path.write_text(text[:index].rstrip() + '\n', encoding='utf-8')
-    log('ModKitIntegration: 剥离已存在的视图块（避免重复声明）')
-
-
 def main():
+    if len(sys.argv) < 2:
+        warn('缺少 upstream 参数，跳过')
+        return
     upstream = pathlib.Path(sys.argv[1])
     dest = upstream / 'src' / 'ios' / 'iSH' / 'Terminal' / 'ModKit'
     if not dest.is_dir():
         warn('ModKit 目录不存在，跳过全部修复')
         return
 
-    strip_duplicate_views(dest)
     fix_posix_macros(dest)
     fix_relay_format(dest)
     add_binary_delivery_compat(dest)
