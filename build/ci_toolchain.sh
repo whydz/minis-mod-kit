@@ -9,6 +9,7 @@ set +e +o pipefail
 set -u
 
 say() { printf '\n==> %s\n' "$*"; }
+rc_of() { printf '    rc=%s\n' "$1"; }
 
 mkdir -p logs
 BREW_LOG=logs/brew-install.log
@@ -29,8 +30,8 @@ say "环境"
   echo "brew:  $(brew --version | head -1)"
 } 2>&1
 
-say "brew 依赖（关闭自动更新，逐条容错）"
-BREW_PKGS=(ninja llvm libarchive pkg-config go autoconf automake libtool)
+say "brew 依赖（llvm / go 已剔除：clang 用 Xcode 自带，rclone 不在范围内）"
+BREW_PKGS=(ninja libarchive pkg-config autoconf automake libtool)
 for pkg in "${BREW_PKGS[@]}"; do
   if brew list --versions "$pkg" >/dev/null 2>&1; then
     printf '    %-16s 已安装\n' "$pkg"
