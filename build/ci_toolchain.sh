@@ -27,6 +27,8 @@ else
   echo "shim=$(wc -c < "$D" | tr -d ' ')"
   python3 kit/build/patch_ios26_apis.py --upstream upstream > logs/patch-ios26.log 2>&1
   echo "patch-ios26 rc=$?"; tail -n 8 logs/patch-ios26.log
+  python3 kit/build/patch_ios18_healthkit.py upstream > logs/patch-healthkit.log 2>&1
+  echo "patch-healthkit rc=$?"; tail -n 4 logs/patch-healthkit.log
 fi
 git -C upstream rev-parse HEAD > logs/upstream-sha.txt
 echo "toolchain ok"
