@@ -5,7 +5,7 @@
   1. 拷贝 6 个模块源码并做 MMK 前缀改名
   2. 写入 ModKitIntegration.swift
   3. 打 4 处锚点补丁（设置页入口 / 工具定义 / 分发 / 上下文窗口）
-  4. 依次调用子步骤脚本（含 compile 修复与运行时安装）
+  4. 依次调用子步骤脚本（含 compile 修复、UI 图标、运行时安装）
 """
 import argparse
 import json
@@ -91,7 +91,7 @@ def patch(rel, old, new):
 
 patch('Views/Settings/SettingsSheet.swift',
       '                Section("Agent Runtime") {',
-      '                Section { NavigationLink { ModKitSettingsView() } label: { Label("扩展功能", systemImage: "wrench.and.screwdriver") } }\n'
+      '                Section { NavigationLink { ModKitSettingsView() } label: { Label { Text("扩展功能") } icon: { Image(systemName: "wrench.and.screwdriver.fill").font(.system(size: 9)).foregroundStyle(.white).frame(width: 21, height: 21).background(.indigo, in: Circle()) } } }\n'
       '                Section("Agent Runtime") {')
 
 patch('Agent/Chat/AIChatViewModel+ToolDefinitions.swift',
@@ -167,6 +167,8 @@ run_step('install_reverse_runtime',
           '--upstream', str(u), '--repo', str(k)])
 run_step('fix_compile_errors',
          [sys.executable, str(k / 'build/fix_compile_errors.py'), str(u)])
+run_step('patch_settings_icons',
+         [sys.executable, str(k / 'build/patch_settings_icons.py'), str(u)])
 run_step('fix_backup_isolation',
          [sys.executable, str(k / 'build/fix_backup_isolation.py'), str(u)])
 
