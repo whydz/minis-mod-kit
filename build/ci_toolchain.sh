@@ -10,6 +10,11 @@ echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
 gem install --user-install xcodeproj --no-document > logs/gem.log 2>&1; echo "gem rc=$?"
 cp -n upstream/src/ios/Configs/ProviderCustomization.xcconfig.example upstream/src/ios/Configs/ProviderCustomization.xcconfig 2>/dev/null
 echo "xcconfig rc=$?"
+
+# Hook 引擎模板源码的字面量必须先修好，install_reverse_runtime 才能编出 dylib
+python3 kit/build/fix_fuckengine.py --repo kit > logs/fix-fuckengine.log 2>&1
+echo "fix-fuckengine rc=$?"; tail -n 5 logs/fix-fuckengine.log
+
 SDKVER=$(xcrun --sdk iphoneos --show-sdk-version 2>/dev/null)
 SDKMAJ=$(printf '%s' "$SDKVER" | cut -d. -f1)
 echo "iphoneos SDK=$SDKVER major=${SDKMAJ:-unknown}"
