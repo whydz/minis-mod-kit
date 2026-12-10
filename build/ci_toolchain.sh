@@ -29,7 +29,18 @@ for pkg in ninja llvm libarchive pkg-config go; do
 done
 echo "brew phase done"
 
-# git 子模块走 HTTPS：网络卡住时 git 会无限等待（run 56 因此卡了 132 分钟）。
+# iSH 的 libapps 子模块必须在 build_ish.sh 之前拉好：那一步用的是
+# `git submodule update --init --recursive`，本身没有超时保护，网络卡住
+# 就会挂到 job 上限（run 56 卡了 132 分钟）。这里预拉并限时 300 秒，
+# 拉成功了 build_ish.sh 里的判断就直接跳过，拉不动也不拖住整轮。
+if [ -d upstream/deps/ish ]; then
+  ( cd upstream/deps/ish && timeout 300 git submodule update --init --recursive ) \
+    > logs/submodule.log 2>&1
+  echo "submodule rc=$?"
+  tail -n 5 logs/submodule.log
+fi
+
+# git 子模块走 HTTPS：网络卡住时 git 会无限等待。
 # 低于 1KB/s 持续 30 秒即中止，让失败快速暴露而不是挂死。
 git config --global http.lowSpeedLimit 1000
 git config --global http.lowSpeedTime 30
