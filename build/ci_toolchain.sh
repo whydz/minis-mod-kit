@@ -29,6 +29,12 @@ for pkg in ninja llvm libarchive pkg-config go; do
 done
 echo "brew phase done"
 
+# git 子模块走 HTTPS：网络卡住时 git 会无限等待（run 56 因此卡了 132 分钟）。
+# 低于 1KB/s 持续 30 秒即中止，让失败快速暴露而不是挂死。
+git config --global http.lowSpeedLimit 1000
+git config --global http.lowSpeedTime 30
+git config --global http.postBuffer 524288000
+
 python3 -m venv "$RUNNER_TEMP/bt" > logs/venv.log 2>&1
 "$RUNNER_TEMP/bt/bin/pip" install -q meson >> logs/venv.log 2>&1; echo "meson rc=$?"
 echo "$RUNNER_TEMP/bt/bin" >> "$GITHUB_PATH"
