@@ -2,11 +2,38 @@
 set +e
 mkdir -p logs
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_ANALYTICS=1
-brew install ninja llvm libarchive pkg-config go > logs/brew.log 2>&1; echo "brew rc=$?"
-python3 -m venv "$RUNNER_TEMP/bt"
-"$RUNNER_TEMP/bt/bin/pip" install -q meson
+export HOMEBREW_NO_ENV_HINTS=1
+export HOMEBREW_CURL_RETRIES=3
+
+# brew 是这一步唯一会无限挂住的操作：网络卡住时 curl 不返回，整步卡死。
+# 每个包单独限时，失败就记日志继续——缺 go 时 rclone 那步已有兜底。
+install_pkg() {
+  name="$1"
+  if brew list --formula "$name" >/dev/null 2>&1; then
+    echo "$name already installed"
+    return 0
+  fi
+  echo "installing $name"
+  timeout 420 brew install "$name" >> logs/brew.log 2>&1
+  rc=$?
+  if [ "$rc" -eq 124 ]; then
+    echo "::warning::brew install $name timed out (420s), continuing"
+  elif [ "$rc" -ne 0 ]; then
+    echo "::warning::brew install $name exit=$rc, continuing"
+  fi
+  return 0
+}
+
+for pkg in ninja llvm libarchive pkg-config go; do
+  install_pkg "$pkg"
+done
+echo "brew phase done"
+
+python3 -m venv "$RUNNER_TEMP/bt" > logs/venv.log 2>&1
+"$RUNNER_TEMP/bt/bin/pip" install -q meson >> logs/venv.log 2>&1; echo "meson rc=$?"
 echo "$RUNNER_TEMP/bt/bin" >> "$GITHUB_PATH"
-echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
+LLVMBIN="$(brew --prefix llvm 2>/dev/null)/bin"
+if [ -d "$LLVMBIN" ]; then echo "$LLVMBIN" >> "$GITHUB_PATH"; fi
 gem install --user-install xcodeproj --no-document > logs/gem.log 2>&1; echo "gem rc=$?"
 cp -n upstream/src/ios/Configs/ProviderCustomization.xcconfig.example upstream/src/ios/Configs/ProviderCustomization.xcconfig 2>/dev/null
 echo "xcconfig rc=$?"
