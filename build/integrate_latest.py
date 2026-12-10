@@ -167,6 +167,8 @@ run_step('install_reverse_runtime',
           '--upstream', str(u), '--repo', str(k)])
 run_step('fix_compile_errors',
          [sys.executable, str(k / 'build/fix_compile_errors.py'), str(u)])
+run_step('fix_backup_isolation',
+         [sys.executable, str(k / 'build/fix_backup_isolation.py'), str(u)])
 
 print(json.dumps({
     'modules': modules,
