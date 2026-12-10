@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""fix_compile_errors.py — xcodebuild 报出的 Swift 编译错误定桩修补。
+"""fix_compile_errors.py — xcodebuild 报出的 Swift/ObjC 编译错误定桩修补。
 
-覆盖 run 37/38/50/51/52 的错误：
+覆盖 run 37/38/50/51/52/53 的错误：
   1. ModKitRuntime 缺 personaTarget / inject(_:model:target:)
   2. core_POSIXRunner 的 WIFEXITED / WEXITSTATUS（iOS SDK 不导出）
   3. RelaySettingsView 插值 specifier
   4. AlarmListView 直接调 AlarmOffloadBridge（AlarmKit 缺失）
   5. ModKitAnalysisRuntime / ModKitCompat 死代码
-  6. Intent 的 dialog: Substring 插值
+  6. FuckEngine.m / FuckEngineStub.m 混进 app target（dylib 模板原料）
+  7. Intent 的 dialog: Substring 插值
 
 约定：锚点先判存在再判唯一，漂移降级 warn；每步独立 try/except；
 必要修复失败输出 ::error::，让 CI 红在这一步。
@@ -250,7 +251,29 @@ def drop_dead_files(dest):
         log('无死代码')
 
 
-# ---------------------------------------------------------------- 6. Intent 插值
+# ---------------------------------------------------------------- 6. 模板源码出 app target
+
+TEMPLATE_FILES = ('FuckEngine.m', 'FuckEngineStub.m')
+
+
+def drop_template_sources(dest):
+    """`FuckEngine.m` / `FuckEngineStub.m` 是 dylib 模板原料，由
+    hook_template.py 单独编成 FuckEngine.dylib；被复制进同步组后会编进
+    app 本体（Swift 侧零引用，纯死代码），且其 ObjC 缺陷会直接打断 app
+    构建（run 53 即死于此）。从同步组移除。"""
+    removed = []
+    for name in TEMPLATE_FILES:
+        path = dest / ('upstream_' + name)
+        if path.exists():
+            path.unlink()
+            removed.append(path.name)
+    if removed:
+        log('模板源码移出 app target：' + ', '.join(removed))
+    else:
+        log('模板源码不在 app target 内')
+
+
+# ---------------------------------------------------------------- 7. Intent 插值
 
 def fix_intent_dialogs(upstream):
     """dialog: 收 LocalizedStringResource，其 Substring 插值只在 iOS 26 SDK。"""
@@ -287,6 +310,7 @@ def main():
         ('插值 specifier', lambda: fix_relay_format(dest)),
         ('AlarmKit 调用点', lambda: fix_alarm_callsites(upstream)),
         ('死代码清理', lambda: drop_dead_files(dest)),
+        ('模板源码出 target', lambda: drop_template_sources(dest)),
         ('Intent 插值', lambda: fix_intent_dialogs(upstream)),
     ):
         try:
