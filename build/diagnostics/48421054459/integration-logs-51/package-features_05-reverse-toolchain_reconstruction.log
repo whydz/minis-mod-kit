@@ -1,0 +1,9 @@
+Building for debugging...
+[0/2] Write sources
+[1/2] Write swift-version--79AA4F9932D1E87A.txt
+[3/6] Compiling ReverseAnalysisKit AppCatalog.swift
+[4/6] Emitting module ReverseAnalysisKit
+[5/6] Compiling ReverseAnalysisKit BinaryInspector.swift
+[6/6] Compiling ReverseAnalysisKit AnalysisViews.swift
+[7/7] Compiling ReverseAnalysisKit ReverseTools.swift
+Build complete! (25.42s)

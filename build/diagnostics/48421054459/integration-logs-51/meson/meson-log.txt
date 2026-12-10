@@ -1,0 +1,334 @@
+Build started at 2026-12-09T22:41:42.902452
+Main binary: /Users/runner/work/_temp/bt/bin/python3.14
+Build Options: -Dbuildtype=release -Db_ndebug=true -Dlog= -Dlog_handler=nslog -Dkernel=ish -Dengine=asbestos -Dguest_arch=arm64 -Djit=true -Djit_emit=false --cross-file=/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/ios-cross.txt
+Python system: Darwin
+The Meson build system
+Version: 1.12.1
+Source dir: /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish
+Build dir: /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios
+Build type: cross build
+Project name: ish
+Project version: undefined
+-----------
+Detecting compiler via: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 --version` -> 0
+stdout:
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+Target: arm64-apple-darwin24.6.0
+Thread model: posix
+InstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+-----------
+Running command: -x c -E -dM -
+-----
+-----------
+Detecting linker via: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 -Wl,--version -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/lib` -> 1
+stderr:
+ld: unknown options: --version 
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+-----------
+-----------
+Detecting Apple linker via: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 -Wl,-v -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/lib` -> 0
+stderr:
+@(#)PROGRAM:ld PROJECT:ld-1167.5
+BUILD 01:44:07 Apr 30 2025
+configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em
+will use ld-classic for: armv6 armv7 armv7s i386 armv6m armv7k armv7m armv7em
+LTO support using: LLVM version 17.0.0 (static support for 29, runtime is 29)
+TAPI support using: Apple TAPI version 17.0.0 (tapi-1700.0.3.5)
+-----------
+Sanity check compiler command line: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 -o sanity_check_for_c_cross.exe sanity_check_for_c.c -c
+Sanity check compile stdout:
+
+-----
+Sanity check compile stderr:
+
+-----
+Cannot run cross check
+C compiler for the host machine: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 (clang 17.0.0 "Apple clang version 17.0.0 (clang-1700.0.13.5)")
+C linker for the host machine: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 ld64 1167.5
+-----------
+Detecting archiver via: `ar --version` -> 1
+stderr:
+usage:  ar -d [-TLsv] archive file ...
+	ar -m [-TLsv] archive file ...
+	ar -m [-abiTLsv] position archive file ...
+	ar -p [-TLsv] archive [file ...]
+	ar -q [-cTLsv] archive file ...
+	ar -r [-cuTLsv] archive file ...
+	ar -r [-abciuTLsv] position archive file ...
+	ar -t [-TLsv] archive [file ...]
+	ar -x [-ouTLsv] archive [file ...]
+-----------
+-----------
+Detecting compiler via: `cc --version` -> 0
+stdout:
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+Target: x86_64-apple-darwin24.6.0
+Thread model: posix
+InstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+-----------
+Running command: -x c -E -dM -
+-----
+-----------
+Detecting linker via: `cc -Wl,--version` -> 1
+stderr:
+ld: unknown options: --version 
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+-----------
+-----------
+Detecting Apple linker via: `cc -Wl,-v` -> 0
+stderr:
+@(#)PROGRAM:ld PROJECT:ld-1167.5
+BUILD 01:44:07 Apr 30 2025
+configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em
+will use ld-classic for: armv6 armv7 armv7s i386 armv6m armv7k armv7m armv7em
+LTO support using: LLVM version 17.0.0 (static support for 29, runtime is 29)
+TAPI support using: Apple TAPI version 17.0.0 (tapi-1700.0.3.5)
+-----------
+Sanity check compiler command line: cc -o sanity_check_for_c.exe sanity_check_for_c.c
+Sanity check compile stdout:
+
+-----
+Sanity check compile stderr:
+
+-----
+Sanity check built target output for build machine c compiler
+ -- Running test binary command:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/sanity_check_for_c.exe
+-----------
+Sanity check: `/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/sanity_check_for_c.exe` -> 0
+ -- stdout:
+ 
+ -- stderr:
+ 
+ -- returncode: 0
+C compiler for the build machine: cc (clang 17.0.0 "Apple clang version 17.0.0 (clang-1700.0.13.5)")
+C linker for the build machine: cc ld64 1167.5
+-----------
+Detecting archiver via: `llvm-ar-17 --version` -> [Errno 2] No such file or directory: 'llvm-ar-17'
+-----------
+Detecting archiver via: `llvm-ar --version` -> 0
+stdout:
+Homebrew LLVM version 22.1.8
+  Optimized build.
+-----------
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: aarch64
+Host machine cpu: aarch64
+Target machine cpu family: aarch64
+Target machine cpu: aarch64
+Run-time dependency threads found: YES
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpaqzic360
+Code:
+int main(void) { return 0; }
+
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/lib /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpaqzic360/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpaqzic360/output.exe -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -lrt -Wl,-undefined,dynamic_lookup` -> 0
+stderr:
+ld: warning: -undefined dynamic_lookup is deprecated on iOS
+ld: warning: ignoring file '/Users/runner/work/_temp/librt-shim/librt.dylib': found architecture 'x86_64', required architecture 'arm64'
+-----------
+Library rt found: YES
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp0nw4e0pu
+Code:
+int main(void) { return 0; }
+
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/lib /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp0nw4e0pu/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp0nw4e0pu/output.exe -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -lm -Wl,-undefined,dynamic_lookup` -> 0
+stderr:
+ld: warning: -undefined dynamic_lookup is deprecated on iOS
+-----------
+Library m found: YES
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp0pzo1ubg
+Code:
+int main(void) { return 0; }
+
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/lib /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp0pzo1ubg/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp0pzo1ubg/output.exe -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -ldl -Wl,-undefined,dynamic_lookup` -> 0
+stderr:
+ld: warning: -undefined dynamic_lookup is deprecated on iOS
+-----------
+Library dl found: YES
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp51v_buxp
+Code:
+int main(void) { return 0; }
+
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/lib /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp51v_buxp/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp51v_buxp/output.exe -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -lsqlite3 -Wl,-undefined,dynamic_lookup` -> 0
+stderr:
+ld: warning: -undefined dynamic_lookup is deprecated on iOS
+-----------
+Library sqlite3 found: YES
+Program /usr/local/opt/llvm/bin/clang found: YES (/usr/local/opt/llvm/bin/clang)
+Program ./check-cc-arm64.sh found: YES (/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/vdso/arm64/./check-cc-arm64.sh)
+Running command: /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/vdso/arm64/./check-cc-arm64.sh /usr/local/opt/llvm/bin/clang
+--- stdout ---
+ARM64 cross-compiler check passed
+
+--- stderr ---
+
+
+Program tools/staticdefine.sh found: YES (/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/tools/staticdefine.sh)
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmppgs_ul03
+Code:
+int main(void) { return 0; }
+
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/lib /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmppgs_ul03/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmppgs_ul03/output.exe -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -lunicorn -Wl,-undefined,dynamic_lookup` -> 1
+stderr:
+ld: warning: -undefined dynamic_lookup is deprecated on iOS
+ld: library 'unicorn' not found
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+-----------
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpu8r6ny92
+Code:
+
+        #include <stddef.h>
+        int main(void) {
+            void * something;
+            return 0;
+        }
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpu8r6ny92/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpu8r6ny92/output.obj -c -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument` -> 0
+Running compile:
+Working directory:  /var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmpvxr5kl77
+Code:
+
+        
+        #ifndef sizeof(void *)
+        # define sizeof(void *) "MESON_GET_DEFINE_UNDEFINED_SENTINEL"
+        #endif
+        "MESON_GET_DEFINE_DELIMITER_START"
+sizeof(void *)
+"MESON_GET_DEFINE_DELIMITER_END"
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmpvxr5kl77/testfile.c -E -P -P -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration` -> 1
+stdout:
+"MESON_GET_DEFINE_DELIMITER_START"
+sizeof(void *)
+"MESON_GET_DEFINE_DELIMITER_END"
+-----------
+stderr:
+/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmpvxr5kl77/testfile.c:3:23: warning: extra tokens at end of #ifndef directive [-Wextra-tokens]
+    3 |         #ifndef sizeof(void *)
+      |                       ^
+      |                       //
+/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmpvxr5kl77/testfile.c:4:30: error: expected comma in macro parameter list
+    4 |         # define sizeof(void *) "MESON_GET_DEFINE_UNDEFINED_SENTINEL"
+      |                              ^
+1 warning and 1 error generated.
+-----------
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp71ujksx7
+Code:
+
+        #include <stddef.h>
+        int main(void) { static int a[1-2*!(sizeof(void *) >= 0)]; a[0]=0; return 0; }
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp71ujksx7/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp71ujksx7/output.obj -c -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument` -> 0
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpzq_60amw
+Code:
+
+        #include <stddef.h>
+        int main(void) { static int a[1-2*!(sizeof(void *) > 0)]; a[0]=0; return 0; }
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpzq_60amw/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpzq_60amw/output.obj -c -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument` -> 0
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpkak9byt7
+Code:
+
+        #include <stddef.h>
+        int main(void) { static int a[1-2*!(sizeof(void *) > 1)]; a[0]=0; return 0; }
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpkak9byt7/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpkak9byt7/output.obj -c -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument` -> 0
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp9pn57rns
+Code:
+
+        #include <stddef.h>
+        int main(void) { static int a[1-2*!(sizeof(void *) > 3)]; a[0]=0; return 0; }
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp9pn57rns/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp9pn57rns/output.obj -c -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument` -> 0
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp7ol3sxvz
+Code:
+
+        #include <stddef.h>
+        int main(void) { static int a[1-2*!(sizeof(void *) > 7)]; a[0]=0; return 0; }
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp7ol3sxvz/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp7ol3sxvz/output.obj -c -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument` -> 0
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp_d2tnay0
+Code:
+
+        #include <stddef.h>
+        int main(void) { static int a[1-2*!(sizeof(void *) > 15)]; a[0]=0; return 0; }
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp_d2tnay0/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp_d2tnay0/output.obj -c -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument` -> 1
+stderr:
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp_d2tnay0/testfile.c:3:39: error: 'a' declared as an array with a negative size
+    3 |         int main(void) { static int a[1-2*!(sizeof(void *) > 15)]; a[0]=0; return 0; }
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+-----------
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp1p1et6db
+Code:
+
+        #include <stddef.h>
+        int main(void) { static int a[1-2*!(sizeof(void *) <= 11)]; a[0]=0; return 0; }
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp1p1et6db/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp1p1et6db/output.obj -c -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument` -> 0
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpdb85mie8
+Code:
+
+        #include <stddef.h>
+        int main(void) { static int a[1-2*!(sizeof(void *) <= 9)]; a[0]=0; return 0; }
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpdb85mie8/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpdb85mie8/output.obj -c -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument` -> 0
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp3hkswob1
+Code:
+
+        #include <stddef.h>
+        int main(void) { static int a[1-2*!(sizeof(void *) <= 8)]; a[0]=0; return 0; }
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp3hkswob1/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp3hkswob1/output.obj -c -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument` -> 0
+Running compile:
+Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpgkgs3vzi
+Code:
+
+-----------
+Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpgkgs3vzi/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpgkgs3vzi/output.obj -c -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument --print-search-dirs` -> 0
+stdout:
+programs: =/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+libraries: =/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17
+-----------
+Library unicorn found: NO
+Program tests/e2e/e2e.bash found: YES (/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/tests/e2e/e2e.bash)
+Adding test "e2e"
+Build targets in project: 6
+
+ish undefined
+
+  User defined options
+    Cross files: /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/ios-cross.txt
+    b_ndebug   : true
+    buildtype  : release
+    engine     : asbestos
+    guest_arch : arm64
+    jit        : true
+    jit_emit   : false
+    kernel     : ish
+    log        : 
+    log_handler: nslog
+
+Found ninja-1.13.2 at /usr/local/bin/ninja
+!meson_ci!/ci_include "/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/build.ninja"

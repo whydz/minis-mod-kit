@@ -1,0 +1,7 @@
+Building for debugging...
+[0/2] Write sources
+[1/2] Write swift-version--79AA4F9932D1E87A.txt
+[3/5] Compiling ContextWindowKit ContextWindow.swift
+[4/5] Emitting module ContextWindowKit
+[5/5] Compiling ContextWindowKit ContextLimitSettingsView.swift
+Build complete! (17.79s)

@@ -1,0 +1,5 @@
+{
+  "architecture": "aarch64-linux-musl",
+  "rootfs_sha256": "7ce515801c35e7b7b726254f07caed6219233e40dec34b088f8774784cb5db37",
+  "installer_sha256": "0053da9b09b73148730908e3a2f107821b8886e2fc924a1a96d1d0dcb1c945bf"
+}

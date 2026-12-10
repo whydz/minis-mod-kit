@@ -1,0 +1,635 @@
++ curl --fail --location --retry 3 -o /home/runner/work/minis-mod-kit/minis-mod-kit/guest-build/deps/.cache/alpine-minirootfs-3.21.0-aarch64.tar.gz https://dl-cdn.alpinelinux.org/alpine/v3.21/releases/aarch64/alpine-minirootfs-3.21.0-aarch64.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 3761k  100 3761k    0     0  78.2M      0 --:--:-- --:--:-- --:--:-- 79.8M
++ docker info
+Client: Docker Engine - Community
+ Version:    28.0.4
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v2.38.2
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 6
+ Server Version: 28.0.4
+ Storage Driver: overlay2
+  Backing Filesystem: extfs
+  Supports d_type: true
+  Using metacopy: false
+  Native Overlay Diff: false
+  userxattr: false
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ Swarm: inactive
+ Runtimes: runc io.containerd.runc.v2
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.0-1020-azure
+ Operating System: Ubuntu 24.04.5 LTS
+ OSType: linux
+ Architecture: aarch64
+ CPUs: 4
+ Total Memory: 15.57GiB
+ Name: runnervm8zzg9
+ ID: d05d8cea-073f-45b8-bd57-152917e29657
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Username: githubactions
+ Experimental: false
+ Insecure Registries:
+  ::1/128
+  127.0.0.0/8
+ Live Restore Enabled: false
+
++ docker import --platform=linux/arm64 /home/runner/work/minis-mod-kit/minis-mod-kit/guest-build/deps/.cache/alpine-minirootfs-3.21.0-aarch64.tar.gz minis-reverse-base:alpine321
+sha256:03599c6d891f4df587109cf831131c200c6b05e2d4456d58e896a526db05ec7f
++ docker cp /home/runner/work/minis-mod-kit/minis-mod-kit/kit/build/prepare_reverse_tools.sh 835d570648383ebe180cc689ffdc07ee7ab7acac3626292580cb99bc4e532958:/tmp/prepare_reverse_tools.sh
++ docker start -a 835d570648383ebe180cc689ffdc07ee7ab7acac3626292580cb99bc4e532958
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/community/aarch64/APKINDEX.tar.gz
+(1/48) Installing libgcc (14.2.0-r4)
+(2/48) Installing jansson (2.14-r4)
+(3/48) Installing libstdc++ (14.2.0-r4)
+(4/48) Installing zstd-libs (1.6.0-r1)
+(5/48) Installing binutils (2.43.1-r3)
+(6/48) Installing capstone (5.0.3-r0)
+(7/48) Installing libmagic (5.46-r2)
+(8/48) Installing file (5.46-r2)
+(9/48) Installing libffi (3.8.2-r0)
+(10/48) Installing xz-libs (5.8.5-r0)
+(11/48) Installing libxml2 (2.13.9-r2)
+(12/48) Installing llvm19-libs (19.1.4-r1)
+(13/48) Installing llvm19-linker-tools (19.1.4-r1)
+(14/48) Installing brotli-libs (1.1.1-r0)
+(15/48) Installing c-ares (1.34.9-r0)
+(16/48) Installing libunistring (1.2-r0)
+(17/48) Installing libidn2 (2.3.7-r0)
+(18/48) Installing nghttp2-libs (1.69.0-r0)
+(19/48) Installing libpsl (0.21.5-r3)
+(20/48) Installing libcurl (8.14.1-r3)
+(21/48) Installing llvm19 (19.1.4-r1)
+(22/48) Installing libexpat (2.11.0-r0)
+(23/48) Installing libbz2 (1.0.8-r6)
+(24/48) Installing gdbm (1.24-r0)
+(25/48) Installing mpdecimal (4.0.0-r0)
+(26/48) Installing ncurses-terminfo-base (6.5_p20241006-r3)
+(27/48) Installing libncursesw (6.5_p20241006-r3)
+(28/48) Installing libpanelw (6.5_p20241006-r3)
+(29/48) Installing readline (8.2.13-r0)
+(30/48) Installing sqlite-libs (3.48.0-r4)
+(31/48) Installing python3 (3.12.16-r0)
+(32/48) Installing python3-pycache-pyc0 (3.12.16-r0)
+(33/48) Installing pyc (3.12.16-r0)
+(34/48) Installing py3-setuptools-pyc (70.3.0-r0)
+(35/48) Installing py3-capstone-pyc (5.0.3-r0)
+(36/48) Installing py3-parsing (3.1.4-r0)
+(37/48) Installing py3-parsing-pyc (3.1.4-r0)
+(38/48) Installing py3-packaging-pyc (24.2-r0)
+(39/48) Installing python3-pyc (3.12.16-r0)
+(40/48) Installing py3-packaging (24.2-r0)
+(41/48) Installing py3-setuptools (70.3.0-r0)
+(42/48) Installing py3-capstone (5.0.3-r0)
+(43/48) Installing lz4-libs (1.10.0-r0)
+(44/48) Installing libxxhash (0.8.2-r2)
+(45/48) Installing libzip (1.11.2-r0)
+(46/48) Installing radare2-libs (5.9.8-r0)
+(47/48) Installing radare2 (5.9.8-r0)
+(48/48) Installing sqlite (3.48.0-r4)
+Executing busybox-1.37.0-r8.trigger
+OK: 346 MiB in 63 packages
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/community/aarch64/APKINDEX.tar.gz
+(1/33) Upgrading musl (1.2.5-r8 -> 1.2.5-r12)
+(2/33) Upgrading zlib (1.3.1-r2 -> 1.4-r0)
+(3/33) Installing libgomp (14.2.0-r4)
+(4/33) Installing libatomic (14.2.0-r4)
+(5/33) Installing gmp (6.3.0-r2)
+(6/33) Installing isl26 (0.26-r1)
+(7/33) Installing mpfr4 (4.2.1-r0)
+(8/33) Installing mpc1 (1.3.1-r1)
+(9/33) Installing gcc (14.2.0-r4)
+(10/33) Installing libstdc++-dev (14.2.0-r4)
+(11/33) Installing musl-dev (1.2.5-r12)
+(12/33) Installing g++ (14.2.0-r4)
+(13/33) Installing make (4.4.1-r2)
+(14/33) Installing fortify-headers (1.1-r5)
+(15/33) Installing patch (2.7.6-r10)
+(16/33) Installing build-base (0.5-r3)
+(17/33) Installing pkgconf (2.3.0-r0)
+(18/33) Installing capstone-dev (5.0.3-r0)
+(19/33) Installing lz4-dev (1.10.0-r0)
+(20/33) Installing xxhash-dev (0.8.2-r2)
+(21/33) Installing libzip-tools (1.11.2-r0)
+(22/33) Installing bzip2-dev (1.0.8-r6)
+(23/33) Installing xz (5.8.5-r0)
+(24/33) Installing xz-dev (5.8.5-r0)
+(25/33) Installing zlib-dev (1.4-r0)
+(26/33) Installing zstd (1.6.0-r1)
+(27/33) Installing zstd-dev (1.6.0-r1)
+(28/33) Installing libzip-dev (1.11.2-r0)
+(29/33) Installing radare2-dev (5.9.8-r0)
+(30/33) Installing pcre2 (10.43-r1)
+(31/33) Installing git (2.47.3-r0)
+(32/33) Installing git-init-template (2.47.3-r0)
+(33/33) Installing .reverse-build (20261209.223117)
+Executing busybox-1.37.0-r8.trigger
+OK: 554 MiB in 94 packages
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /tmp/reverse-build/r2ghidra/.git/
+From https://github.com/radareorg/r2ghidra
+ * branch            f344178e448f7552e5d6641a84c7ad7b9a8b7690 -> FETCH_HEAD
+HEAD is now at f344178 Release 5.9.8
+Submodule 'third-party/pugixml' (https://github.com/zeux/pugixml.git) registered for path 'third-party/pugixml'
+Cloning into '/tmp/reverse-build/r2ghidra/third-party/pugixml'...
+From https://github.com/zeux/pugixml
+ * branch            0e3f1699ffab5f820060fe99c61f0f9495c0c5b6 -> FETCH_HEAD
+Submodule path 'third-party/pugixml': checked out '0e3f1699ffab5f820060fe99c61f0f9495c0c5b6'
+checking build system type... aarch64-unknown-linux
+checking host system type... aarch64-unknown-linux
+checking target system type... aarch64-unknown-linux
+checking for working directories... current
+using prefix '/usr'
+checking for c++ compiler... c++
+checking for cpp... cpp
+checking for git... /usr/bin/git
+checking for pkg-config... /usr/bin/pkg-config
+Using PKGCONFIG: /usr/bin/pkg-config
+checking pkg-config flags for r_core... yes
+checking pkg-config flags for r_asm... yes
+checking pkg-config flags for r_anal... yes
+checking for r2... /usr/bin/r2
+checking exec r2 -H R2_PREFIX... ok
+checking exec r2 -H R2_USER_PLUGINS... ok
+checking exec r2 -H R2_LIBR_PLUGINS... ok
+creating config.mk
+creating config.h
+creating Makefile
+cleaning temporally files... done
+
+Final report:
+ - VERSION = 5.9.8
+ - R2_PREFIX = /usr
+ - PREFIX = /usr
+ - PKGCONFIG = /usr/bin/pkg-config
+git clone https://github.com/radareorg/ghidra-native
+Cloning into 'ghidra-native'...
+cd ghidra-native && git checkout 0.5.0
+Note: switching to '0.5.0'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 7c1f8b6 Release 0.5.0
+make -C ghidra-native patch
+make[1]: Entering directory '/tmp/reverse-build/r2ghidra/ghidra-native'
+for a in patches/0001-space-after-comma.patch patches/0002-make-sleigharch-public.patch patches/0004-public-fields.patch patches/0006-readonly-warning.patch patches/0010-null-subflow.patch patches/0020-Fix-double-free-crash-when-deinitializing-multiple-X.patch patches/0023-Undef-LoadImage-for-windows.patch patches/0024-ignore-symbol-beyond-space.patch patches/0030-fix-infinite-loop.patch patches/0044-bad-unicode-codepoint.patch patches/0055-datatype-clone.patch patches/0056-nullderef-workaround.patch patches/0080-getparent-flow.patch patches/0090-nocasts-warnings.patch patches/0091-decompiler-xml-packer.patch patches/0092-badvar-segfault.patch ; do echo "patch -p1 < $a" ; patch -p1 < $a ; done
+patch -p1 < patches/0001-space-after-comma.patch
+patching file src/decompiler/printc.cc
+patch unexpectedly ends in middle of line
+Hunk #2 succeeded at 82 with fuzz 1.
+patch -p1 < patches/0002-make-sleigharch-public.patch
+patching file src/decompiler/sleigh_arch.hh
+Hunk #2 succeeded at 138 with fuzz 2 (offset 1 line).
+patch -p1 < patches/0004-public-fields.patch
+patching file src/decompiler/context.hh
+Hunk #1 succeeded at 94 with fuzz 2 (offset 5 lines).
+patching file src/decompiler/sleigh.hh
+Hunk #1 succeeded at 170 (offset 4 lines).
+patch -p1 < patches/0006-readonly-warning.patch
+patching file src/decompiler/funcdata_varnode.cc
+Hunk #1 succeeded at 548 (offset 32 lines).
+Hunk #2 succeeded at 567 (offset 32 lines).
+patch -p1 < patches/0010-null-subflow.patch
+patching file src/decompiler/subflow.cc
+patch -p1 < patches/0020-Fix-double-free-crash-when-deinitializing-multiple-X.patch
+patching file src/decompiler/xml.cc
+Hunk #1 succeeded at 101 with fuzz 2 (offset 3 lines).
+patching file src/decompiler/xml.hh
+Hunk #1 succeeded at 36 with fuzz 2 (offset 9 lines).
+Hunk #2 succeeded at 44 (offset 9 lines).
+patch -p1 < patches/0023-Undef-LoadImage-for-windows.patch
+patching file src/decompiler/loadimage.hh
+Hunk #1 succeeded at 23 with fuzz 2 (offset 2 lines).
+patch -p1 < patches/0024-ignore-symbol-beyond-space.patch
+patching file src/decompiler/database.cc
+Hunk #1 succeeded at 1857 (offset 52 lines).
+patch -p1 < patches/0030-fix-infinite-loop.patch
+patching file src/decompiler/ruleaction.cc
+Hunk #1 succeeded at 3607 (offset 2 lines).
+patch -p1 < patches/0044-bad-unicode-codepoint.patch
+patching file src/decompiler/stringmanage.cc
+Hunk #1 succeeded at 48 (offset 8 lines).
+patch -p1 < patches/0055-datatype-clone.patch
+patching file src/decompiler/type.hh
+Hunk #1 FAILED at 173.
+1 out of 1 hunk FAILED -- saving rejects to file src/decompiler/type.hh.rej
+patch -p1 < patches/0056-nullderef-workaround.patch
+patching file src/decompiler/merge.hh
+Hunk #1 succeeded at 151 (offset 14 lines).
+patch -p1 < patches/0080-getparent-flow.patch
+patching file src/decompiler/flow.cc
+Hunk #1 succeeded at 1023 (offset 17 lines).
+patch -p1 < patches/0090-nocasts-warnings.patch
+patching file src/decompiler/printc.cc
+Hunk #1 succeeded at 3275 (offset 180 lines).
+Hunk #2 succeeded at 3284 (offset 180 lines).
+patch -p1 < patches/0091-decompiler-xml-packer.patch
+patching file src/decompiler/prettyprint.cc
+Hunk #1 succeeded at 326 with fuzz 1 (offset 47 lines).
+patch -p1 < patches/0092-badvar-segfault.patch
+patching file src/decompiler/varmap.cc
+Hunk #1 succeeded at 1220 (offset 22 lines).
+patching file src/decompiler/database.cc
+touch patch.done
+make[1]: Leaving directory '/tmp/reverse-build/r2ghidra/ghidra-native'
+make -C src
+make[1]: Entering directory '/tmp/reverse-build/r2ghidra/src'
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c R2Architecture.cpp
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c R2LoadImage.cpp
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c R2Scope.cpp
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c R2TypeFactory.cpp
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c R2CommentDatabase.cpp
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c CodeXMLParse.cpp
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c ArchMap.cpp
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c R2PrintC.cpp
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c RCoreMutex.cpp
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c SleighAnalValue.cpp
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c SleighAsm.cpp
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c SleighInstruction.cpp
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/marshal.o ../ghidra-native/src/decompiler/marshal.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/space.o ../ghidra-native/src/decompiler/space.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/float.o ../ghidra-native/src/decompiler/float.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/address.o ../ghidra-native/src/decompiler/address.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/pcoderaw.o ../ghidra-native/src/decompiler/pcoderaw.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/translate.o ../ghidra-native/src/decompiler/translate.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/opcodes.o ../ghidra-native/src/decompiler/opcodes.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/globalcontext.o ../ghidra-native/src/decompiler/globalcontext.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/capability.o ../ghidra-native/src/decompiler/capability.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/architecture.o ../ghidra-native/src/decompiler/architecture.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/options.o ../ghidra-native/src/decompiler/options.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/graph.o ../ghidra-native/src/decompiler/graph.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/cover.o ../ghidra-native/src/decompiler/cover.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/block.o ../ghidra-native/src/decompiler/block.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/cast.o ../ghidra-native/src/decompiler/cast.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/typeop.o ../ghidra-native/src/decompiler/typeop.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/database.o ../ghidra-native/src/decompiler/database.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/cpool.o ../ghidra-native/src/decompiler/cpool.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/comment.o ../ghidra-native/src/decompiler/comment.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/stringmanage.o ../ghidra-native/src/decompiler/stringmanage.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/modelrules.o ../ghidra-native/src/decompiler/modelrules.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/fspec.o ../ghidra-native/src/decompiler/fspec.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/action.o ../ghidra-native/src/decompiler/action.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/loadimage.o ../ghidra-native/src/decompiler/loadimage.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/varnode.o ../ghidra-native/src/decompiler/varnode.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/op.o ../ghidra-native/src/decompiler/op.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/type.o ../ghidra-native/src/decompiler/type.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/variable.o ../ghidra-native/src/decompiler/variable.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/varmap.o ../ghidra-native/src/decompiler/varmap.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/jumptable.o ../ghidra-native/src/decompiler/jumptable.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/emulate.o ../ghidra-native/src/decompiler/emulate.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/emulateutil.o ../ghidra-native/src/decompiler/emulateutil.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/flow.o ../ghidra-native/src/decompiler/flow.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/userop.o ../ghidra-native/src/decompiler/userop.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/multiprecision.o ../ghidra-native/src/decompiler/multiprecision.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/funcdata.o ../ghidra-native/src/decompiler/funcdata.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/funcdata_block.o ../ghidra-native/src/decompiler/funcdata_block.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/funcdata_varnode.o ../ghidra-native/src/decompiler/funcdata_varnode.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/funcdata_op.o ../ghidra-native/src/decompiler/funcdata_op.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/unionresolve.o ../ghidra-native/src/decompiler/unionresolve.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/pcodeinject.o ../ghidra-native/src/decompiler/pcodeinject.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/heritage.o ../ghidra-native/src/decompiler/heritage.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/prefersplit.o ../ghidra-native/src/decompiler/prefersplit.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/rangeutil.o ../ghidra-native/src/decompiler/rangeutil.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/ruleaction.o ../ghidra-native/src/decompiler/ruleaction.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/subflow.o ../ghidra-native/src/decompiler/subflow.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/blockaction.o ../ghidra-native/src/decompiler/blockaction.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/merge.o ../ghidra-native/src/decompiler/merge.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/double.o ../ghidra-native/src/decompiler/double.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/coreaction.o ../ghidra-native/src/decompiler/coreaction.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/condexe.o ../ghidra-native/src/decompiler/condexe.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/override.o ../ghidra-native/src/decompiler/override.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/dynamic.o ../ghidra-native/src/decompiler/dynamic.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/crc32.o ../ghidra-native/src/decompiler/crc32.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/prettyprint.o ../ghidra-native/src/decompiler/prettyprint.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/printlanguage.o ../ghidra-native/src/decompiler/printlanguage.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/printc.o ../ghidra-native/src/decompiler/printc.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/printjava.o ../ghidra-native/src/decompiler/printjava.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/memstate.o ../ghidra-native/src/decompiler/memstate.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/opbehavior.o ../ghidra-native/src/decompiler/opbehavior.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/paramid.o ../ghidra-native/src/decompiler/paramid.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/transform.o ../ghidra-native/src/decompiler/transform.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/string_ghidra.o ../ghidra-native/src/decompiler/string_ghidra.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/ghidra_arch.o ../ghidra-native/src/decompiler/ghidra_arch.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/inject_ghidra.o ../ghidra-native/src/decompiler/inject_ghidra.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/ghidra_translate.o ../ghidra-native/src/decompiler/ghidra_translate.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/loadimage_ghidra.o ../ghidra-native/src/decompiler/loadimage_ghidra.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/typegrp_ghidra.o ../ghidra-native/src/decompiler/typegrp_ghidra.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/database_ghidra.o ../ghidra-native/src/decompiler/database_ghidra.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/ghidra_context.o ../ghidra-native/src/decompiler/ghidra_context.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/cpool_ghidra.o ../ghidra-native/src/decompiler/cpool_ghidra.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/comment_ghidra.o ../ghidra-native/src/decompiler/comment_ghidra.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/libdecomp.o ../ghidra-native/src/decompiler/libdecomp.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/sleigh_arch.o ../ghidra-native/src/decompiler/sleigh_arch.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/sleigh.o ../ghidra-native/src/decompiler/sleigh.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/inject_sleigh.o ../ghidra-native/src/decompiler/inject_sleigh.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/pcodecompile.o ../ghidra-native/src/decompiler/pcodecompile.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/sleighbase.o ../ghidra-native/src/decompiler/sleighbase.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/slghsymbol.o ../ghidra-native/src/decompiler/slghsymbol.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/slghpatexpress.o ../ghidra-native/src/decompiler/slghpatexpress.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/slghpattern.o ../ghidra-native/src/decompiler/slghpattern.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/semantics.o ../ghidra-native/src/decompiler/semantics.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/context.o ../ghidra-native/src/decompiler/context.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/slaformat.o ../ghidra-native/src/decompiler/slaformat.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/compression.o ../ghidra-native/src/decompiler/compression.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/filemanage.o ../ghidra-native/src/decompiler/filemanage.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/grammar.o ../ghidra-native/src/decompiler/grammar.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/xml.o ../ghidra-native/src/decompiler/xml.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/pcodeparse.o ../ghidra-native/src/decompiler/pcodeparse.cc
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c anal_ghidra.cpp
+c++ -fPIC -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -c core_ghidra.cpp
+cc -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o anal_ghidra_plugin.o anal_ghidra_plugin.c
+cc -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o core_ghidra_plugin.o core_ghidra_plugin.c
+c++ -c -lr_core -lr_config -lr_debug -lr_bin -lr_magic -lr_anal -lr_bp -lr_egg -lr_fs -lr_io -lr_lang -lr_asm -lr_flag -lr_arch -lr_esil -lr_crypto -lr_cons -lr_reg -lr_search -lr_socket -lr_syscall -lr_util -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -o ../third-party/pugixml/src//pugixml.o ../third-party/pugixml/src//pugixml.cpp
+anal_ghidra.cpp: In function 'uint32_t anal_type_MOV(RAnal*, RAnalOp*, const std::vector<Pcodeop>&, const std::unordered_set<std::__cxx11::basic_string<char> >&)':
+anal_ghidra.cpp:201:57: note: '#pragma message: anal srcs/dsts is disabled from now on'
+  201 | #pragma message("anal srcs/dsts is disabled from now on")
+      |                                                         ^
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/slgh_compile.o ../ghidra-native/src/decompiler/slgh_compile.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/slghscan.o ../ghidra-native/src/decompiler/slghscan.cc
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb   -c -o ../ghidra-native/src/decompiler/slghparse.o ../ghidra-native/src/decompiler/slghparse.cc
+c++ -shared -o core_ghidra.so R2Architecture.o R2LoadImage.o R2Scope.o R2TypeFactory.o R2CommentDatabase.o CodeXMLParse.o ArchMap.o R2PrintC.o RCoreMutex.o SleighAnalValue.o SleighAsm.o SleighInstruction.o ../ghidra-native/src/decompiler/marshal.o ../ghidra-native/src/decompiler/space.o ../ghidra-native/src/decompiler/float.o ../ghidra-native/src/decompiler/address.o ../ghidra-native/src/decompiler/pcoderaw.o ../ghidra-native/src/decompiler/translate.o ../ghidra-native/src/decompiler/opcodes.o ../ghidra-native/src/decompiler/globalcontext.o ../ghidra-native/src/decompiler/capability.o ../ghidra-native/src/decompiler/architecture.o ../ghidra-native/src/decompiler/options.o ../ghidra-native/src/decompiler/graph.o ../ghidra-native/src/decompiler/cover.o ../ghidra-native/src/decompiler/block.o ../ghidra-native/src/decompiler/cast.o ../ghidra-native/src/decompiler/typeop.o ../ghidra-native/src/decompiler/database.o ../ghidra-native/src/decompiler/cpool.o ../ghidra-native/src/decompiler/comment.o ../ghidra-native/src/decompiler/stringmanage.o ../ghidra-native/src/decompiler/modelrules.o ../ghidra-native/src/decompiler/fspec.o ../ghidra-native/src/decompiler/action.o ../ghidra-native/src/decompiler/loadimage.o ../ghidra-native/src/decompiler/varnode.o ../ghidra-native/src/decompiler/op.o ../ghidra-native/src/decompiler/type.o ../ghidra-native/src/decompiler/variable.o ../ghidra-native/src/decompiler/varmap.o ../ghidra-native/src/decompiler/jumptable.o ../ghidra-native/src/decompiler/emulate.o ../ghidra-native/src/decompiler/emulateutil.o ../ghidra-native/src/decompiler/flow.o ../ghidra-native/src/decompiler/userop.o ../ghidra-native/src/decompiler/multiprecision.o ../ghidra-native/src/decompiler/funcdata.o ../ghidra-native/src/decompiler/funcdata_block.o ../ghidra-native/src/decompiler/funcdata_varnode.o ../ghidra-native/src/decompiler/funcdata_op.o ../ghidra-native/src/decompiler/unionresolve.o ../ghidra-native/src/decompiler/pcodeinject.o ../ghidra-native/src/decompiler/heritage.o ../ghidra-native/src/decompiler/prefersplit.o ../ghidra-native/src/decompiler/rangeutil.o ../ghidra-native/src/decompiler/ruleaction.o ../ghidra-native/src/decompiler/subflow.o ../ghidra-native/src/decompiler/blockaction.o ../ghidra-native/src/decompiler/merge.o ../ghidra-native/src/decompiler/double.o ../ghidra-native/src/decompiler/coreaction.o ../ghidra-native/src/decompiler/condexe.o ../ghidra-native/src/decompiler/override.o ../ghidra-native/src/decompiler/dynamic.o ../ghidra-native/src/decompiler/crc32.o ../ghidra-native/src/decompiler/prettyprint.o ../ghidra-native/src/decompiler/printlanguage.o ../ghidra-native/src/decompiler/printc.o ../ghidra-native/src/decompiler/printjava.o ../ghidra-native/src/decompiler/memstate.o ../ghidra-native/src/decompiler/opbehavior.o ../ghidra-native/src/decompiler/paramid.o ../ghidra-native/src/decompiler/transform.o ../ghidra-native/src/decompiler/string_ghidra.o ../ghidra-native/src/decompiler/ghidra_arch.o ../ghidra-native/src/decompiler/inject_ghidra.o ../ghidra-native/src/decompiler/ghidra_translate.o ../ghidra-native/src/decompiler/loadimage_ghidra.o ../ghidra-native/src/decompiler/typegrp_ghidra.o ../ghidra-native/src/decompiler/database_ghidra.o ../ghidra-native/src/decompiler/ghidra_context.o ../ghidra-native/src/decompiler/cpool_ghidra.o ../ghidra-native/src/decompiler/comment_ghidra.o ../ghidra-native/src/decompiler/libdecomp.o ../ghidra-native/src/decompiler/sleigh_arch.o ../ghidra-native/src/decompiler/sleigh.o ../ghidra-native/src/decompiler/inject_sleigh.o ../ghidra-native/src/decompiler/pcodecompile.o ../ghidra-native/src/decompiler/sleighbase.o ../ghidra-native/src/decompiler/slghsymbol.o ../ghidra-native/src/decompiler/slghpatexpress.o ../ghidra-native/src/decompiler/slghpattern.o ../ghidra-native/src/decompiler/semantics.o ../ghidra-native/src/decompiler/context.o ../ghidra-native/src/decompiler/slaformat.o ../ghidra-native/src/decompiler/compression.o ../ghidra-native/src/decompiler/filemanage.o ../ghidra-native/src/decompiler/grammar.o ../ghidra-native/src/decompiler/xml.o ../ghidra-native/src/decompiler/pcodeparse.o ../third-party/pugixml/src//pugixml.o core_ghidra.o \
+	anal_ghidra.o core_ghidra_plugin.o anal_ghidra_plugin.o -lr_core -lr_config -lr_debug -lr_bin -lr_magic -lr_anal -lr_bp -lr_egg -lr_fs -lr_io -lr_lang -lr_asm -lr_flag -lr_arch -lr_esil -lr_crypto -lr_cons -lr_reg -lr_search -lr_socket -lr_syscall -lr_util -lz -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb
+c++ -I../third-party/pugixml/src/ -std=c++11 -DR2GHIDRA_SLEIGHHOME_DEFAULT=\"/root/.local/share/radare2/plugins/r2ghidra_sleigh\" -w -fPIC -Wshadow -I../ghidra-native/src/decompiler -I. -I/usr/include/libr -I/usr/include/capstone -I/usr/include/libr/sdb -o sleighc ../ghidra-native/src/decompiler/slgh_compile.o ../ghidra-native/src/decompiler/slghscan.o ../ghidra-native/src/decompiler/slghparse.o ../ghidra-native/src/decompiler/marshal.o ../ghidra-native/src/decompiler/space.o ../ghidra-native/src/decompiler/float.o ../ghidra-native/src/decompiler/address.o ../ghidra-native/src/decompiler/pcoderaw.o ../ghidra-native/src/decompiler/translate.o ../ghidra-native/src/decompiler/opcodes.o ../ghidra-native/src/decompiler/globalcontext.o ../ghidra-native/src/decompiler/capability.o ../ghidra-native/src/decompiler/architecture.o ../ghidra-native/src/decompiler/options.o ../ghidra-native/src/decompiler/graph.o ../ghidra-native/src/decompiler/cover.o ../ghidra-native/src/decompiler/block.o ../ghidra-native/src/decompiler/cast.o ../ghidra-native/src/decompiler/typeop.o ../ghidra-native/src/decompiler/database.o ../ghidra-native/src/decompiler/cpool.o ../ghidra-native/src/decompiler/comment.o ../ghidra-native/src/decompiler/stringmanage.o ../ghidra-native/src/decompiler/modelrules.o ../ghidra-native/src/decompiler/fspec.o ../ghidra-native/src/decompiler/action.o ../ghidra-native/src/decompiler/loadimage.o ../ghidra-native/src/decompiler/varnode.o ../ghidra-native/src/decompiler/op.o ../ghidra-native/src/decompiler/type.o ../ghidra-native/src/decompiler/variable.o ../ghidra-native/src/decompiler/varmap.o ../ghidra-native/src/decompiler/jumptable.o ../ghidra-native/src/decompiler/emulate.o ../ghidra-native/src/decompiler/emulateutil.o ../ghidra-native/src/decompiler/flow.o ../ghidra-native/src/decompiler/userop.o ../ghidra-native/src/decompiler/multiprecision.o ../ghidra-native/src/decompiler/funcdata.o ../ghidra-native/src/decompiler/funcdata_block.o ../ghidra-native/src/decompiler/funcdata_varnode.o ../ghidra-native/src/decompiler/funcdata_op.o ../ghidra-native/src/decompiler/unionresolve.o ../ghidra-native/src/decompiler/pcodeinject.o ../ghidra-native/src/decompiler/heritage.o ../ghidra-native/src/decompiler/prefersplit.o ../ghidra-native/src/decompiler/rangeutil.o ../ghidra-native/src/decompiler/ruleaction.o ../ghidra-native/src/decompiler/subflow.o ../ghidra-native/src/decompiler/blockaction.o ../ghidra-native/src/decompiler/merge.o ../ghidra-native/src/decompiler/double.o ../ghidra-native/src/decompiler/coreaction.o ../ghidra-native/src/decompiler/condexe.o ../ghidra-native/src/decompiler/override.o ../ghidra-native/src/decompiler/dynamic.o ../ghidra-native/src/decompiler/crc32.o ../ghidra-native/src/decompiler/prettyprint.o ../ghidra-native/src/decompiler/printlanguage.o ../ghidra-native/src/decompiler/printc.o ../ghidra-native/src/decompiler/printjava.o ../ghidra-native/src/decompiler/memstate.o ../ghidra-native/src/decompiler/opbehavior.o ../ghidra-native/src/decompiler/paramid.o ../ghidra-native/src/decompiler/transform.o ../ghidra-native/src/decompiler/string_ghidra.o ../ghidra-native/src/decompiler/ghidra_arch.o ../ghidra-native/src/decompiler/inject_ghidra.o ../ghidra-native/src/decompiler/ghidra_translate.o ../ghidra-native/src/decompiler/loadimage_ghidra.o ../ghidra-native/src/decompiler/typegrp_ghidra.o ../ghidra-native/src/decompiler/database_ghidra.o ../ghidra-native/src/decompiler/ghidra_context.o ../ghidra-native/src/decompiler/cpool_ghidra.o ../ghidra-native/src/decompiler/comment_ghidra.o ../ghidra-native/src/decompiler/libdecomp.o ../ghidra-native/src/decompiler/sleigh_arch.o ../ghidra-native/src/decompiler/sleigh.o ../ghidra-native/src/decompiler/inject_sleigh.o ../ghidra-native/src/decompiler/pcodecompile.o ../ghidra-native/src/decompiler/sleighbase.o ../ghidra-native/src/decompiler/slghsymbol.o ../ghidra-native/src/decompiler/slghpatexpress.o ../ghidra-native/src/decompiler/slghpattern.o ../ghidra-native/src/decompiler/semantics.o ../ghidra-native/src/decompiler/context.o ../ghidra-native/src/decompiler/slaformat.o ../ghidra-native/src/decompiler/compression.o ../ghidra-native/src/decompiler/filemanage.o ../ghidra-native/src/decompiler/grammar.o ../ghidra-native/src/decompiler/xml.o ../ghidra-native/src/decompiler/pcodeparse.o -lz
+make sign
+make[2]: Entering directory '/tmp/reverse-build/r2ghidra/src'
+make[2]: Nothing to be done for 'sign'.
+make[2]: Leaving directory '/tmp/reverse-build/r2ghidra/src'
+make[1]: Leaving directory '/tmp/reverse-build/r2ghidra/src'
+make -C ghidra
+make[1]: Entering directory '/tmp/reverse-build/r2ghidra/ghidra'
+c++  -o sleighc ../ghidra-native/src/decompiler/slgh_compile.o ../ghidra-native/src/decompiler/slghscan.o ../ghidra-native/src/decompiler/slghparse.o ../ghidra-native/src/decompiler/marshal.o ../ghidra-native/src/decompiler/space.o ../ghidra-native/src/decompiler/float.o ../ghidra-native/src/decompiler/address.o ../ghidra-native/src/decompiler/pcoderaw.o ../ghidra-native/src/decompiler/translate.o ../ghidra-native/src/decompiler/opcodes.o ../ghidra-native/src/decompiler/globalcontext.o ../ghidra-native/src/decompiler/capability.o ../ghidra-native/src/decompiler/architecture.o ../ghidra-native/src/decompiler/options.o ../ghidra-native/src/decompiler/graph.o ../ghidra-native/src/decompiler/cover.o ../ghidra-native/src/decompiler/block.o ../ghidra-native/src/decompiler/cast.o ../ghidra-native/src/decompiler/typeop.o ../ghidra-native/src/decompiler/database.o ../ghidra-native/src/decompiler/cpool.o ../ghidra-native/src/decompiler/comment.o ../ghidra-native/src/decompiler/stringmanage.o ../ghidra-native/src/decompiler/modelrules.o ../ghidra-native/src/decompiler/fspec.o ../ghidra-native/src/decompiler/action.o ../ghidra-native/src/decompiler/loadimage.o ../ghidra-native/src/decompiler/varnode.o ../ghidra-native/src/decompiler/op.o ../ghidra-native/src/decompiler/type.o ../ghidra-native/src/decompiler/variable.o ../ghidra-native/src/decompiler/varmap.o ../ghidra-native/src/decompiler/jumptable.o ../ghidra-native/src/decompiler/emulate.o ../ghidra-native/src/decompiler/emulateutil.o ../ghidra-native/src/decompiler/flow.o ../ghidra-native/src/decompiler/userop.o ../ghidra-native/src/decompiler/multiprecision.o ../ghidra-native/src/decompiler/funcdata.o ../ghidra-native/src/decompiler/funcdata_block.o ../ghidra-native/src/decompiler/funcdata_varnode.o ../ghidra-native/src/decompiler/funcdata_op.o ../ghidra-native/src/decompiler/unionresolve.o ../ghidra-native/src/decompiler/pcodeinject.o ../ghidra-native/src/decompiler/heritage.o ../ghidra-native/src/decompiler/prefersplit.o ../ghidra-native/src/decompiler/rangeutil.o ../ghidra-native/src/decompiler/ruleaction.o ../ghidra-native/src/decompiler/subflow.o ../ghidra-native/src/decompiler/blockaction.o ../ghidra-native/src/decompiler/merge.o ../ghidra-native/src/decompiler/double.o ../ghidra-native/src/decompiler/coreaction.o ../ghidra-native/src/decompiler/condexe.o ../ghidra-native/src/decompiler/override.o ../ghidra-native/src/decompiler/dynamic.o ../ghidra-native/src/decompiler/crc32.o ../ghidra-native/src/decompiler/prettyprint.o ../ghidra-native/src/decompiler/printlanguage.o ../ghidra-native/src/decompiler/printc.o ../ghidra-native/src/decompiler/printjava.o ../ghidra-native/src/decompiler/memstate.o ../ghidra-native/src/decompiler/opbehavior.o ../ghidra-native/src/decompiler/paramid.o ../ghidra-native/src/decompiler/transform.o ../ghidra-native/src/decompiler/string_ghidra.o ../ghidra-native/src/decompiler/ghidra_arch.o ../ghidra-native/src/decompiler/inject_ghidra.o ../ghidra-native/src/decompiler/ghidra_translate.o ../ghidra-native/src/decompiler/loadimage_ghidra.o ../ghidra-native/src/decompiler/typegrp_ghidra.o ../ghidra-native/src/decompiler/database_ghidra.o ../ghidra-native/src/decompiler/ghidra_context.o ../ghidra-native/src/decompiler/cpool_ghidra.o ../ghidra-native/src/decompiler/comment_ghidra.o ../ghidra-native/src/decompiler/libdecomp.o ../ghidra-native/src/decompiler/sleigh_arch.o ../ghidra-native/src/decompiler/sleigh.o ../ghidra-native/src/decompiler/inject_sleigh.o ../ghidra-native/src/decompiler/pcodecompile.o ../ghidra-native/src/decompiler/sleighbase.o ../ghidra-native/src/decompiler/slghsymbol.o ../ghidra-native/src/decompiler/slghpatexpress.o ../ghidra-native/src/decompiler/slghpattern.o ../ghidra-native/src/decompiler/semantics.o ../ghidra-native/src/decompiler/context.o ../ghidra-native/src/decompiler/slaformat.o ../ghidra-native/src/decompiler/compression.o ../ghidra-native/src/decompiler/filemanage.o ../ghidra-native/src/decompiler/grammar.o ../ghidra-native/src/decompiler/xml.o ../ghidra-native/src/decompiler/pcodeparse.o -lz
+for a in DATA AARCH64 ARM x86 ; do ./sleighc -a ../ghidra-native/src/Processors/$a ; done
+Compiling 2 slaspec files in ../ghidra-native/src/Processors/DATA
+Compiling (1 of 2) ../ghidra-native/src/Processors/DATA/data/languages/data-le-64.slaspec
+Compiling (2 of 2) ../ghidra-native/src/Processors/DATA/data/languages/data-be-64.slaspec
+Compiling 3 slaspec files in ../ghidra-native/src/Processors/AARCH64
+Compiling (1 of 3) ../ghidra-native/src/Processors/AARCH64/data/languages/AARCH64BE.slaspec
+WARN  149 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  1 operations wrote to temporaries that were not read
+WARN  Use -t switch to list each individually
+Compiling (2 of 3) ../ghidra-native/src/Processors/AARCH64/data/languages/AARCH64.slaspec
+WARN  149 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  1 operations wrote to temporaries that were not read
+WARN  Use -t switch to list each individually
+Compiling (3 of 3) ../ghidra-native/src/Processors/AARCH64/data/languages/AARCH64_AppleSilicon.slaspec
+WARN  149 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  1 operations wrote to temporaries that were not read
+WARN  Use -t switch to list each individually
+Compiling 14 slaspec files in ../ghidra-native/src/Processors/ARM
+Compiling (1 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM7_be.slaspec
+WARN  494 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  8 unnecessary extensions/truncations were converted to copies
+WARN  Use -u switch to list each individually
+WARN  ARMneon.sinc:141: Unreferenced table 'Sreg2'
+Compiling (2 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM5t_be.slaspec
+WARN  152 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  2 unnecessary extensions/truncations were converted to copies
+WARN  Use -u switch to list each individually
+Compiling (3 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM7_le.slaspec
+WARN  494 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  8 unnecessary extensions/truncations were converted to copies
+WARN  Use -u switch to list each individually
+WARN  ARMneon.sinc:141: Unreferenced table 'Sreg2'
+Compiling (4 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM5t_le.slaspec
+WARN  152 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  2 unnecessary extensions/truncations were converted to copies
+WARN  Use -u switch to list each individually
+Compiling (5 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM4t_be.slaspec
+WARN  152 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  2 unnecessary extensions/truncations were converted to copies
+WARN  Use -u switch to list each individually
+Compiling (6 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM6_le.slaspec
+WARN  272 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  5 unnecessary extensions/truncations were converted to copies
+WARN  Use -u switch to list each individually
+WARN  ARMneon.sinc:72: Unreferenced table 'Dd2'
+WARN  ARMneon.sinc:141: Unreferenced table 'Sreg2'
+WARN  ARMneon.sinc:190: Unreferenced table 'Dreg2'
+WARN  ARMneon.sinc:248: Unreferenced table 'VRm'
+WARN  ARMneon.sinc:277: Unreferenced table 'Sd2'
+WARN  ARMneon.sinc:281: Unreferenced table 'udt'
+WARN  ARMneon.sinc:286: Unreferenced table 'udt7'
+WARN  ARMneon.sinc:291: Unreferenced table 'fdt'
+WARN  ARMneon.sinc:296: Unreferenced table 'esize2021'
+WARN  ARMneon.sinc:305: Unreferenced table 'esize2021x2'
+WARN  ARMneon.sinc:312: Unreferenced table 'esize1819'
+WARN  ARMneon.sinc:321: Unreferenced table 'esize1819x2'
+WARN  ARMneon.sinc:328: Unreferenced table 'esize1819x3'
+WARN  ARMneon.sinc:335: Unreferenced table 'esize1011'
+WARN  ARMneon.sinc:344: Unreferenced table 'esize0607'
+WARN  ARMneon.sinc:354: Unreferenced table 'fesize2323'
+WARN  ARMneon.sinc:359: Unreferenced table 'fesize2020'
+WARN  ARMneon.sinc:364: Unreferenced table 'fesize1819'
+WARN  ARMneon.sinc:369: Unreferenced table 'roundType'
+WARN  ARMneon.sinc:383: Unreferenced table 'vfpExpImm_4'
+WARN  ARMneon.sinc:394: Unreferenced table 'vfpExpImm_8'
+WARN  ARMneon.sinc:405: Unreferenced table 'simdExpImm_8'
+WARN  ARMneon.sinc:420: Unreferenced table 'simdExpImm_16'
+WARN  ARMneon.sinc:439: Unreferenced table 'simdExpImmDT'
+Compiling (7 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM4t_le.slaspec
+WARN  152 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  2 unnecessary extensions/truncations were converted to copies
+WARN  Use -u switch to list each individually
+Compiling (8 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM8_le.slaspec
+WARN  531 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  8 unnecessary extensions/truncations were converted to copies
+WARN  Use -u switch to list each individually
+WARN  ARMneon.sinc:141: Unreferenced table 'Sreg2'
+WARN  ARMneon.sinc:369: Unreferenced table 'roundType'
+Compiling (9 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM5_be.slaspec
+WARN  78 NOP constructors found
+WARN  Use -n switch to list each individually
+Compiling (10 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM5_le.slaspec
+WARN  78 NOP constructors found
+WARN  Use -n switch to list each individually
+Compiling (11 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM6_be.slaspec
+WARN  272 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  5 unnecessary extensions/truncations were converted to copies
+WARN  Use -u switch to list each individually
+WARN  ARMneon.sinc:72: Unreferenced table 'Dd2'
+WARN  ARMneon.sinc:141: Unreferenced table 'Sreg2'
+WARN  ARMneon.sinc:190: Unreferenced table 'Dreg2'
+WARN  ARMneon.sinc:248: Unreferenced table 'VRm'
+WARN  ARMneon.sinc:277: Unreferenced table 'Sd2'
+WARN  ARMneon.sinc:281: Unreferenced table 'udt'
+WARN  ARMneon.sinc:286: Unreferenced table 'udt7'
+WARN  ARMneon.sinc:291: Unreferenced table 'fdt'
+WARN  ARMneon.sinc:296: Unreferenced table 'esize2021'
+WARN  ARMneon.sinc:305: Unreferenced table 'esize2021x2'
+WARN  ARMneon.sinc:312: Unreferenced table 'esize1819'
+WARN  ARMneon.sinc:321: Unreferenced table 'esize1819x2'
+WARN  ARMneon.sinc:328: Unreferenced table 'esize1819x3'
+WARN  ARMneon.sinc:335: Unreferenced table 'esize1011'
+WARN  ARMneon.sinc:344: Unreferenced table 'esize0607'
+WARN  ARMneon.sinc:354: Unreferenced table 'fesize2323'
+WARN  ARMneon.sinc:359: Unreferenced table 'fesize2020'
+WARN  ARMneon.sinc:364: Unreferenced table 'fesize1819'
+WARN  ARMneon.sinc:369: Unreferenced table 'roundType'
+WARN  ARMneon.sinc:383: Unreferenced table 'vfpExpImm_4'
+WARN  ARMneon.sinc:394: Unreferenced table 'vfpExpImm_8'
+WARN  ARMneon.sinc:405: Unreferenced table 'simdExpImm_8'
+WARN  ARMneon.sinc:420: Unreferenced table 'simdExpImm_16'
+WARN  ARMneon.sinc:439: Unreferenced table 'simdExpImmDT'
+Compiling (12 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM8_be.slaspec
+WARN  531 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  8 unnecessary extensions/truncations were converted to copies
+WARN  Use -u switch to list each individually
+WARN  ARMneon.sinc:141: Unreferenced table 'Sreg2'
+WARN  ARMneon.sinc:369: Unreferenced table 'roundType'
+Compiling (13 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM4_be.slaspec
+WARN  78 NOP constructors found
+WARN  Use -n switch to list each individually
+Compiling (14 of 14) ../ghidra-native/src/Processors/ARM/data/languages/ARM4_le.slaspec
+WARN  78 NOP constructors found
+WARN  Use -n switch to list each individually
+Compiling 2 slaspec files in ../ghidra-native/src/Processors/x86
+Compiling (1 of 2) ../ghidra-native/src/Processors/x86/data/languages/x86-64.slaspec
+WARN  258 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  ia.sinc:679: Table 'pcRelSimm32' exports size 0
+WARN  188 unnecessary extensions/truncations were converted to copies
+WARN  Use -u switch to list each individually
+WARN  13 operations wrote to temporaries that were not read
+WARN  Use -t switch to list each individually
+WARN  ia.sinc:662: Unreferenced table 'imm32_64'
+Compiling (2 of 2) ../ghidra-native/src/Processors/x86/data/languages/x86.slaspec
+WARN  223 NOP constructors found
+WARN  Use -n switch to list each individually
+WARN  175 unnecessary extensions/truncations were converted to copies
+WARN  Use -u switch to list each individually
+WARN  10 operations wrote to temporaries that were not read
+WARN  Use -t switch to list each individually
+WARN  ia.sinc:679: Unreferenced table 'pcRelSimm32'
+make[1]: Leaving directory '/tmp/reverse-build/r2ghidra/ghidra'
+make -C src install
+make[1]: Entering directory '/tmp/reverse-build/r2ghidra/src'
+mkdir -p /usr/bin
+cp -f sleighc /usr/bin
+mkdir -p /usr/lib/radare2/5.9.8
+for a in *.so ; do rm -f "//usr/lib/radare2/5.9.8/$a" ; done
+cp -f *.so /usr/lib/radare2/5.9.8
+rm -f /usr/lib/radare2/5.9.8/asm*ghidra*.so
+rm -f /usr/lib/radare2/5.9.8/anal*ghidra*.so
+make[1]: Leaving directory '/tmp/reverse-build/r2ghidra/src'
+make -C ghidra install
+make[1]: Entering directory '/tmp/reverse-build/r2ghidra/ghidra'
+make sleigh-install D="//usr/lib/radare2/5.9.8/r2ghidra_sleigh"
+make[2]: Entering directory '/tmp/reverse-build/r2ghidra/ghidra'
+mkdir -p "//usr/lib/radare2/5.9.8/r2ghidra_sleigh"
+for a in DATA AARCH64 ARM x86 ; do \
+	for b in cspec ldefs sla pspec ; do \
+		cp -f ../ghidra-native/src/Processors/$a/*/*/*.$b "//usr/lib/radare2/5.9.8/r2ghidra_sleigh"; \
+	done ;\
+done
+make[2]: Leaving directory '/tmp/reverse-build/r2ghidra/ghidra'
+make[1]: Leaving directory '/tmp/reverse-build/r2ghidra/ghidra'
+WARNING: opening from cache https://dl-cdn.alpinelinux.org/alpine/v3.21/main: No such file or directory
+WARNING: opening from cache https://dl-cdn.alpinelinux.org/alpine/v3.21/community: No such file or directory
+WARNING: opening from cache https://dl-cdn.alpinelinux.org/alpine/v3.21/main: No such file or directory
+WARNING: opening from cache https://dl-cdn.alpinelinux.org/alpine/v3.21/community: No such file or directory
+(1/31) Purging .reverse-build (20261209.223117)
+(2/31) Purging build-base (0.5-r3)
+(3/31) Purging g++ (14.2.0-r4)
+(4/31) Purging libstdc++-dev (14.2.0-r4)
+(5/31) Purging gcc (14.2.0-r4)
+(6/31) Purging libatomic (14.2.0-r4)
+(7/31) Purging libgomp (14.2.0-r4)
+(8/31) Purging make (4.4.1-r2)
+(9/31) Purging fortify-headers (1.1-r5)
+(10/31) Purging patch (2.7.6-r10)
+(11/31) Purging radare2-dev (5.9.8-r0)
+(12/31) Purging git-init-template (2.47.3-r0)
+(13/31) Purging git (2.47.3-r0)
+(14/31) Purging capstone-dev (5.0.3-r0)
+(15/31) Purging isl26 (0.26-r1)
+(16/31) Purging libzip-dev (1.11.2-r0)
+(17/31) Purging libzip-tools (1.11.2-r0)
+(18/31) Purging bzip2-dev (1.0.8-r6)
+(19/31) Purging xz-dev (5.8.5-r0)
+(20/31) Purging xz (5.8.5-r0)
+(21/31) Purging zlib-dev (1.4-r0)
+(22/31) Purging zstd-dev (1.6.0-r1)
+(23/31) Purging zstd (1.6.0-r1)
+(24/31) Purging lz4-dev (1.10.0-r0)
+(25/31) Purging mpc1 (1.3.1-r1)
+(26/31) Purging mpfr4 (4.2.1-r0)
+(27/31) Purging musl-dev (1.2.5-r12)
+(28/31) Purging pcre2 (10.43-r1)
+(29/31) Purging xxhash-dev (0.8.2-r2)
+(30/31) Purging gmp (6.3.0-r2)
+(31/31) Purging pkgconf (2.3.0-r0)
+Executing busybox-1.37.0-r8.trigger
+OK: 346 MiB in 63 packages
+WARNING: opening from cache https://dl-cdn.alpinelinux.org/alpine/v3.21/main: No such file or directory
+WARNING: opening from cache https://dl-cdn.alpinelinux.org/alpine/v3.21/community: No such file or directory
++ docker export -o /home/runner/work/minis-mod-kit/minis-mod-kit/guest-build/deps/.cache/reverse-6ymk6d4g/reverse-rootfs.tar 835d570648383ebe180cc689ffdc07ee7ab7acac3626292580cb99bc4e532958
++ docker cp 835d570648383ebe180cc689ffdc07ee7ab7acac3626292580cb99bc4e532958:/usr/share/reverse-tools/. /home/runner/work/minis-mod-kit/minis-mod-kit/logs
++ docker rm -f 835d570648383ebe180cc689ffdc07ee7ab7acac3626292580cb99bc4e532958
+835d570648383ebe180cc689ffdc07ee7ab7acac3626292580cb99bc4e532958

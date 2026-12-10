@@ -1,0 +1,9 @@
+warning: 'reconstruction': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/runner/work/minis-mod-kit/minis-mod-kit/kit/features/07-persona-injection/reconstruction/original-persona.json
+Building for debugging...
+[0/2] Write sources
+[1/2] Write swift-version--79AA4F9932D1E87A.txt
+[3/5] Compiling PersonaInjectionKit PersonaEngine.swift
+[4/5] Emitting module PersonaInjectionKit
+[5/5] Compiling PersonaInjectionKit PersonaViews.swift
+Build complete! (17.72s)
