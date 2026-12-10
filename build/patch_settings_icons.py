@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""patch_settings_icons.py — 扩展功能页的圆形图标 + 思维注入改用打磨版。
+"""patch_settings_icons.py — 扩展功能页圆形图标 + 思维注入打磨版 + 状态文案。
 
 ## 一、圆形图标
 
@@ -13,17 +13,23 @@
         .background(color, in: Circle())
 
 扩展功能页当时是纯文字 `NavigationLink("宿主访问")`，与上游风格不一致。
-这里给每一项配上同规格圆形图标，并按内容类型取色。
+这里给每一项配上同规格圆形图标，并按内容类型取色。GitHub 连接页的
+「AI 可用能力」也已在 features/15 里改成同样的圆形写法。
 
 ## 二、思维注入
 
 当前挂的是 `ModKitPersonaView`——为跑通编译写的简化版（Toggle + TextEditor）。
 上游 `07-persona-injection` 的 `PersonaSettingsView` 才是打磨版：总开关 +
-「已启用 · 范围待匹配」+ 说明文字 + 清单 + 目标模型筛选 + 预览 + 本地自检。
+状态行 + 说明文字 + 清单 + 基本信息 + 正文与注入位置 + 回复与本地自检 +
+目标与模型筛选 + 预览。
 
 `integrate_latest.py` 已把 07 源码经 MMK 前缀改名拷进同步组，类型名是
-`MMKPersonaSettingsView` / `MMKPersonaStore`。这里只换入口，简化版结构体
-保留但不再被引用，由死代码清理步骤删除。
+`MMKPersonaSettingsView` / `MMKPersonaStore`。这里只换入口。
+
+## 三、状态文案
+
+上游写「已启用 · 范围待匹配」，把内部实现细节暴露给用户；改成直白的
+「已启用 / 未启用」，图标保持原样。
 
 幂等：已含标记则跳过；锚点命中次数 ≠ 1 只 warn 不中断。
 """
@@ -108,6 +114,11 @@ PERSONA_HELPER = '''// [modkit-ui] 思维注入入口：优先挂上游打磨版
 
 '''
 
+PERSONA_OLD = ('Label(armed ? "已启用 · 范围待匹配" : "未生效", '
+               'systemImage: armed ? "checkmark.shield.fill" : "shield")')
+PERSONA_NEW = ('Label(armed ? "已启用" : "未启用", '
+               'systemImage: armed ? "checkmark.shield.fill" : "shield")')
+
 
 def log(msg):
     print('[*] ' + msg, flush=True)
@@ -117,6 +128,26 @@ def warn(msg):
     print('[!] ' + msg, flush=True)
 
 
+def fix_persona_label(dest):
+    """「已启用 · 范围待匹配」把内部实现细节暴露给用户；改成「已启用 / 未启用」。"""
+    total = 0
+    for path in sorted(dest.glob('*.swift')):
+        text = path.read_text(encoding='utf-8')
+        if PERSONA_NEW in text or PERSONA_OLD not in text:
+            continue
+        if text.count(PERSONA_OLD) != 1:
+            warn('%s 文案锚点命中 %d 次，跳过'
+                 % (path.name, text.count(PERSONA_OLD)))
+            continue
+        path.write_text(text.replace(PERSONA_OLD, PERSONA_NEW, 1),
+                        encoding='utf-8')
+        total += 1
+        log('%s: 状态文案 → 已启用/未启用' % path.name)
+    if not total:
+        log('思维注入文案无需处理')
+    return total
+
+
 def main():
     upstream = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'upstream')
     path = upstream / REL
@@ -124,9 +155,11 @@ def main():
         warn('缺 %s' % REL)
         return 0
 
+    dest = path.parent
     text = path.read_text(encoding='utf-8')
     if MARK in text:
         log('扩展功能页已带圆形图标')
+        fix_persona_label(dest)
         return 0
 
     anchor = 'struct ModKitSettingsView: View {\n    var body: some View {'
@@ -154,12 +187,11 @@ def main():
 
     if 'ModKitPersonaDestination' not in text:
         text = text.rstrip('\n') + '\n\n' + PERSONA_HELPER
-        text = text.replace(
-            '{ modkit_persona_destination() }',
-            '{ ModKitPersonaDestination() }', 1)
 
     path.write_text(text, encoding='utf-8')
     log('扩展功能页：%d 个入口加圆形图标，思维注入改用打磨版' % done)
+
+    fix_persona_label(dest)
     return done
 
 
