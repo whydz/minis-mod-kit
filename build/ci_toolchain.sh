@@ -5,8 +5,31 @@ export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_ANALY
 export HOMEBREW_NO_ENV_HINTS=1
 export HOMEBREW_CURL_RETRIES=3
 
-# brew 是这一步唯一会无限挂住的操作：网络卡住时 curl 不返回，整步卡死。
-# 每个包单独限时，失败就记日志继续——缺 go 时 rclone 那步已有兜底。
+# macOS 不带 GNU coreutils，`timeout` 命令不存在（run 57 三个 brew 包全 exit=127）。
+# 用纯 bash 后台进程 + 轮询实现同等效果，bash 3.2 也能跑。
+run_limited() {
+  limit="$1"; shift
+  "$@" >> logs/brew.log 2>&1 &
+  child=$!
+  (
+    i=0
+    while kill -0 "$child" 2>/dev/null; do
+      if [ "$i" -ge "$limit" ]; then
+        kill -9 "$child" 2>/dev/null
+        exit 0
+      fi
+      sleep 1
+      i=$((i + 1))
+    done
+  ) &
+  watcher=$!
+  wait "$child" 2>/dev/null
+  rc=$?
+  kill -9 "$watcher" 2>/dev/null
+  wait "$watcher" 2>/dev/null
+  return $rc
+}
+
 install_pkg() {
   name="$1"
   if brew list --formula "$name" >/dev/null 2>&1; then
@@ -14,12 +37,15 @@ install_pkg() {
     return 0
   fi
   echo "installing $name"
-  timeout 420 brew install "$name" >> logs/brew.log 2>&1
+  run_limited 420 brew install "$name"
   rc=$?
-  if [ "$rc" -eq 124 ]; then
-    echo "::warning::brew install $name timed out (420s), continuing"
-  elif [ "$rc" -ne 0 ]; then
-    echo "::warning::brew install $name exit=$rc, continuing"
+  if [ "$rc" -ne 0 ]; then
+    echo "::warning::brew install $name exit=$rc, retrying once"
+    run_limited 420 brew install "$name"
+    rc=$?
+  fi
+  if [ "$rc" -ne 0 ]; then
+    echo "::warning::brew install $name unavailable after retry"
   fi
   return 0
 }
@@ -29,19 +55,29 @@ for pkg in ninja llvm libarchive pkg-config go; do
 done
 echo "brew phase done"
 
+# 缺 llvm / libarchive / go 会让 iSH、rootfs、rclone 依次失败，最终
+# Rclone.xcframework 缺失让 xcodebuild 在配置阶段就挂（run 57 即如此）。
+# 与其跑 20 分钟才发现，不如在这里直接红。
+missing=""
+for pkg in llvm libarchive go; do
+  brew list --formula "$pkg" >/dev/null 2>&1 || missing="$missing $pkg"
+done
+if [ -n "$missing" ]; then
+  echo "::error::toolchain incomplete, missing:$missing"
+  tail -n 40 logs/brew.log
+  exit 1
+fi
+echo "critical deps present"
+
 # iSH 的 libapps 子模块必须在 build_ish.sh 之前拉好：那一步用的是
 # `git submodule update --init --recursive`，本身没有超时保护，网络卡住
-# 就会挂到 job 上限（run 56 卡了 132 分钟）。这里预拉并限时 300 秒，
-# 拉成功了 build_ish.sh 里的判断就直接跳过，拉不动也不拖住整轮。
+# 就会挂到 job 上限（run 56 卡了 132 分钟）。
 if [ -d upstream/deps/ish ]; then
-  ( cd upstream/deps/ish && timeout 300 git submodule update --init --recursive ) \
-    > logs/submodule.log 2>&1
+  run_limited 300 git -C upstream/deps/ish submodule update --init --recursive
   echo "submodule rc=$?"
-  tail -n 5 logs/submodule.log
+  tail -n 5 logs/brew.log
 fi
 
-# git 子模块走 HTTPS：网络卡住时 git 会无限等待。
-# 低于 1KB/s 持续 30 秒即中止，让失败快速暴露而不是挂死。
 git config --global http.lowSpeedLimit 1000
 git config --global http.lowSpeedTime 30
 git config --global http.postBuffer 524288000
