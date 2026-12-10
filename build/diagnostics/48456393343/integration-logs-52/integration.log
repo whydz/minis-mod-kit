@@ -1,0 +1,76 @@
+stealth view deferred to install_reverse_runtime
+App Group startup fallbacks installed
+
+STEP=fix_app_group_crash ok
+Terminal execution wired after permission/delay checks; cwd and line limit applied
+Donor Persona screen and request defaults installed
+Merged entitlement declarations; install/signing mechanism must actually permit them
+Context unlimited gates, Capstone schema/dispatch and nonzero exit reporting wired
+Canonical host paths, list_apps, container and filename search installed
+Analysis probe now uses the asynchronous coordinator and boot API
+Local receipt, terminal, context, host actions and bundled analysis tools connected
+
+STEP=complete_feature_hooks ok
+[*] 发现 default_mount，作为第二落点
+[*] 预建占位 alpine-rootfs.zip → upstream/deps/resources/alpine-rootfs.zip
+[*] 拷入 ModKitReverseTools.swift
+[*] 拷入 ModKitBundleLocator.swift
+[*] 拷入 ModKitShim.swift
+[*] 独立视图 ModKitViews.swift
+[*] 原封 DynamicInjector.swift
+[*] 原封 HookKit.swift
+[*] 原封 FuckEngine.m
+[*] 原封 FuckEngineStub.m
+[*] 原封 core/ToolError.swift
+[*] 原封 core/POSIXRunner.swift
+[*] 原封 core/JailbreakRoot.swift
+[*] 01/04 原封 + core 共 7 文件
+[*] 08 共 1 文件，0 补 import
+[*] [工具定义] hook_compile / dylib_inject ✓
+[*] [分发] hook_compile / dylib_inject ✓
+[*] [设置页] 4 个新入口 ✓
+[*] [分发列表] hook_compile / dylib_inject ✓
+[*] [07 UI] armed + Label + 副标题 三处同步 ✓
+[*] 暂存到 upstream/src/ios/iSH/Terminal/ModKit/ReverseBin
+[*] 暂存到 upstream/src/ios/default_mount/ReverseBin
+[*] 二进制暂存 24 份
+[!] 模板编译失败（不阻断）：
+/Users/runner/work/minis-mod-kit/minis-mod-kit/kit/features/04-hook-compiler/src/Engine/FuckEngine.m:26:45: error: string literal must be prefixed by '@'
+   26 | static NSString *const kEngineSectionName = "__fuckeng_hk";
+      |                                             ^
+      |                                             @
+/Users/runner/work/minis-mod-kit/minis-mod-kit/kit/features/04-hook-compiler/src/Engine/FuckEngine.m:27:45: error: string literal must be prefixed by '@'
+   27 | static NSString *const kEngineSegmentName = "__DATA";
+      |                                             ^
+      |                                             @
+2 errors generated.
+
+
+[*] ModKit 共 32 个 Swift 文件
+[*] 入口 12 项：宿主访问 / GitHub / 终端 / 上下文 / 单会话 / 逆向分析 / 目标App / 思维注入 + 动态注入器 / Hook编译器 / 自签工具包 / 反检测脚本
+[*] 排除：02 kfd、06 抓包、09 中转站、10 云备份、12 脱壳（并入01）、14 品牌
+
+STEP=install_reverse_runtime ok
+[*] ModKitIntegration.swift 追加 ✓
+[*] personaTarget + inject(target:) 校验通过
+[*] core_POSIXRunner.swift: WIFEXITED/WEXITSTATUS → 位运算
+[*] RelaySettingsView 无需处理
+[*] AlarmListView: 3 处调用点加 canImport 守卫
+[*] 删除死代码：ModKitAnalysisRuntime.swift
+[*] Intent dialog 无需处理
+[*] 编译期修复完成
+
+STEP=fix_compile_errors ok
+{
+  "modules": [
+    "03-host-access/reconstruction",
+    "05-reverse-toolchain/reconstruction",
+    "07-persona-injection/reconstruction",
+    "15-github-connection",
+    "16-terminal",
+    "17-context-window"
+  ],
+  "files": 31,
+  "request_sites": 0,
+  "upstream_policy": "preserved"
+}

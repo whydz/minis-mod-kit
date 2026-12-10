@@ -1,0 +1,145 @@
+[33mWarning:[0m ninja 1.13.2 is already installed and up-to-date.
+To reinstall 1.13.2, run:
+  brew reinstall ninja
+[33mWarning:[0m pkgconf 3.0.5 is already installed and up-to-date.
+To reinstall 3.0.5, run:
+  brew reinstall pkgconf
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest llvm (22.1.8_2)
+✔︎ Bottle Manifest libarchive (3.8.9)
+✔︎ Bottle Manifest go (1.27.0)
+[34m==>[0m [1mWould install 3 formulae:[0m
+llvm libarchive go
+[34m==>[0m [1mWould install 1 dependency for llvm:[0m
+z3
+[34m==>[0m [1mWould install 1 dependency for libarchive:[0m
+libb2
+[32m==>[0m [1mFetching downloads for: [32mllvm[39m, [32mlibarchive[39m and [32mgo[39m[0m
+✔︎ Bottle Manifest libb2 (0.98.1)
+✔︎ Bottle Manifest z3 (5.1.0)
+✔︎ Bottle libb2 (0.98.1)
+✔︎ Bottle libarchive (3.8.9)
+✔︎ Bottle z3 (5.1.0)
+✔︎ Bottle go (1.27.0)
+✔︎ Bottle llvm (22.1.8_2)
+[32m==>[0m [1mInstalling llvm dependency: [32mz3[39m[0m
+[34m==>[0m [1mPouring z3--5.1.0.sonoma.bottle.tar.gz[0m
+🍺  /usr/local/Cellar/z3/5.1.0: 122 files, 35.9MB
+[32m==>[0m [1mInstalling [32mllvm[39m[0m
+[34m==>[0m [1mPouring llvm--22.1.8_2.sonoma.bottle.tar.gz[0m
+[34m==>[0m [1mCaveats[0m
+CLANG_CONFIG_FILE_SYSTEM_DIR: /usr/local/etc/clang
+CLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang
+
+LLD is now provided in a separate formula:
+  brew install lld
+
+Z3 solver support will be removed in LLVM 24 as it is unsupported upstream,
+see https://github.com/llvm/llvm-project/pull/205370
+
+Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
+If you don't want to install the CLT, you can write appropriate configuration files pointing to your
+SDK at ~/.config/clang.
+
+To use the bundled libunwind please use the following LDFLAGS:
+  LDFLAGS="-L/usr/local/opt/llvm/lib/unwind -lunwind"
+
+To use the bundled libc++ please use the following LDFLAGS:
+  LDFLAGS="-L/usr/local/opt/llvm/lib/c++ -L/usr/local/opt/llvm/lib/unwind -lunwind"
+Features newer than system libc++ will require the following define to enable
+(support for this may be removed in a future major LLVM release):
+  CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+
+NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+
+llvm is keg-only, which means it was not symlinked into /usr/local,
+because macOS already provides this software and installing another version in
+parallel can cause all kinds of trouble.
+
+If you need to have llvm first in your PATH, run:
+  echo 'export PATH="/usr/local/opt/llvm/bin:$PATH"' >> /Users/runner/.bash_profile
+
+For compilers to find llvm you may need to set:
+  export LDFLAGS="-L/usr/local/opt/llvm/lib"
+  export CPPFLAGS="-I/usr/local/opt/llvm/include"
+
+For cmake to find llvm you may need to set:
+  export CMAKE_PREFIX_PATH="/usr/local/opt/llvm"
+[34m==>[0m [1mSummary[0m
+🍺  /usr/local/Cellar/llvm/22.1.8_2: 9,693 files, 1.6GB
+[32m==>[0m [1mInstalling libarchive dependency: [32mlibb2[39m[0m
+[34m==>[0m [1mPouring libb2--0.98.1.sonoma.bottle.tar.gz[0m
+🍺  /usr/local/Cellar/libb2/0.98.1: 8 files, 282.9KB
+[32m==>[0m [1mInstalling [32mlibarchive[39m[0m
+[34m==>[0m [1mPouring libarchive--3.8.9.sonoma.bottle.tar.gz[0m
+[34m==>[0m [1mCaveats[0m
+libarchive is keg-only, which means it was not symlinked into /usr/local,
+because macOS already provides this software and installing another version in
+parallel can cause all kinds of trouble.
+
+If you need to have libarchive first in your PATH, run:
+  echo 'export PATH="/usr/local/opt/libarchive/bin:$PATH"' >> /Users/runner/.bash_profile
+
+For compilers to find libarchive you may need to set:
+  export LDFLAGS="-L/usr/local/opt/libarchive/lib"
+  export CPPFLAGS="-I/usr/local/opt/libarchive/include"
+
+For pkgconf to find libarchive you may need to set:
+  export PKG_CONFIG_PATH="/usr/local/opt/libarchive/lib/pkgconfig"
+[34m==>[0m [1mSummary[0m
+🍺  /usr/local/Cellar/libarchive/3.8.9: 65 files, 4MB
+[34m==>[0m [1mPouring go--1.27.0.sonoma.bottle.tar.gz[0m
+🍺  /usr/local/Cellar/go/1.27.0: 15,575 files, 245.2MB
+[32m==>[0m [1mCaveats[0m
+[34m==>[0m [1mllvm[0m
+CLANG_CONFIG_FILE_SYSTEM_DIR: /usr/local/etc/clang
+CLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang
+
+LLD is now provided in a separate formula:
+  brew install lld
+
+Z3 solver support will be removed in LLVM 24 as it is unsupported upstream,
+see https://github.com/llvm/llvm-project/pull/205370
+
+Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
+If you don't want to install the CLT, you can write appropriate configuration files pointing to your
+SDK at ~/.config/clang.
+
+To use the bundled libunwind please use the following LDFLAGS:
+  LDFLAGS="-L/usr/local/opt/llvm/lib/unwind -lunwind"
+
+To use the bundled libc++ please use the following LDFLAGS:
+  LDFLAGS="-L/usr/local/opt/llvm/lib/c++ -L/usr/local/opt/llvm/lib/unwind -lunwind"
+Features newer than system libc++ will require the following define to enable
+(support for this may be removed in a future major LLVM release):
+  CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+
+NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+
+llvm is keg-only, which means it was not symlinked into /usr/local,
+because macOS already provides this software and installing another version in
+parallel can cause all kinds of trouble.
+
+If you need to have llvm first in your PATH, run:
+  echo 'export PATH="/usr/local/opt/llvm/bin:$PATH"' >> /Users/runner/.bash_profile
+
+For compilers to find llvm you may need to set:
+  export LDFLAGS="-L/usr/local/opt/llvm/lib"
+  export CPPFLAGS="-I/usr/local/opt/llvm/include"
+
+For cmake to find llvm you may need to set:
+  export CMAKE_PREFIX_PATH="/usr/local/opt/llvm"
+[34m==>[0m [1mlibarchive[0m
+libarchive is keg-only, which means it was not symlinked into /usr/local,
+because macOS already provides this software and installing another version in
+parallel can cause all kinds of trouble.
+
+If you need to have libarchive first in your PATH, run:
+  echo 'export PATH="/usr/local/opt/libarchive/bin:$PATH"' >> /Users/runner/.bash_profile
+
+For compilers to find libarchive you may need to set:
+  export LDFLAGS="-L/usr/local/opt/libarchive/lib"
+  export CPPFLAGS="-I/usr/local/opt/libarchive/include"
+
+For pkgconf to find libarchive you may need to set:
+  export PKG_CONFIG_PATH="/usr/local/opt/libarchive/lib/pkgconfig"

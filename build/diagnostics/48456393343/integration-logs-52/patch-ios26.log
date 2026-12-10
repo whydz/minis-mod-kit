@@ -1,0 +1,6 @@
+iphoneos SDK: 18.5 (major 18)
+  intent dialogs: 4 interpolation(s) wrapped in String()
+  keep-alive: 4 edit(s), 0 symbol reference(s) left
+  alarm bridge: call site guarded with canImport(AlarmKit)
+  content view: body split into 8 chunks at [100, 225, 343, 417, 553, 653, 801]
+adapted 10 site(s) for the iOS 18 SDK

@@ -1,0 +1,103 @@
+radare2 5.9.8 0 @ linux-arm-64
+birth: git.5.9.8 2024-11-19__17:12:51
+options: gpl release -O1 cs:5 cl:2 meson
+capstone aarch64 OK
+/usr/bin/nm
+GNU nm (GNU Binutils) 2.43.1
+Copyright (C) 2024 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) any later version.
+This program has absolutely no warranty.
+/usr/bin/objdump
+GNU objdump (GNU Binutils) 2.43.1
+Copyright (C) 2024 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) any later version.
+This program has absolutely no warranty.
+/usr/bin/readelf
+GNU readelf (GNU Binutils) 2.43.1
+Copyright (C) 2024 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) any later version.
+This program has absolutely no warranty.
+/usr/bin/strings
+GNU strings (GNU Binutils) 2.43.1
+Copyright (C) 2024 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) any later version.
+This program has absolutely no warranty.
+/usr/bin/llvm-otool
+LLVM (http://llvm.org/):
+  LLVM version 19.1.4
+  Optimized build.
+/usr/bin/llvm-nm
+llvm-nm, compatible with GNU nm
+LLVM (http://llvm.org/):
+  LLVM version 19.1.4
+  Optimized build.
+/usr/bin/llvm-objdump
+LLVM (http://llvm.org/):
+  LLVM version 19.1.4
+  Optimized build.
+
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+/usr/bin/radare2: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-aarch64.so.1, BuildID[sha1]=00f599fc70af3d9df10852a9ebf0ac2bd4dc05f4, stripped
+3.48.0
+WARN: Relocs has not been applied. Please use `-e bin.relocs.apply=true` or `-e bin.cache=true` next time
+Usage:[33m pdg  # Native Ghidra decompiler plugin[0m
+| [37mpdg[33m           [32m# Decompile current function with the Ghidra decompiler[0m
+| [37mpdg*[33m          [32m# Decompiled code is returned to r2 as comment[0m
+| [37mpdga[33m          [32m# Side by side two column disasm and decompilation[0m
+| [37mpdgd[33m          [32m# Dump the debug XML Dump[0m
+| [37mpdgj[33m          [32m# Dump the current decompiled function as JSON[0m
+| [37mpdgo[33m          [32m# Decompile current function side by side with offsets[0m
+| [37mpdgp[33m          [32m# Switch to RAsm and RAnal plugins driven by SLEIGH from Ghidra[0m
+| [37mpdgs[33m          [32m# Display loaded Sleigh Languages (alias for pdgL)[0m
+| [37mpdgsd[33m N       [32m# Disassemble N instructions with Sleigh and print pcode[0m
+| [37mpdgss[33m         [32m# Display automatically matched Sleigh Language ID[0m
+| [37mpdgx[33m          [32m# Dump the XML of the current decompiled function[0m
+[32mEnvironment:[0m
+| [37m%SLEIGHHOME[33m   [32m# Path to ghidra sleigh directory (same as r2ghidra.sleighhome)[0m

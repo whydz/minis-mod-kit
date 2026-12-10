@@ -1,0 +1,3844 @@
+
+============================================================
+  FFmpeg 6.1.2 iOS Dynamic Framework Builder
+  Target: arm64, iOS 14.0+
+  Features: VideoToolbox hardware encoding/decoding
+============================================================
+
+[0;34mℹ️  Checking prerequisites...[0m
+[0;34mℹ️  FFmpeg source not present — downloading 6.1.2...[0m
+#=#=#                                                                                                                                                     0.2%                                                                           0.3%                                                                           0.9%#                                                                          2.0%###                                                                        4.2%######                                                                     8.6%############                                                              17.5%#########################                                                 34.7%#######################################                                   54.3%#####################################################                     74.3%######################################################################## 100.0%
+[0;34mℹ️  Extracting...[0m
+[0;32m✅ FFmpeg 6.1.2 source ready at /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2[0m
+[0;32m✅ Prerequisites check passed[0m
+[0;34mℹ️  Patching main() -> ffmpeg_main() in fftools/ffmpeg.c...[0m
+[0;32m✅ main() renamed to ffmpeg_main()[0m
+[0;34mℹ️  Applying FFmpeg source patches...[0m
+[0;32m✅   0001-ffmpeg-reset-statics.patch[0m
+[0;34mℹ️  Configuring FFmpeg for iphoneos arm64...[0m
+[0;34mℹ️  Found libmp3lame — enabling MP3 encoding[0m
+install prefix            /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/build-ios/install
+source path               .
+C compiler                /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+C library                 
+host C compiler           gcc
+host C library            
+ARCH                      aarch64 (generic)
+big-endian                no
+runtime cpu detection     yes
+NEON enabled              yes
+DOTPROD enabled           yes
+I8MM enabled              yes
+debug symbols             no
+strip symbols             yes
+optimize for size         yes
+optimizations             yes
+static                    no
+shared                    yes
+postprocessing support    no
+network support           yes
+threading support         pthreads
+safe bitstream reader     yes
+texi2html enabled         no
+perl enabled              yes
+pod2man enabled           yes
+makeinfo enabled          no
+makeinfo supports HTML    no
+xmllint enabled           yes
+
+External libraries:
+avfoundation            iconv                   securetransport
+bzlib                   libmp3lame              zlib
+coreimage               metal
+
+External libraries providing hardware acceleration:
+audiotoolbox            cuda_llvm               videotoolbox
+
+Libraries:
+avcodec                 avformat                swresample
+avfilter                avutil                  swscale
+
+Programs:
+
+Enabled decoders:
+aac                     ffwavesynth             pfm
+aac_at                  fic                     pgm
+aac_fixed               fits                    pgmyuv
+aac_latm                flac                    pgssub
+aasc                    flashsv                 pgx
+ac3                     flashsv2                phm
+ac3_at                  flic                    photocd
+ac3_fixed               flv                     pictor
+acelp_kelvin            fmvc                    pixlet
+adpcm_4xm               fourxm                  pjs
+adpcm_adx               fraps                   png
+adpcm_afc               frwu                    ppm
+adpcm_agm               ftr                     prores
+adpcm_aica              g2m                     prosumer
+adpcm_argo              g723_1                  psd
+adpcm_ct                g729                    ptx
+adpcm_dtk               gdv                     qcelp
+adpcm_ea                gem                     qdm2
+adpcm_ea_maxis_xa       gif                     qdm2_at
+adpcm_ea_r1             gremlin_dpcm            qdmc
+adpcm_ea_r2             gsm                     qdmc_at
+adpcm_ea_r3             gsm_ms                  qdraw
+adpcm_ea_xas            gsm_ms_at               qoi
+adpcm_g722              h261                    qpeg
+adpcm_g726              h263                    qtrle
+adpcm_g726le            h263i                   r10k
+adpcm_ima_acorn         h263p                   r210
+adpcm_ima_alp           h264                    ra_144
+adpcm_ima_amv           hap                     ra_288
+adpcm_ima_apc           hca                     ralf
+adpcm_ima_apm           hcom                    rasc
+adpcm_ima_cunning       hdr                     rawvideo
+adpcm_ima_dat4          hevc                    realtext
+adpcm_ima_dk3           hnm4_video              rka
+adpcm_ima_dk4           hq_hqa                  rl2
+adpcm_ima_ea_eacs       hqx                     roq
+adpcm_ima_ea_sead       huffyuv                 roq_dpcm
+adpcm_ima_iss           hymt                    rpza
+adpcm_ima_moflex        iac                     rscc
+adpcm_ima_mtf           idcin                   rtv1
+adpcm_ima_oki           idf                     rv10
+adpcm_ima_qt            iff_ilbm                rv20
+adpcm_ima_qt_at         ilbc                    rv30
+adpcm_ima_rad           ilbc_at                 rv40
+adpcm_ima_smjpeg        imc                     s302m
+adpcm_ima_ssi           imm4                    sami
+adpcm_ima_wav           imm5                    sanm
+adpcm_ima_ws            indeo2                  sbc
+adpcm_ms                indeo3                  scpr
+adpcm_mtaf              indeo4                  screenpresso
+adpcm_psx               indeo5                  sdx2_dpcm
+adpcm_sbpro_2           interplay_acm           sga
+adpcm_sbpro_3           interplay_dpcm          sgi
+adpcm_sbpro_4           interplay_video         sgirle
+adpcm_swf               ipu                     sheervideo
+adpcm_thp               jacosub                 shorten
+adpcm_thp_le            jpeg2000                simbiosis_imx
+adpcm_vima              jpegls                  sipr
+adpcm_xa                jv                      siren
+adpcm_xmd               kgv1                    smackaud
+adpcm_yamaha            kmvc                    smacker
+adpcm_zork              lagarith                smc
+agm                     loco                    smvjpeg
+aic                     lscr                    snow
+alac                    m101                    sol_dpcm
+alac_at                 mace3                   sonic
+alias_pix               mace6                   sp5x
+als                     magicyuv                speedhq
+amr_nb_at               mdec                    speex
+amrnb                   media100                srgc
+amrwb                   metasound               srt
+amv                     microdvd                ssa
+anm                     mimic                   stl
+ansi                    misc4                   subrip
+anull                   mjpeg                   subviewer
+apac                    mjpegb                  subviewer1
+ape                     mlp                     sunrast
+apng                    mmvideo                 svq1
+aptx                    mobiclip                svq3
+aptx_hd                 motionpixels            tak
+arbc                    movtext                 targa
+argo                    mp1                     targa_y216
+ass                     mp1_at                  tdsc
+asv1                    mp1float                text
+asv2                    mp2                     theora
+atrac1                  mp2_at                  thp
+atrac3                  mp2float                tiertexseqvideo
+atrac3al                mp3                     tiff
+atrac3p                 mp3_at                  tmv
+atrac3pal               mp3adu                  truehd
+atrac9                  mp3adufloat             truemotion1
+aura                    mp3float                truemotion2
+aura2                   mp3on4                  truemotion2rt
+av1                     mp3on4float             truespeech
+avrn                    mpc7                    tscc
+avrp                    mpc8                    tscc2
+avs                     mpeg1video              tta
+avui                    mpeg2video              twinvq
+ayuv                    mpeg4                   txd
+bethsoftvid             mpegvideo               ulti
+bfi                     mpl2                    utvideo
+bink                    msa1                    v210
+binkaudio_dct           mscc                    v210x
+binkaudio_rdft          msmpeg4v1               v308
+bintext                 msmpeg4v2               v408
+bitpacked               msmpeg4v3               v410
+bmp                     msnsiren                vb
+bmv_audio               msp2                    vble
+bmv_video               msrle                   vbn
+bonk                    mss1                    vc1
+brender_pix             mss2                    vc1image
+c93                     msvideo1                vcr1
+cavs                    mszh                    vmdaudio
+cbd2_dpcm               mts2                    vmdvideo
+ccaption                mv30                    vmix
+cdgraphics              mvc1                    vmnc
+cdtoons                 mvc2                    vnull
+cdxl                    mvdv                    vorbis
+cfhd                    mvha                    vp3
+cinepak                 mwsc                    vp4
+clearvideo              mxpeg                   vp5
+cljr                    nellymoser              vp6
+cllc                    notchlc                 vp6a
+comfortnoise            nuv                     vp6f
+cook                    on2avc                  vp7
+cpia                    opus                    vp8
+cri                     osq                     vp9
+cscd                    paf_audio               vplayer
+cyuv                    paf_video               vqa
+dca                     pam                     vqc
+dds                     pbm                     wady_dpcm
+derf_dpcm               pcm_alaw                wavarc
+dfa                     pcm_alaw_at             wavpack
+dfpwm                   pcm_bluray              wbmp
+dirac                   pcm_dvd                 wcmv
+dnxhd                   pcm_f16le               webp
+dolby_e                 pcm_f24le               webvtt
+dpx                     pcm_f32be               wmalossless
+dsd_lsbf                pcm_f32le               wmapro
+dsd_lsbf_planar         pcm_f64be               wmav1
+dsd_msbf                pcm_f64le               wmav2
+dsd_msbf_planar         pcm_lxf                 wmavoice
+dsicinaudio             pcm_mulaw               wmv1
+dsicinvideo             pcm_mulaw_at            wmv2
+dss_sp                  pcm_s16be               wmv3
+dst                     pcm_s16be_planar        wmv3image
+dvaudio                 pcm_s16le               wnv1
+dvbsub                  pcm_s16le_planar        wrapped_avframe
+dvdsub                  pcm_s24be               ws_snd1
+dvvideo                 pcm_s24daud             xan_dpcm
+dxa                     pcm_s24le               xan_wc3
+dxtory                  pcm_s24le_planar        xan_wc4
+dxv                     pcm_s32be               xbin
+eac3                    pcm_s32le               xbm
+eac3_at                 pcm_s32le_planar        xface
+eacmv                   pcm_s64be               xl
+eamad                   pcm_s64le               xma1
+eatgq                   pcm_s8                  xma2
+eatgv                   pcm_s8_planar           xpm
+eatqi                   pcm_sga                 xsub
+eightbps                pcm_u16be               xwd
+eightsvx_exp            pcm_u16le               y41p
+eightsvx_fib            pcm_u24be               ylc
+escape124               pcm_u24le               yop
+escape130               pcm_u32be               yuv4
+evrc                    pcm_u32le               zero12v
+exr                     pcm_u8                  zerocodec
+fastaudio               pcm_vidc                zlib
+ffv1                    pcx                     zmbv
+ffvhuff                 pdv
+
+Enabled encoders:
+a64multi                hdr                     png
+a64multi5               hevc_videotoolbox       ppm
+aac                     huffyuv                 prores
+aac_at                  ilbc_at                 prores_aw
+ac3                     jpeg2000                prores_ks
+ac3_fixed               jpegls                  prores_videotoolbox
+adpcm_adx               libmp3lame              qoi
+adpcm_argo              ljpeg                   qtrle
+adpcm_g722              magicyuv                r10k
+adpcm_g726              mjpeg                   r210
+adpcm_g726le            mlp                     ra_144
+adpcm_ima_alp           movtext                 rawvideo
+adpcm_ima_amv           mp2                     roq
+adpcm_ima_apm           mp2fixed                roq_dpcm
+adpcm_ima_qt            mpeg1video              rpza
+adpcm_ima_ssi           mpeg2video              rv10
+adpcm_ima_wav           mpeg4                   rv20
+adpcm_ima_ws            msmpeg4v2               s302m
+adpcm_ms                msmpeg4v3               sbc
+adpcm_swf               msrle                   sgi
+adpcm_yamaha            msvideo1                smc
+alac                    nellymoser              snow
+alac_at                 opus                    sonic
+alias_pix               pam                     sonic_ls
+amv                     pbm                     speedhq
+anull                   pcm_alaw                srt
+apng                    pcm_alaw_at             ssa
+aptx                    pcm_bluray              subrip
+aptx_hd                 pcm_dvd                 sunrast
+ass                     pcm_f32be               svq1
+asv1                    pcm_f32le               targa
+asv2                    pcm_f64be               text
+avrp                    pcm_f64le               tiff
+avui                    pcm_mulaw               truehd
+ayuv                    pcm_mulaw_at            tta
+bitpacked               pcm_s16be               ttml
+bmp                     pcm_s16be_planar        utvideo
+cfhd                    pcm_s16le               v210
+cinepak                 pcm_s16le_planar        v308
+cljr                    pcm_s24be               v408
+comfortnoise            pcm_s24daud             v410
+dca                     pcm_s24le               vbn
+dfpwm                   pcm_s24le_planar        vc2
+dnxhd                   pcm_s32be               vnull
+dpx                     pcm_s32le               vorbis
+dvbsub                  pcm_s32le_planar        wavpack
+dvdsub                  pcm_s64be               wbmp
+dvvideo                 pcm_s64le               webvtt
+eac3                    pcm_s8                  wmav1
+exr                     pcm_s8_planar           wmav2
+ffv1                    pcm_u16be               wmv1
+ffvhuff                 pcm_u16le               wmv2
+fits                    pcm_u24be               wrapped_avframe
+flac                    pcm_u24le               xbm
+flashsv                 pcm_u32be               xface
+flashsv2                pcm_u32le               xsub
+flv                     pcm_u8                  xwd
+g723_1                  pcm_vidc                y41p
+gif                     pcx                     yuv4
+h261                    pfm                     zlib
+h263                    pgm                     zmbv
+h263p                   pgmyuv
+h264_videotoolbox       phm
+
+Enabled hwaccels:
+h263_videotoolbox       mpeg1_videotoolbox      prores_videotoolbox
+h264_videotoolbox       mpeg2_videotoolbox      vp9_videotoolbox
+hevc_videotoolbox       mpeg4_videotoolbox
+
+Enabled parsers:
+aac                     dvdsub                  mpegaudio
+aac_latm                evc                     mpegvideo
+ac3                     flac                    opus
+adx                     ftr                     png
+amr                     g723_1                  pnm
+av1                     g729                    qoi
+avs2                    gif                     rv34
+avs3                    gsm                     sbc
+bmp                     h261                    sipr
+cavsvideo               h263                    tak
+cook                    h264                    vc1
+cri                     hdr                     vorbis
+dca                     hevc                    vp3
+dirac                   ipu                     vp8
+dnxhd                   jpeg2000                vp9
+dolby_e                 jpegxl                  vvc
+dpx                     misc4                   webp
+dvaudio                 mjpeg                   xbm
+dvbsub                  mlp                     xma
+dvd_nav                 mpeg4video              xwd
+
+Enabled demuxers:
+aa                      idf                     pcm_s16be
+aac                     iff                     pcm_s16le
+aax                     ifv                     pcm_s24be
+ac3                     ilbc                    pcm_s24le
+ac4                     image2                  pcm_s32be
+ace                     image2_alias_pix        pcm_s32le
+acm                     image2_brender_pix      pcm_s8
+act                     image2pipe              pcm_u16be
+adf                     image_bmp_pipe          pcm_u16le
+adp                     image_cri_pipe          pcm_u24be
+ads                     image_dds_pipe          pcm_u24le
+adx                     image_dpx_pipe          pcm_u32be
+aea                     image_exr_pipe          pcm_u32le
+afc                     image_gem_pipe          pcm_u8
+aiff                    image_gif_pipe          pcm_vidc
+aix                     image_hdr_pipe          pdv
+alp                     image_j2k_pipe          pjs
+amr                     image_jpeg_pipe         pmp
+amrnb                   image_jpegls_pipe       pp_bnk
+amrwb                   image_jpegxl_pipe       pva
+anm                     image_pam_pipe          pvf
+apac                    image_pbm_pipe          qcp
+apc                     image_pcx_pipe          r3d
+ape                     image_pfm_pipe          rawvideo
+apm                     image_pgm_pipe          realtext
+apng                    image_pgmyuv_pipe       redspark
+aptx                    image_pgx_pipe          rka
+aptx_hd                 image_phm_pipe          rl2
+aqtitle                 image_photocd_pipe      rm
+argo_asf                image_pictor_pipe       roq
+argo_brp                image_png_pipe          rpl
+argo_cvg                image_ppm_pipe          rsd
+asf                     image_psd_pipe          rso
+asf_o                   image_qdraw_pipe        rtp
+ass                     image_qoi_pipe          rtsp
+ast                     image_sgi_pipe          s337m
+au                      image_sunrast_pipe      sami
+av1                     image_svg_pipe          sap
+avi                     image_tiff_pipe         sbc
+avr                     image_vbn_pipe          sbg
+avs                     image_webp_pipe         scc
+avs2                    image_xbm_pipe          scd
+avs3                    image_xpm_pipe          sdns
+bethsoftvid             image_xwd_pipe          sdp
+bfi                     ingenient               sdr2
+bfstm                   ipmovie                 sds
+bink                    ipu                     sdx
+binka                   ircam                   segafilm
+bintext                 iss                     ser
+bit                     iv8                     sga
+bitpacked               ivf                     shorten
+bmv                     ivr                     siff
+boa                     jacosub                 simbiosis_imx
+bonk                    jpegxl_anim             sln
+brstm                   jv                      smacker
+c93                     kux                     smjpeg
+caf                     kvag                    smush
+cavsvideo               laf                     sol
+cdg                     live_flv                sox
+cdxl                    lmlm4                   spdif
+cine                    loas                    srt
+codec2                  lrc                     stl
+codec2raw               luodat                  str
+concat                  lvf                     subviewer
+data                    lxf                     subviewer1
+daud                    m4v                     sup
+dcstr                   matroska                svag
+derf                    mca                     svs
+dfa                     mcc                     swf
+dfpwm                   mgsts                   tak
+dhav                    microdvd                tedcaptions
+dirac                   mjpeg                   thp
+dnxhd                   mjpeg_2000              threedostr
+dsf                     mlp                     tiertexseq
+dsicin                  mlv                     tmv
+dss                     mm                      truehd
+dts                     mmf                     tta
+dtshd                   mods                    tty
+dv                      moflex                  txd
+dvbsub                  mov                     ty
+dvbtxt                  mp3                     usm
+dxa                     mpc                     v210
+ea                      mpc8                    v210x
+ea_cdata                mpegps                  vag
+eac3                    mpegts                  vc1
+epaf                    mpegtsraw               vc1t
+evc                     mpegvideo               vividas
+ffmetadata              mpjpeg                  vivo
+filmstrip               mpl2                    vmd
+fits                    mpsub                   vobsub
+flac                    msf                     voc
+flic                    msnwc_tcp               vpk
+flv                     msp                     vplayer
+fourxm                  mtaf                    vqf
+frm                     mtv                     vvc
+fsb                     musx                    w64
+fwse                    mv                      wady
+g722                    mvi                     wav
+g723_1                  mxf                     wavarc
+g726                    mxg                     wc3
+g726le                  nc                      webm_dash_manifest
+g729                    nistsphere              webvtt
+gdv                     nsp                     wsaud
+genh                    nsv                     wsd
+gif                     nut                     wsvqa
+gsm                     nuv                     wtv
+gxf                     obu                     wv
+h261                    ogg                     wve
+h263                    oma                     xa
+h264                    osq                     xbin
+hca                     paf                     xmd
+hcom                    pcm_alaw                xmv
+hevc                    pcm_f32be               xvag
+hls                     pcm_f32le               xwma
+hnm                     pcm_f64be               yop
+ico                     pcm_f64le               yuv4mpegpipe
+idcin                   pcm_mulaw
+
+Enabled muxers:
+a64                     h261                    pcm_s16le
+ac3                     h263                    pcm_s24be
+ac4                     h264                    pcm_s24le
+adts                    hash                    pcm_s32be
+adx                     hds                     pcm_s32le
+aiff                    hevc                    pcm_s8
+alp                     hls                     pcm_u16be
+amr                     ico                     pcm_u16le
+amv                     ilbc                    pcm_u24be
+apm                     image2                  pcm_u24le
+apng                    image2pipe              pcm_u32be
+aptx                    ipod                    pcm_u32le
+aptx_hd                 ircam                   pcm_u8
+argo_asf                ismv                    pcm_vidc
+argo_cvg                ivf                     psp
+asf                     jacosub                 rawvideo
+asf_stream              kvag                    rm
+ass                     latm                    roq
+ast                     lrc                     rso
+au                      m4v                     rtp
+avi                     matroska                rtp_mpegts
+avif                    matroska_audio          rtsp
+avm2                    md5                     sap
+avs2                    microdvd                sbc
+avs3                    mjpeg                   scc
+bit                     mkvtimestamp_v2         segafilm
+caf                     mlp                     segment
+cavsvideo               mmf                     smjpeg
+codec2                  mov                     smoothstreaming
+codec2raw               mp2                     sox
+crc                     mp3                     spdif
+dash                    mp4                     spx
+data                    mpeg1system             srt
+daud                    mpeg1vcd                stream_segment
+dfpwm                   mpeg1video              streamhash
+dirac                   mpeg2dvd                sup
+dnxhd                   mpeg2svcd               swf
+dts                     mpeg2video              tee
+dv                      mpeg2vob                tg2
+eac3                    mpegts                  tgp
+evc                     mpjpeg                  truehd
+f4v                     mxf                     tta
+ffmetadata              mxf_d10                 ttml
+fifo                    mxf_opatom              uncodedframecrc
+fifo_test               null                    vc1
+filmstrip               nut                     vc1t
+fits                    obu                     voc
+flac                    oga                     vvc
+flv                     ogg                     w64
+framecrc                ogv                     wav
+framehash               oma                     webm
+framemd5                opus                    webm_chunk
+g722                    pcm_alaw                webm_dash_manifest
+g723_1                  pcm_f32be               webp
+g726                    pcm_f32le               webvtt
+g726le                  pcm_f64be               wsaud
+gif                     pcm_f64le               wtv
+gsm                     pcm_mulaw               wv
+gxf                     pcm_s16be               yuv4mpegpipe
+
+Enabled protocols:
+file                    https                   tcp
+hls                     pipe                    tls
+http                    rtp                     udp
+
+Enabled filters:
+a3dscope                colortemperature        nlmeans
+abench                  compand                 noformat
+abitscope               compensationdelay       noise
+acompressor             concat                  normalize
+acontrast               convolution             null
+acopy                   convolve                nullsink
+acrossfade              copy                    nullsrc
+acrossover              corr                    oscilloscope
+acrusher                crop                    overlay
+acue                    crossfeed               pad
+addroi                  crystalizer             pal100bars
+adeclick                cue                     pal75bars
+adeclip                 curves                  palettegen
+adecorrelate            datascope               paletteuse
+adelay                  dblur                   pan
+adenorm                 dcshift                 perms
+aderivative             dctdnoiz                photosensitivity
+adrawgraph              deband                  pixdesctest
+adrc                    deblock                 pixelize
+adynamicequalizer       decimate                pixscope
+adynamicsmooth          deconvolve              premultiply
+aecho                   dedot                   prewitt
+aemphasis               deesser                 pseudocolor
+aeval                   deflate                 psnr
+aevalsrc                deflicker               qp
+aexciter                dejudder                random
+afade                   derain                  readeia608
+afdelaysrc              deshake                 readvitc
+afftdn                  despill                 realtime
+afftfilt                detelecine              remap
+afifo                   dialoguenhance          removegrain
+afir                    dilation                removelogo
+afireqsrc               displace                replaygain
+afirsrc                 dnn_classify            reverse
+aformat                 dnn_detect              rgbashift
+afreqshift              dnn_processing          rgbtestsrc
+afwtdn                  doubleweave             roberts
+agate                   drawbox                 rotate
+agraphmonitor           drawgraph               scale
+ahistogram              drawgrid                scale2ref
+aiir                    drmeter                 scdet
+aintegral               dynaudnorm              scharr
+ainterleave             earwax                  scroll
+alatency                ebur128                 segment
+alimiter                edgedetect              select
+allpass                 elbg                    selectivecolor
+allrgb                  entropy                 sendcmd
+allyuv                  epx                     separatefields
+aloop                   equalizer               setdar
+alphaextract            erosion                 setfield
+alphamerge              estdif                  setparams
+amerge                  exposure                setpts
+ametadata               extractplanes           setrange
+amix                    extrastereo             setsar
+amovie                  fade                    settb
+amplify                 feedback                shear
+amultiply               fftdnoiz                showcqt
+anequalizer             fftfilt                 showcwt
+anlmdn                  field                   showfreqs
+anlmf                   fieldhint               showinfo
+anlms                   fieldmatch              showpalette
+anoisesrc               fieldorder              showspatial
+anull                   fifo                    showspectrum
+anullsink               fillborders             showspectrumpic
+anullsrc                firequalizer            showvolume
+apad                    flanger                 showwaves
+aperms                  floodfill               showwavespic
+aphasemeter             format                  shuffleframes
+aphaser                 fps                     shufflepixels
+aphaseshift             framepack               shuffleplanes
+apsnr                   framerate               sidechaincompress
+apsyclip                framestep               sidechaingate
+apulsator               freezedetect            sidedata
+arealtime               freezeframes            sierpinski
+aresample               gblur                   signalstats
+areverse                geq                     silencedetect
+arls                    gradfun                 silenceremove
+arnndn                  gradients               sinc
+asdr                    graphmonitor            sine
+asegment                grayworld               siti
+aselect                 greyedge                smptebars
+asendcmd                guided                  smptehdbars
+asetnsamples            haas                    sobel
+asetpts                 haldclut                spectrumsynth
+asetrate                haldclutsrc             speechnorm
+asettb                  hdcd                    split
+ashowinfo               headphone               sr
+asidedata               hflip                   ssim
+asisdr                  highpass                ssim360
+asoftclip               highshelf               stereotools
+aspectralstats          hilbert                 stereowiden
+asplit                  histogram               streamselect
+astats                  hqx                     superequalizer
+astreamselect           hstack                  surround
+asubboost               hsvhold                 swaprect
+asubcut                 hsvkey                  swapuv
+asupercut               hue                     tblend
+asuperpass              huesaturation           telecine
+asuperstop              hwdownload              testsrc
+atadenoise              hwmap                   testsrc2
+atempo                  hwupload                thistogram
+atilt                   hysteresis              threshold
+atrim                   identity                thumbnail
+avectorscope            idet                    tile
+avgblur                 il                      tiltshelf
+avsynctest              inflate                 tlut2
+axcorrelate             interleave              tmedian
+backgroundkey           join                    tmidequalizer
+bandpass                kirsch                  tmix
+bandreject              lagfun                  tonemap
+bass                    latency                 tpad
+bbox                    lenscorrection          transpose
+bench                   life                    treble
+bilateral               limitdiff               tremolo
+biquad                  limiter                 trim
+bitplanenoise           loop                    unpremultiply
+blackdetect             loudnorm                unsharp
+blend                   lowpass                 untile
+blockdetect             lowshelf                v360
+blurdetect              lumakey                 varblur
+bm3d                    lut                     vectorscope
+bwdif                   lut1d                   vflip
+cas                     lut2                    vfrdet
+ccrepack                lut3d                   vibrance
+cellauto                lutrgb                  vibrato
+channelmap              lutyuv                  vif
+channelsplit            mandelbrot              vignette
+chorus                  maskedclamp             virtualbass
+chromahold              maskedmax               vmafmotion
+chromakey               maskedmerge             volume
+chromanr                maskedmin               volumedetect
+chromashift             maskedthreshold         vstack
+ciescope                maskfun                 w3fdif
+codecview               mcompand                waveform
+color                   median                  weave
+colorbalance            mergeplanes             xbr
+colorchannelmixer       mestimate               xcorrelate
+colorchart              metadata                xfade
+colorcontrast           midequalizer            xmedian
+colorcorrect            minterpolate            xstack
+colorhold               mix                     yadif
+colorize                monochrome              yadif_videotoolbox
+colorkey                morpho                  yaepblur
+colorlevels             movie                   yuvtestsrc
+colormap                msad                    zoneplate
+colorspace              multiply                zoompan
+colorspectrum           negate
+
+Enabled bsfs:
+aac_adtstoasc           h264_redundant_pps      pcm_rechunk
+av1_frame_merge         hapqa_extract           pgs_frame_merge
+av1_frame_split         hevc_metadata           prores_metadata
+av1_metadata            hevc_mp4toannexb        remove_extradata
+chomp                   imx_dump_header         setts
+dca_core                media100_to_mjpegb      text2movsub
+dts2pts                 mjpeg2jpeg              trace_headers
+dump_extradata          mjpega_dump_header      truehd_core
+dv_error_marker         mov2textsub             vp9_metadata
+eac3_core               mp3_header_decompress   vp9_raw_reorder
+evc_frame_merge         mpeg2_metadata          vp9_superframe
+extract_extradata       mpeg4_unpack_bframes    vp9_superframe_split
+filter_units            noise                   vvc_metadata
+h264_metadata           null                    vvc_mp4toannexb
+h264_mp4toannexb        opus_metadata
+
+Enabled indevs:
+
+Enabled outdevs:
+
+License: LGPL version 2.1 or later
+[0;32m✅ FFmpeg configured[0m
+[0;34mℹ️  Building FFmpeg...[0m
+GEN	libavutil/libavutil.version
+GEN	libswscale/libswscale.version
+GEN	libswresample/libswresample.version
+GEN	libavcodec/libavcodec.version
+GEN	libavformat/libavformat.version
+GEN	libavfilter/libavfilter.version
+CC	libavfilter/aarch64/vf_bwdif_init_aarch64.o
+AS	libavfilter/aarch64/vf_bwdif_neon.o
+CC	libavfilter/aarch64/vf_nlmeans_init.o
+AS	libavfilter/aarch64/vf_nlmeans_neon.o
+CC	libavfilter/aeval.o
+CC	libavfilter/af_acontrast.o
+CC	libavfilter/af_acopy.o
+CC	libavfilter/af_acrossover.o
+CC	libavfilter/af_acrusher.o
+CC	libavfilter/af_adeclick.o
+CC	libavfilter/af_adecorrelate.o
+CC	libavfilter/af_adelay.o
+CC	libavfilter/af_adenorm.o
+CC	libavfilter/af_aderivative.o
+CC	libavfilter/af_adrc.o
+CC	libavfilter/af_adynamicequalizer.o
+CC	libavfilter/af_adynamicsmooth.o
+CC	libavfilter/af_aecho.o
+CC	libavfilter/af_aemphasis.o
+CC	libavfilter/af_aexciter.o
+CC	libavfilter/af_afade.o
+CC	libavfilter/af_afftdn.o
+CC	libavfilter/af_afftfilt.o
+CC	libavfilter/af_afir.o
+libavfilter/af_afftdn.c:379:9: warning: variable 'mag' is used uninitialized whenever switch default is taken [-Wsometimes-uninitialized]
+  379 |         default:
+      |         ^~~~~~~
+libavfilter/af_afftdn.c:383:17: note: uninitialized use occurs here
+  383 |         power = mag * mag;
+      |                 ^~~
+libavfilter/af_afftdn.c:370:50: note: initialize the variable 'mag' to silence this warning
+  370 |         double sqr_new_gain, new_gain, power, mag, mag_abs_var, new_mag_abs_var;
+      |                                                  ^
+      |                                                   = 0.0
+CC	libavfilter/af_aformat.o
+CC	libavfilter/af_afreqshift.o
+CC	libavfilter/af_afwtdn.o
+CC	libavfilter/af_agate.o
+1 warning generated.
+CC	libavfilter/af_aiir.o
+CC	libavfilter/af_alimiter.o
+CC	libavfilter/af_amerge.o
+CC	libavfilter/af_amix.o
+CC	libavfilter/af_amultiply.o
+CC	libavfilter/af_anequalizer.o
+CC	libavfilter/af_anlmdn.o
+CC	libavfilter/af_anlms.o
+CC	libavfilter/af_anull.o
+CC	libavfilter/af_apad.o
+CC	libavfilter/af_aphaser.o
+CC	libavfilter/af_apsyclip.o
+CC	libavfilter/af_apulsator.o
+CC	libavfilter/af_aresample.o
+CC	libavfilter/af_arls.o
+CC	libavfilter/af_arnndn.o
+CC	libavfilter/af_asdr.o
+CC	libavfilter/af_asetnsamples.o
+CC	libavfilter/af_asetrate.o
+CC	libavfilter/af_ashowinfo.o
+CC	libavfilter/af_asoftclip.o
+CC	libavfilter/af_aspectralstats.o
+CC	libavfilter/af_astats.o
+CC	libavfilter/af_asubboost.o
+CC	libavfilter/af_asupercut.o
+CC	libavfilter/af_atempo.o
+CC	libavfilter/af_atilt.o
+CC	libavfilter/af_axcorrelate.o
+CC	libavfilter/af_biquads.o
+CC	libavfilter/af_channelmap.o
+CC	libavfilter/af_channelsplit.o
+CC	libavfilter/af_chorus.o
+CC	libavfilter/af_compand.o
+libavfilter/af_channelsplit.c:167:14: warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+  167 |     AVFrame *buf_out = av_frame_clone(buf);
+      |              ^
+1 warning generated.
+CC	libavfilter/af_compensationdelay.o
+CC	libavfilter/af_crossfeed.o
+CC	libavfilter/af_crystalizer.o
+CC	libavfilter/af_dcshift.o
+CC	libavfilter/af_deesser.o
+CC	libavfilter/af_dialoguenhance.o
+CC	libavfilter/af_drmeter.o
+CC	libavfilter/af_dynaudnorm.o
+CC	libavfilter/af_earwax.o
+CC	libavfilter/af_extrastereo.o
+CC	libavfilter/af_firequalizer.o
+CC	libavfilter/af_flanger.o
+CC	libavfilter/af_haas.o
+CC	libavfilter/af_hdcd.o
+CC	libavfilter/af_headphone.o
+CC	libavfilter/af_join.o
+CC	libavfilter/af_loudnorm.o
+CC	libavfilter/af_mcompand.o
+CC	libavfilter/af_pan.o
+CC	libavfilter/af_replaygain.o
+CC	libavfilter/af_sidechaincompress.o
+CC	libavfilter/af_silencedetect.o
+CC	libavfilter/af_silenceremove.o
+CC	libavfilter/af_speechnorm.o
+CC	libavfilter/af_stereotools.o
+CC	libavfilter/af_stereowiden.o
+CC	libavfilter/af_superequalizer.o
+CC	libavfilter/af_surround.o
+CC	libavfilter/af_tremolo.o
+CC	libavfilter/af_vibrato.o
+CC	libavfilter/af_virtualbass.o
+CC	libavfilter/af_volume.o
+CC	libavfilter/af_volumedetect.o
+CC	libavfilter/allfilters.o
+CC	libavfilter/asink_anullsink.o
+CC	libavfilter/asrc_afdelaysrc.o
+CC	libavfilter/asrc_afirsrc.o
+CC	libavfilter/asrc_anoisesrc.o
+CC	libavfilter/asrc_anullsrc.o
+CC	libavfilter/asrc_hilbert.o
+CC	libavfilter/asrc_sinc.o
+CC	libavfilter/asrc_sine.o
+CC	libavfilter/audio.o
+CC	libavfilter/avf_a3dscope.o
+CC	libavfilter/avf_abitscope.o
+CC	libavfilter/avf_ahistogram.o
+CC	libavfilter/avf_aphasemeter.o
+CC	libavfilter/avf_avectorscope.o
+CC	libavfilter/avf_concat.o
+CC	libavfilter/avf_showcqt.o
+CC	libavfilter/avf_showcwt.o
+CC	libavfilter/avf_showfreqs.o
+CC	libavfilter/avf_showspatial.o
+CC	libavfilter/avf_showspectrum.o
+CC	libavfilter/avf_showvolume.o
+CC	libavfilter/avf_showwaves.o
+CC	libavfilter/avfilter.o
+CC	libavfilter/avfiltergraph.o
+CC	libavfilter/bbox.o
+CC	libavfilter/buffersink.o
+CC	libavfilter/buffersrc.o
+CC	libavfilter/bwdifdsp.o
+CC	libavfilter/ccfifo.o
+CC	libavfilter/colorspace.o
+CC	libavfilter/colorspacedsp.o
+CC	libavfilter/dnn/dnn_backend_common.o
+CC	libavfilter/dnn/dnn_interface.o
+CC	libavfilter/dnn/dnn_io_proc.o
+CC	libavfilter/dnn/queue.o
+CC	libavfilter/dnn/safe_queue.o
+CC	libavfilter/dnn_filter_common.o
+CC	libavfilter/drawutils.o
+CC	libavfilter/ebur128.o
+CC	libavfilter/edge_common.o
+CC	libavfilter/f_bench.o
+CC	libavfilter/f_cue.o
+CC	libavfilter/f_drawgraph.o
+CC	libavfilter/f_ebur128.o
+CC	libavfilter/f_graphmonitor.o
+CC	libavfilter/f_interleave.o
+CC	libavfilter/f_latency.o
+CC	libavfilter/f_loop.o
+CC	libavfilter/f_metadata.o
+CC	libavfilter/f_perms.o
+CC	libavfilter/f_realtime.o
+CC	libavfilter/f_reverse.o
+CC	libavfilter/f_segment.o
+CC	libavfilter/f_select.o
+CC	libavfilter/f_sendcmd.o
+CC	libavfilter/f_sidedata.o
+CC	libavfilter/f_streamselect.o
+CC	libavfilter/fifo.o
+CC	libavfilter/formats.o
+CC	libavfilter/framepool.o
+CC	libavfilter/framequeue.o
+CC	libavfilter/framesync.o
+CC	libavfilter/generate_wave_table.o
+CC	libavfilter/graphdump.o
+CC	libavfilter/graphparser.o
+CC	libavfilter/lavfutils.o
+CC	libavfilter/lswsutils.o
+OBJCC	libavfilter/metal/utils.o
+xcrun -sdk macosx metal libavfilter/metal/vf_yadif_videotoolbox.metal -o libavfilter/metal/vf_yadif_videotoolbox.metal.air
+HOSTCC	ffbuild/bin2c_host.o
+CC	libavfilter/motion_estimation.o
+CC	libavfilter/palette.o
+CC	libavfilter/pthread.o
+CC	libavfilter/qp_table.o
+CC	libavfilter/scale_eval.o
+CC	libavfilter/scene_sad.o
+CC	libavfilter/setpts.o
+CC	libavfilter/settb.o
+CC	libavfilter/split.o
+CC	libavfilter/src_avsynctest.o
+libavfilter/metal/utils.m:28:16: warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+   28 |     NSUInteger w = pipeline.threadExecutionWidth;
+      |                ^
+1 warning generated.
+CC	libavfilter/src_movie.o
+CC	libavfilter/transform.o
+CC	libavfilter/trim.o
+CC	libavfilter/vaf_spectrumsynth.o
+CC	libavfilter/version.o
+CC	libavfilter/vf_addroi.o
+CC	libavfilter/vf_alphamerge.o
+CC	libavfilter/vf_amplify.o
+CC	libavfilter/vf_aspect.o
+CC	libavfilter/vf_atadenoise.o
+CC	libavfilter/vf_avgblur.o
+CC	libavfilter/vf_backgroundkey.o
+CC	libavfilter/vf_bbox.o
+CC	libavfilter/vf_bilateral.o
+CC	libavfilter/vf_bitplanenoise.o
+CC	libavfilter/vf_blackdetect.o
+CC	libavfilter/vf_blend.o
+CC	libavfilter/vf_blockdetect.o
+CC	libavfilter/vf_blurdetect.o
+CC	libavfilter/vf_bm3d.o
+CC	libavfilter/vf_bwdif.o
+CC	libavfilter/vf_cas.o
+CC	libavfilter/vf_ccrepack.o
+CC	libavfilter/vf_chromakey.o
+CC	libavfilter/vf_chromanr.o
+CC	libavfilter/vf_chromashift.o
+CC	libavfilter/vf_ciescope.o
+CC	libavfilter/vf_codecview.o
+CC	libavfilter/vf_colorbalance.o
+CC	libavfilter/vf_colorchannelmixer.o
+CC	libavfilter/vf_colorconstancy.o
+CC	libavfilter/vf_colorcontrast.o
+CC	libavfilter/vf_colorcorrect.o
+CC	libavfilter/vf_colorize.o
+CC	libavfilter/vf_colorkey.o
+CC	libavfilter/vf_colorlevels.o
+CC	libavfilter/vf_colormap.o
+CC	libavfilter/vf_colorspace.o
+CC	libavfilter/vf_colortemperature.o
+CC	libavfilter/vf_convolution.o
+CC	libavfilter/vf_convolve.o
+CC	libavfilter/vf_copy.o
+CC	libavfilter/vf_corr.o
+CC	libavfilter/vf_crop.o
+CC	libavfilter/vf_curves.o
+CC	libavfilter/vf_datascope.o
+CC	libavfilter/vf_dblur.o
+CC	libavfilter/vf_dctdnoiz.o
+CC	libavfilter/vf_deband.o
+CC	libavfilter/vf_deblock.o
+CC	libavfilter/vf_decimate.o
+CC	libavfilter/vf_dedot.o
+CC	libavfilter/vf_deflicker.o
+CC	libavfilter/vf_dejudder.o
+CC	libavfilter/vf_derain.o
+CC	libavfilter/vf_deshake.o
+CC	libavfilter/vf_despill.o
+CC	libavfilter/vf_detelecine.o
+CC	libavfilter/vf_displace.o
+CC	libavfilter/vf_dnn_classify.o
+CC	libavfilter/vf_dnn_detect.o
+CC	libavfilter/vf_dnn_processing.o
+CC	libavfilter/vf_drawbox.o
+CC	libavfilter/vf_edgedetect.o
+CC	libavfilter/vf_elbg.o
+CC	libavfilter/vf_entropy.o
+CC	libavfilter/vf_epx.o
+CC	libavfilter/vf_estdif.o
+CC	libavfilter/vf_exposure.o
+CC	libavfilter/vf_extractplanes.o
+CC	libavfilter/vf_fade.o
+CC	libavfilter/vf_feedback.o
+CC	libavfilter/vf_fftdnoiz.o
+CC	libavfilter/vf_fftfilt.o
+CC	libavfilter/vf_field.o
+CC	libavfilter/vf_fieldhint.o
+CC	libavfilter/vf_fieldmatch.o
+CC	libavfilter/vf_fieldorder.o
+CC	libavfilter/vf_fillborders.o
+CC	libavfilter/vf_floodfill.o
+CC	libavfilter/vf_format.o
+CC	libavfilter/vf_fps.o
+CC	libavfilter/vf_framepack.o
+CC	libavfilter/vf_framerate.o
+CC	libavfilter/vf_framestep.o
+CC	libavfilter/vf_freezedetect.o
+CC	libavfilter/vf_freezeframes.o
+CC	libavfilter/vf_gblur.o
+CC	libavfilter/vf_geq.o
+CC	libavfilter/vf_gradfun.o
+CC	libavfilter/vf_grayworld.o
+CC	libavfilter/vf_guided.o
+CC	libavfilter/vf_hflip.o
+CC	libavfilter/vf_histogram.o
+CC	libavfilter/vf_hqx.o
+CC	libavfilter/vf_hsvkey.o
+CC	libavfilter/vf_hue.o
+CC	libavfilter/vf_huesaturation.o
+CC	libavfilter/vf_hwdownload.o
+CC	libavfilter/vf_hwmap.o
+CC	libavfilter/vf_hwupload.o
+CC	libavfilter/vf_hysteresis.o
+CC	libavfilter/vf_identity.o
+CC	libavfilter/vf_idet.o
+CC	libavfilter/vf_il.o
+CC	libavfilter/vf_lagfun.o
+CC	libavfilter/vf_lenscorrection.o
+CC	libavfilter/vf_limitdiff.o
+CC	libavfilter/vf_limiter.o
+CC	libavfilter/vf_lumakey.o
+CC	libavfilter/vf_lut.o
+CC	libavfilter/vf_lut2.o
+CC	libavfilter/vf_lut3d.o
+CC	libavfilter/vf_maskedclamp.o
+CC	libavfilter/vf_maskedmerge.o
+CC	libavfilter/vf_maskedminmax.o
+CC	libavfilter/vf_maskedthreshold.o
+CC	libavfilter/vf_maskfun.o
+CC	libavfilter/vf_median.o
+CC	libavfilter/vf_mergeplanes.o
+CC	libavfilter/vf_mestimate.o
+CC	libavfilter/vf_midequalizer.o
+CC	libavfilter/vf_minterpolate.o
+CC	libavfilter/vf_mix.o
+CC	libavfilter/vf_monochrome.o
+CC	libavfilter/vf_morpho.o
+CC	libavfilter/vf_multiply.o
+CC	libavfilter/vf_negate.o
+CC	libavfilter/vf_neighbor.o
+CC	libavfilter/vf_nlmeans.o
+CC	libavfilter/vf_noise.o
+CC	libavfilter/vf_normalize.o
+CC	libavfilter/vf_null.o
+CC	libavfilter/vf_overlay.o
+CC	libavfilter/vf_pad.o
+CC	libavfilter/vf_palettegen.o
+CC	libavfilter/vf_paletteuse.o
+CC	libavfilter/vf_photosensitivity.o
+CC	libavfilter/vf_pixdesctest.o
+CC	libavfilter/vf_pixelize.o
+CC	libavfilter/vf_premultiply.o
+CC	libavfilter/vf_pseudocolor.o
+CC	libavfilter/vf_psnr.o
+CC	libavfilter/vf_qp.o
+CC	libavfilter/vf_random.o
+CC	libavfilter/vf_readeia608.o
+CC	libavfilter/vf_readvitc.o
+CC	libavfilter/vf_remap.o
+CC	libavfilter/vf_removegrain.o
+CC	libavfilter/vf_removelogo.o
+CC	libavfilter/vf_rotate.o
+CC	libavfilter/vf_scale.o
+CC	libavfilter/vf_scdet.o
+CC	libavfilter/vf_scroll.o
+CC	libavfilter/vf_selectivecolor.o
+CC	libavfilter/vf_separatefields.o
+CC	libavfilter/vf_setparams.o
+CC	libavfilter/vf_shear.o
+CC	libavfilter/vf_showinfo.o
+CC	libavfilter/vf_showpalette.o
+CC	libavfilter/vf_shuffleframes.o
+CC	libavfilter/vf_shufflepixels.o
+CC	libavfilter/vf_shuffleplanes.o
+CC	libavfilter/vf_signalstats.o
+CC	libavfilter/vf_siti.o
+CC	libavfilter/vf_sr.o
+CC	libavfilter/vf_ssim.o
+CC	libavfilter/vf_ssim360.o
+CC	libavfilter/vf_stack.o
+CC	libavfilter/vf_swaprect.o
+CC	libavfilter/vf_swapuv.o
+CC	libavfilter/vf_telecine.o
+CC	libavfilter/vf_threshold.o
+CC	libavfilter/vf_thumbnail.o
+CC	libavfilter/vf_tile.o
+CC	libavfilter/vf_tmidequalizer.o
+CC	libavfilter/vf_tonemap.o
+CC	libavfilter/vf_tpad.o
+CC	libavfilter/vf_transpose.o
+CC	libavfilter/vf_unsharp.o
+CC	libavfilter/vf_untile.o
+CC	libavfilter/vf_v360.o
+CC	libavfilter/vf_varblur.o
+CC	libavfilter/vf_vectorscope.o
+CC	libavfilter/vf_vflip.o
+CC	libavfilter/vf_vfrdet.o
+CC	libavfilter/vf_vibrance.o
+CC	libavfilter/vf_vif.o
+CC	libavfilter/vf_vignette.o
+CC	libavfilter/vf_vmafmotion.o
+CC	libavfilter/vf_w3fdif.o
+CC	libavfilter/vf_waveform.o
+CC	libavfilter/vf_weave.o
+CC	libavfilter/vf_xbr.o
+CC	libavfilter/vf_xfade.o
+CC	libavfilter/vf_xmedian.o
+CC	libavfilter/vf_yadif.o
+OBJCC	libavfilter/vf_yadif_videotoolbox.o
+CC	libavfilter/vf_yaepblur.o
+CC	libavfilter/vf_zoompan.o
+CC	libavfilter/video.o
+CC	libavfilter/vsink_nullsink.o
+CC	libavfilter/vsrc_cellauto.o
+libavfilter/vf_yadif_videotoolbox.m:220:21: warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+  220 |     dispatch_data_t libData = dispatch_data_create(
+      |                     ^
+CC	libavfilter/vsrc_gradients.o
+1 warning generated.
+CC	libavfilter/vsrc_life.o
+CC	libavfilter/vsrc_mandelbrot.o
+CC	libavfilter/vsrc_sierpinski.o
+CC	libavfilter/vsrc_testsrc.o
+CC	libavfilter/yadif_common.o
+CC	libavfilter/log2_tab.o
+AS	libswscale/aarch64/hscale.o
+AS	libswscale/aarch64/output.o
+CC	libswscale/aarch64/rgb2rgb.o
+AS	libswscale/aarch64/rgb2rgb_neon.o
+CC	libswscale/aarch64/swscale.o
+CC	libswscale/aarch64/swscale_unscaled.o
+AS	libswscale/aarch64/yuv2rgb_neon.o
+CC	libswscale/alphablend.o
+CC	libswscale/gamma.o
+CC	libswscale/half2float.o
+CC	libswscale/hscale.o
+CC	libswscale/hscale_fast_bilinear.o
+CC	libswscale/input.o
+CC	libswscale/options.o
+CC	libswscale/output.o
+CC	libswscale/rgb2rgb.o
+CC	libswscale/slice.o
+CC	libswscale/swscale.o
+CC	libswscale/swscale_unscaled.o
+CC	libswscale/utils.o
+CC	libswscale/version.o
+CC	libswscale/vscale.o
+CC	libswscale/yuv2rgb.o
+CC	libswscale/log2_tab.o
+CC	libavutil/aarch64/cpu.o
+CC	libavutil/aarch64/float_dsp_init.o
+AS	libavutil/aarch64/float_dsp_neon.o
+CC	libavutil/aarch64/tx_float_init.o
+AS	libavutil/aarch64/tx_float_neon.o
+CC	libavutil/adler32.o
+CC	libavutil/aes.o
+CC	libavutil/aes_ctr.o
+CC	libavutil/ambient_viewing_environment.o
+CC	libavutil/audio_fifo.o
+CC	libavutil/avsscanf.o
+CC	libavutil/avstring.o
+CC	libavutil/base64.o
+CC	libavutil/blowfish.o
+CC	libavutil/bprint.o
+CC	libavutil/buffer.o
+CC	libavutil/camellia.o
+CC	libavutil/cast5.o
+CC	libavutil/channel_layout.o
+CC	libavutil/cpu.o
+CC	libavutil/crc.o
+CC	libavutil/csp.o
+CC	libavutil/des.o
+CC	libavutil/detection_bbox.o
+CC	libavutil/dict.o
+CC	libavutil/display.o
+CC	libavutil/dovi_meta.o
+CC	libavutil/downmix_info.o
+CC	libavutil/encryption_info.o
+CC	libavutil/error.o
+CC	libavutil/eval.o
+CC	libavutil/executor.o
+CC	libavutil/fifo.o
+CC	libavutil/file.o
+CC	libavutil/file_open.o
+CC	libavutil/film_grain_params.o
+CC	libavutil/fixed_dsp.o
+CC	libavutil/float_dsp.o
+CC	libavutil/frame.o
+CC	libavutil/hash.o
+CC	libavutil/hdr_dynamic_metadata.o
+CC	libavutil/hdr_dynamic_vivid_metadata.o
+CC	libavutil/hmac.o
+CC	libavutil/hwcontext.o
+CC	libavutil/hwcontext_stub.o
+CC	libavutil/hwcontext_videotoolbox.o
+CC	libavutil/imgutils.o
+CC	libavutil/integer.o
+CC	libavutil/intmath.o
+CC	libavutil/lfg.o
+CC	libavutil/lls.o
+CC	libavutil/log.o
+CC	libavutil/log2_tab.o
+CC	libavutil/lzo.o
+CC	libavutil/mastering_display_metadata.o
+CC	libavutil/mathematics.o
+CC	libavutil/md5.o
+CC	libavutil/mem.o
+CC	libavutil/murmur3.o
+CC	libavutil/opt.o
+CC	libavutil/parseutils.o
+CC	libavutil/pixdesc.o
+CC	libavutil/pixelutils.o
+CC	libavutil/random_seed.o
+CC	libavutil/rational.o
+CC	libavutil/rc4.o
+CC	libavutil/reverse.o
+CC	libavutil/ripemd.o
+CC	libavutil/samplefmt.o
+CC	libavutil/sha.o
+CC	libavutil/sha512.o
+CC	libavutil/slicethread.o
+CC	libavutil/spherical.o
+CC	libavutil/stereo3d.o
+CC	libavutil/tea.o
+CC	libavutil/threadmessage.o
+CC	libavutil/time.o
+CC	libavutil/timecode.o
+CC	libavutil/tree.o
+CC	libavutil/twofish.o
+CC	libavutil/tx.o
+CC	libavutil/tx_double.o
+CC	libavutil/tx_float.o
+CC	libavutil/tx_int32.o
+CC	libavutil/utils.o
+CC	libavutil/uuid.o
+CC	libavutil/version.o
+CC	libavutil/video_enc_params.o
+CC	libavutil/video_hint.o
+CC	libavutil/xga_font_data.o
+CC	libavutil/xtea.o
+CC	libavformat/3dostr.o
+CC	libavformat/4xm.o
+CC	libavformat/a64.o
+CC	libavformat/aacdec.o
+CC	libavformat/aadec.o
+CC	libavformat/aaxdec.o
+CC	libavformat/ac3dec.o
+CC	libavformat/ac4dec.o
+CC	libavformat/ac4enc.o
+CC	libavformat/acedec.o
+CC	libavformat/acm.o
+CC	libavformat/act.o
+CC	libavformat/adp.o
+CC	libavformat/ads.o
+CC	libavformat/adtsenc.o
+CC	libavformat/adxdec.o
+CC	libavformat/aea.o
+CC	libavformat/afc.o
+CC	libavformat/aiff.o
+CC	libavformat/aiffdec.o
+CC	libavformat/aiffenc.o
+CC	libavformat/aixdec.o
+CC	libavformat/allformats.o
+CC	libavformat/alp.o
+CC	libavformat/amr.o
+CC	libavformat/amvenc.o
+CC	libavformat/anm.o
+CC	libavformat/apac.o
+CC	libavformat/apc.o
+CC	libavformat/ape.o
+CC	libavformat/apetag.o
+CC	libavformat/apm.o
+CC	libavformat/apngdec.o
+CC	libavformat/apngenc.o
+CC	libavformat/aptxdec.o
+CC	libavformat/aqtitledec.o
+CC	libavformat/argo_asf.o
+CC	libavformat/argo_brp.o
+CC	libavformat/argo_cvg.o
+CC	libavformat/asf.o
+CC	libavformat/asf_tags.o
+CC	libavformat/asfcrypt.o
+CC	libavformat/asfdec_f.o
+CC	libavformat/asfdec_o.o
+CC	libavformat/asfenc.o
+CC	libavformat/assdec.o
+CC	libavformat/assenc.o
+CC	libavformat/ast.o
+CC	libavformat/astdec.o
+CC	libavformat/astenc.o
+CC	libavformat/au.o
+CC	libavformat/av1.o
+CC	libavformat/av1dec.o
+CC	libavformat/avc.o
+CC	libavformat/avformat.o
+CC	libavformat/avidec.o
+CC	libavformat/avienc.o
+CC	libavformat/avio.o
+CC	libavformat/aviobuf.o
+CC	libavformat/avlanguage.o
+CC	libavformat/avr.o
+CC	libavformat/avs.o
+CC	libavformat/avs2dec.o
+CC	libavformat/avs3dec.o
+CC	libavformat/bethsoftvid.o
+CC	libavformat/bfi.o
+CC	libavformat/bink.o
+CC	libavformat/binka.o
+CC	libavformat/bintext.o
+CC	libavformat/bit.o
+CC	libavformat/bmv.o
+CC	libavformat/boadec.o
+CC	libavformat/bonk.o
+CC	libavformat/brstm.o
+CC	libavformat/c93.o
+CC	libavformat/caf.o
+CC	libavformat/cafdec.o
+CC	libavformat/cafenc.o
+CC	libavformat/cavsvideodec.o
+CC	libavformat/cdg.o
+CC	libavformat/cdxl.o
+CC	libavformat/cinedec.o
+CC	libavformat/codec2.o
+CC	libavformat/concatdec.o
+CC	libavformat/crcenc.o
+CC	libavformat/dash.o
+CC	libavformat/dashenc.o
+CC	libavformat/dauddec.o
+CC	libavformat/daudenc.o
+CC	libavformat/dcstr.o
+CC	libavformat/demux.o
+CC	libavformat/demux_utils.o
+CC	libavformat/derf.o
+CC	libavformat/dfa.o
+CC	libavformat/dfpwmdec.o
+CC	libavformat/dhav.o
+CC	libavformat/diracdec.o
+CC	libavformat/dnxhddec.o
+CC	libavformat/dovi_isom.o
+CC	libavformat/dsfdec.o
+CC	libavformat/dsicin.o
+CC	libavformat/dss.o
+CC	libavformat/dtsdec.o
+CC	libavformat/dtshddec.o
+CC	libavformat/dump.o
+CC	libavformat/dv.o
+CC	libavformat/dvbsub.o
+CC	libavformat/dvbtxt.o
+CC	libavformat/dvenc.o
+CC	libavformat/dxa.o
+CC	libavformat/eacdata.o
+CC	libavformat/electronicarts.o
+CC	libavformat/epafdec.o
+CC	libavformat/evc.o
+CC	libavformat/evcdec.o
+CC	libavformat/ffmetadec.o
+CC	libavformat/ffmetaenc.o
+CC	libavformat/fifo.o
+CC	libavformat/fifo_test.o
+CC	libavformat/file.o
+CC	libavformat/filmstripdec.o
+CC	libavformat/filmstripenc.o
+CC	libavformat/fitsdec.o
+CC	libavformat/fitsenc.o
+CC	libavformat/flac_picture.o
+CC	libavformat/flacdec.o
+libavformat/fitsdec.c:175:26: warning: result of comparison of constant 9223372036854775807 with expression of type 'unsigned int' is always true [-Wtautological-constant-out-of-range-compare]
+  175 |     av_assert0(avbuf.len <= INT64_MAX && size <= INT64_MAX);
+      |                ~~~~~~~~~ ^  ~~~~~~~~~
+./libavutil/avassert.h:41:11: note: expanded from macro 'av_assert0'
+   41 |     if (!(cond)) {                                                      \
+      |           ^~~~
+1 warning generated.
+CC	libavformat/flacenc.o
+CC	libavformat/flacenc_header.o
+CC	libavformat/flic.o
+CC	libavformat/flvdec.o
+CC	libavformat/flvenc.o
+CC	libavformat/format.o
+CC	libavformat/framecrcenc.o
+CC	libavformat/framehash.o
+CC	libavformat/frmdec.o
+CC	libavformat/fsb.o
+CC	libavformat/fwse.o
+CC	libavformat/g722.o
+CC	libavformat/g723_1.o
+CC	libavformat/g726.o
+CC	libavformat/g729dec.o
+CC	libavformat/gdv.o
+CC	libavformat/genh.o
+CC	libavformat/gif.o
+CC	libavformat/gifdec.o
+CC	libavformat/gsmdec.o
+CC	libavformat/gxf.o
+CC	libavformat/gxfenc.o
+CC	libavformat/h261dec.o
+CC	libavformat/h263dec.o
+CC	libavformat/h264dec.o
+CC	libavformat/hashenc.o
+CC	libavformat/hca.o
+CC	libavformat/hcom.o
+CC	libavformat/hdsenc.o
+CC	libavformat/hevc.o
+CC	libavformat/hevcdec.o
+CC	libavformat/hls.o
+CC	libavformat/hls_sample_encryption.o
+CC	libavformat/hlsenc.o
+CC	libavformat/hlsplaylist.o
+CC	libavformat/hlsproto.o
+CC	libavformat/hnm.o
+CC	libavformat/http.o
+CC	libavformat/httpauth.o
+CC	libavformat/icodec.o
+CC	libavformat/icoenc.o
+CC	libavformat/id3v1.o
+CC	libavformat/id3v2.o
+CC	libavformat/id3v2enc.o
+CC	libavformat/idcin.o
+CC	libavformat/idroqdec.o
+CC	libavformat/idroqenc.o
+CC	libavformat/iff.o
+CC	libavformat/ifv.o
+CC	libavformat/ilbc.o
+CC	libavformat/img2.o
+CC	libavformat/img2_alias_pix.o
+CC	libavformat/img2_brender_pix.o
+CC	libavformat/img2dec.o
+CC	libavformat/img2enc.o
+CC	libavformat/imx.o
+CC	libavformat/ingenientdec.o
+CC	libavformat/ip.o
+CC	libavformat/ipmovie.o
+CC	libavformat/ipudec.o
+CC	libavformat/ircam.o
+CC	libavformat/ircamdec.o
+CC	libavformat/ircamenc.o
+CC	libavformat/isom.o
+CC	libavformat/isom_tags.o
+CC	libavformat/iss.o
+CC	libavformat/iv8.o
+CC	libavformat/ivfdec.o
+CC	libavformat/ivfenc.o
+CC	libavformat/jacosubdec.o
+CC	libavformat/jacosubenc.o
+CC	libavformat/jpegxl_anim_dec.o
+CC	libavformat/jvdec.o
+CC	libavformat/kvag.o
+CC	libavformat/lafdec.o
+CC	libavformat/latmenc.o
+CC	libavformat/lmlm4.o
+CC	libavformat/loasdec.o
+CC	libavformat/lrc.o
+CC	libavformat/lrcdec.o
+CC	libavformat/lrcenc.o
+CC	libavformat/luodatdec.o
+CC	libavformat/lvfdec.o
+CC	libavformat/lxfdec.o
+CC	libavformat/m4vdec.o
+CC	libavformat/matroska.o
+CC	libavformat/matroskadec.o
+CC	libavformat/matroskaenc.o
+CC	libavformat/mca.o
+CC	libavformat/mccdec.o
+CC	libavformat/metadata.o
+CC	libavformat/mgsts.o
+CC	libavformat/microdvddec.o
+CC	libavformat/microdvdenc.o
+CC	libavformat/mj2kdec.o
+CC	libavformat/mkvtimestamp_v2.o
+CC	libavformat/mlpdec.o
+CC	libavformat/mlvdec.o
+CC	libavformat/mm.o
+CC	libavformat/mmf.o
+CC	libavformat/mods.o
+CC	libavformat/moflex.o
+CC	libavformat/mov.o
+CC	libavformat/mov_chan.o
+CC	libavformat/mov_esds.o
+CC	libavformat/movenc.o
+CC	libavformat/movenc_ttml.o
+CC	libavformat/movenccenc.o
+CC	libavformat/movenchint.o
+CC	libavformat/mp3dec.o
+CC	libavformat/mp3enc.o
+CC	libavformat/mpc.o
+CC	libavformat/mpc8.o
+CC	libavformat/mpeg.o
+CC	libavformat/mpegenc.o
+CC	libavformat/mpegts.o
+CC	libavformat/mpegtsenc.o
+CC	libavformat/mpegvideodec.o
+CC	libavformat/mpjpeg.o
+CC	libavformat/mpjpegdec.o
+CC	libavformat/mpl2dec.o
+CC	libavformat/mpsubdec.o
+CC	libavformat/msf.o
+CC	libavformat/msnwc_tcp.o
+CC	libavformat/mspdec.o
+CC	libavformat/mtaf.o
+CC	libavformat/mtv.o
+CC	libavformat/musx.o
+CC	libavformat/mux.o
+CC	libavformat/mux_utils.o
+CC	libavformat/mvdec.o
+CC	libavformat/mvi.o
+CC	libavformat/mxf.o
+CC	libavformat/mxfdec.o
+CC	libavformat/mxfenc.o
+CC	libavformat/mxg.o
+CC	libavformat/ncdec.o
+CC	libavformat/network.o
+CC	libavformat/nistspheredec.o
+CC	libavformat/nspdec.o
+CC	libavformat/nsvdec.o
+CC	libavformat/nullenc.o
+CC	libavformat/nut.o
+CC	libavformat/nutdec.o
+CC	libavformat/nutenc.o
+CC	libavformat/nuv.o
+CC	libavformat/oggdec.o
+CC	libavformat/oggenc.o
+CC	libavformat/oggparsecelt.o
+CC	libavformat/oggparsedirac.o
+CC	libavformat/oggparseflac.o
+CC	libavformat/oggparseogm.o
+CC	libavformat/oggparseopus.o
+CC	libavformat/oggparseskeleton.o
+CC	libavformat/oggparsespeex.o
+CC	libavformat/oggparsetheora.o
+CC	libavformat/oggparsevorbis.o
+CC	libavformat/oggparsevp8.o
+CC	libavformat/oma.o
+CC	libavformat/omadec.o
+CC	libavformat/omaenc.o
+CC	libavformat/options.o
+CC	libavformat/os_support.o
+CC	libavformat/osq.o
+CC	libavformat/paf.o
+CC	libavformat/pcm.o
+CC	libavformat/pcmdec.o
+CC	libavformat/pcmenc.o
+CC	libavformat/pdvdec.o
+CC	libavformat/pjsdec.o
+CC	libavformat/pmpdec.o
+CC	libavformat/pp_bnk.o
+CC	libavformat/protocols.o
+CC	libavformat/psxstr.o
+CC	libavformat/pva.o
+CC	libavformat/pvfdec.o
+CC	libavformat/qcp.o
+CC	libavformat/qtpalette.o
+CC	libavformat/r3d.o
+CC	libavformat/rawdec.o
+CC	libavformat/rawenc.o
+CC	libavformat/rawutils.o
+CC	libavformat/rawvideodec.o
+CC	libavformat/rdt.o
+CC	libavformat/realtextdec.o
+CC	libavformat/redspark.o
+CC	libavformat/replaygain.o
+CC	libavformat/riff.o
+CC	libavformat/riffdec.o
+CC	libavformat/riffenc.o
+CC	libavformat/rka.o
+CC	libavformat/rl2.o
+CC	libavformat/rm.o
+CC	libavformat/rmdec.o
+CC	libavformat/rmenc.o
+CC	libavformat/rmsipr.o
+CC	libavformat/rpl.o
+CC	libavformat/rsd.o
+CC	libavformat/rso.o
+CC	libavformat/rsodec.o
+CC	libavformat/rsoenc.o
+CC	libavformat/rtp.o
+CC	libavformat/rtpdec.o
+CC	libavformat/rtpdec_ac3.o
+CC	libavformat/rtpdec_amr.o
+CC	libavformat/rtpdec_asf.o
+CC	libavformat/rtpdec_dv.o
+CC	libavformat/rtpdec_g726.o
+CC	libavformat/rtpdec_h261.o
+CC	libavformat/rtpdec_h263.o
+CC	libavformat/rtpdec_h263_rfc2190.o
+CC	libavformat/rtpdec_h264.o
+CC	libavformat/rtpdec_hevc.o
+CC	libavformat/rtpdec_ilbc.o
+CC	libavformat/rtpdec_jpeg.o
+CC	libavformat/rtpdec_latm.o
+CC	libavformat/rtpdec_mpa_robust.o
+CC	libavformat/rtpdec_mpeg12.o
+CC	libavformat/rtpdec_mpeg4.o
+CC	libavformat/rtpdec_mpegts.o
+CC	libavformat/rtpdec_qcelp.o
+CC	libavformat/rtpdec_qdm2.o
+CC	libavformat/rtpdec_qt.o
+CC	libavformat/rtpdec_rfc4175.o
+CC	libavformat/rtpdec_svq3.o
+CC	libavformat/rtpdec_vc2hq.o
+CC	libavformat/rtpdec_vp8.o
+CC	libavformat/rtpdec_vp9.o
+CC	libavformat/rtpdec_xiph.o
+CC	libavformat/rtpenc.o
+CC	libavformat/rtpenc_aac.o
+CC	libavformat/rtpenc_amr.o
+CC	libavformat/rtpenc_chain.o
+CC	libavformat/rtpenc_h261.o
+CC	libavformat/rtpenc_h263.o
+CC	libavformat/rtpenc_h263_rfc2190.o
+CC	libavformat/rtpenc_h264_hevc.o
+CC	libavformat/rtpenc_jpeg.o
+CC	libavformat/rtpenc_latm.o
+CC	libavformat/rtpenc_mpegts.o
+CC	libavformat/rtpenc_mpv.o
+CC	libavformat/rtpenc_rfc4175.o
+CC	libavformat/rtpenc_vc2hq.o
+CC	libavformat/rtpenc_vp8.o
+CC	libavformat/rtpenc_vp9.o
+CC	libavformat/rtpenc_xiph.o
+CC	libavformat/rtpproto.o
+CC	libavformat/rtsp.o
+CC	libavformat/rtspdec.o
+CC	libavformat/rtspenc.o
+CC	libavformat/s337m.o
+CC	libavformat/samidec.o
+CC	libavformat/sapdec.o
+CC	libavformat/sapenc.o
+CC	libavformat/sauce.o
+CC	libavformat/sbcdec.o
+CC	libavformat/sbgdec.o
+CC	libavformat/sccdec.o
+CC	libavformat/sccenc.o
+CC	libavformat/scd.o
+CC	libavformat/sdns.o
+CC	libavformat/sdp.o
+CC	libavformat/sdr2.o
+CC	libavformat/sdsdec.o
+CC	libavformat/sdxdec.o
+CC	libavformat/seek.o
+CC	libavformat/segafilm.o
+CC	libavformat/segafilmenc.o
+CC	libavformat/segment.o
+CC	libavformat/serdec.o
+CC	libavformat/sga.o
+CC	libavformat/shortendec.o
+CC	libavformat/sierravmd.o
+CC	libavformat/siff.o
+CC	libavformat/smacker.o
+CC	libavformat/smjpeg.o
+CC	libavformat/smjpegdec.o
+CC	libavformat/smjpegenc.o
+CC	libavformat/smoothstreamingenc.o
+CC	libavformat/smush.o
+CC	libavformat/sol.o
+CC	libavformat/soxdec.o
+CC	libavformat/soxenc.o
+CC	libavformat/spdif.o
+CC	libavformat/spdifdec.o
+CC	libavformat/spdifenc.o
+CC	libavformat/srtdec.o
+CC	libavformat/srtenc.o
+CC	libavformat/srtp.o
+CC	libavformat/stldec.o
+CC	libavformat/subtitles.o
+CC	libavformat/subviewer1dec.o
+CC	libavformat/subviewerdec.o
+CC	libavformat/supdec.o
+CC	libavformat/supenc.o
+CC	libavformat/svag.o
+CC	libavformat/svs.o
+CC	libavformat/swf.o
+CC	libavformat/swfdec.o
+CC	libavformat/swfenc.o
+CC	libavformat/takdec.o
+CC	libavformat/tcp.o
+CC	libavformat/tedcaptionsdec.o
+CC	libavformat/tee.o
+CC	libavformat/tee_common.o
+CC	libavformat/thp.o
+CC	libavformat/tiertexseq.o
+CC	libavformat/tls.o
+CC	libavformat/tls_securetransport.o
+CC	libavformat/tmv.o
+CC	libavformat/tta.o
+CC	libavformat/ttaenc.o
+CC	libavformat/ttmlenc.o
+CC	libavformat/tty.o
+CC	libavformat/txd.o
+libavformat/tls_securetransport.c:182:5: warning: 'SSLSetCertificate' is deprecated: first deprecated in iOS 13.0 - No longer supported. Use Network.framework. [-Wdeprecated-declarations]
+  182 |     SSLSetCertificate(c->ssl_context, outArray);
+      |     ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:637:1: note: 'SSLSetCertificate' has been explicitly marked deprecated here
+  637 | SSLSetCertificate                       (SSLContextRef          context,
+      | ^
+libavformat/tls_securetransport.c:249:9: warning: 'SSLClose' is deprecated: first deprecated in iOS 13.0 - No longer supported. Use Network.framework. [-Wdeprecated-declarations]
+  249 |         SSLClose(c->ssl_context);
+      |         ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:1731:1: note: 'SSLClose' has been explicitly marked deprecated here
+ 1731 | SSLClose                                        (SSLContextRef          context)
+      | ^
+libavformat/tls_securetransport.c:276:22: warning: 'SSLCreateContext' is deprecated: first deprecated in iOS 13.0 - No longer supported. Use Network.framework. [-Wdeprecated-declarations]
+  276 |     c->ssl_context = SSLCreateContext(NULL, s->listen ? kSSLServerSide : kSSLClientSide, kSSLStreamType);
+      |                      ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:316:1: note: 'SSLCreateContext' has been explicitly marked deprecated here
+  316 | SSLCreateContext(CFAllocatorRef __nullable alloc, SSLProtocolSide protocolSide, SSLConnectionType connectionType)
+      | ^
+libavformat/tls_securetransport.c:276:57: warning: 'kSSLServerSide' is deprecated: first deprecated in iOS 13.0 [-Wdeprecated-declarations]
+  276 |     c->ssl_context = SSLCreateContext(NULL, s->listen ? kSSLServerSide : kSSLClientSide, kSSLStreamType);
+      |                                                         ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:217:5: note: 'kSSLServerSide' has been explicitly marked deprecated here
+  217 |     kSSLServerSide CF_ENUM_DEPRECATED(10_2, 10_15, 2_0, 13_0),
+      |     ^
+libavformat/tls_securetransport.c:276:74: warning: 'kSSLClientSide' is deprecated: first deprecated in iOS 13.0 [-Wdeprecated-declarations]
+  276 |     c->ssl_context = SSLCreateContext(NULL, s->listen ? kSSLServerSide : kSSLClientSide, kSSLStreamType);
+      |                                                                          ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:218:5: note: 'kSSLClientSide' has been explicitly marked deprecated here
+  218 |     kSSLClientSide CF_ENUM_DEPRECATED(10_2, 10_15, 2_0, 13_0)
+      |     ^
+libavformat/tls_securetransport.c:276:90: warning: 'kSSLStreamType' is deprecated: first deprecated in iOS 13.0 [-Wdeprecated-declarations]
+  276 |     c->ssl_context = SSLCreateContext(NULL, s->listen ? kSSLServerSide : kSSLClientSide, kSSLStreamType);
+      |                                                                                          ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:223:5: note: 'kSSLStreamType' has been explicitly marked deprecated here
+  223 |     kSSLStreamType CF_ENUM_DEPRECATED(10_2, 10_15, 2_0, 13_0),
+      |     ^
+libavformat/tls_securetransport.c:287:21: warning: 'SSLSetSessionOption' is deprecated: first deprecated in iOS 13.0 - No longer supported. Use Network.framework. [-Wdeprecated-declarations]
+  287 |         CHECK_ERROR(SSLSetSessionOption, c->ssl_context, kSSLSessionOptionBreakOnServerAuth, true);
+      |                     ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:384:1: note: 'SSLSetSessionOption' has been explicitly marked deprecated here
+  384 | SSLSetSessionOption                     (SSLContextRef          context,
+      | ^
+libavformat/tls_securetransport.c:287:58: warning: 'kSSLSessionOptionBreakOnServerAuth' is deprecated: first deprecated in iOS 13.0 [-Wdeprecated-declarations]
+  287 |         CHECK_ERROR(SSLSetSessionOption, c->ssl_context, kSSLSessionOptionBreakOnServerAuth, true);
+      |                                                          ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:99:2: note: 'kSSLSessionOptionBreakOnServerAuth' has been explicitly marked deprecated here
+   99 |         kSSLSessionOptionBreakOnServerAuth CF_ENUM_DEPRECATED(10_2, 10_15, 2_0, 13_0) = 0,
+      |         ^
+libavformat/tls_securetransport.c:291:17: warning: 'SSLSetPeerDomainName' is deprecated: first deprecated in iOS 13.0 - No longer supported. Use Network.framework. [-Wdeprecated-declarations]
+  291 |     CHECK_ERROR(SSLSetPeerDomainName, c->ssl_context, s->host, strlen(s->host));
+      |                 ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:686:1: note: 'SSLSetPeerDomainName' has been explicitly marked deprecated here
+  686 | SSLSetPeerDomainName            (SSLContextRef          context,
+      | ^
+libavformat/tls_securetransport.c:292:17: warning: 'SSLSetIOFuncs' is deprecated: first deprecated in iOS 13.0 - No longer supported. Use Network.framework. [-Wdeprecated-declarations]
+  292 |     CHECK_ERROR(SSLSetIOFuncs, c->ssl_context, tls_read_cb, tls_write_cb);
+      |                 ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:418:1: note: 'SSLSetIOFuncs' has been explicitly marked deprecated here
+  418 | SSLSetIOFuncs                           (SSLContextRef          context,
+      | ^
+libavformat/tls_securetransport.c:293:17: warning: 'SSLSetConnection' is deprecated: first deprecated in iOS 13.0 - No longer supported. Use Network.framework. [-Wdeprecated-declarations]
+  293 |     CHECK_ERROR(SSLSetConnection, c->ssl_context, h);
+      |                 ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:657:1: note: 'SSLSetConnection' has been explicitly marked deprecated here
+  657 | SSLSetConnection                        (SSLContextRef                  context,
+      | ^
+libavformat/tls_securetransport.c:295:27: warning: 'SSLHandshake' is deprecated: first deprecated in iOS 13.0 - No longer supported. Use Network.framework. [-Wdeprecated-declarations]
+  295 |         OSStatus status = SSLHandshake(c->ssl_context);
+      |                           ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:1641:1: note: 'SSLHandshake' has been explicitly marked deprecated here
+ 1641 | SSLHandshake                            (SSLContextRef          context)
+      | ^
+libavformat/tls_securetransport.c:302:17: warning: 'SSLCopyPeerTrust' is deprecated: first deprecated in iOS 13.0 - No longer supported. Use Network.framework. [-Wdeprecated-declarations]
+  302 |             if (SSLCopyPeerTrust(c->ssl_context, &peerTrust) != noErr) {
+      |                 ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:1261:1: note: 'SSLCopyPeerTrust' has been explicitly marked deprecated here
+ 1261 | SSLCopyPeerTrust                        (SSLContextRef          context,
+      | ^
+libavformat/tls_securetransport.c:312:17: warning: 'SecTrustEvaluate' is deprecated: first deprecated in iOS 13.0 [-Wdeprecated-declarations]
+  312 |             if (SecTrustEvaluate(peerTrust, &trustResult) != noErr) {
+      |                 ^~~~~~~~~~~~~~~~
+      |                 SecTrustEvaluateWithError
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecTrust.h:377:10: note: 'SecTrustEvaluate' has been explicitly marked deprecated here
+  377 | OSStatus SecTrustEvaCC	libavformat/ty.o
+luate(SecTrustRef trust, SecTrustResultType *result)
+      |          ^
+libavformat/tls_securetransport.c:368:5: warning: 'SSLGetBufferedReadSize' is deprecated: first deprecated in iOS 13.0 - No longer supported. Use Network.framework. [-Wdeprecated-declarations]
+  368 |     SSLGetBufferedReadSize(c->ssl_context, &available);
+      |     ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:1705:1: note: 'SSLGetBufferedReadSize' has been explicitly marked deprecated here
+ 1705 | SSLGetBufferedReadSize          (SSLContextRef context,
+      | ^
+libavformat/tls_securetransport.c:371:11: warning: 'SSLRead' is deprecated: first deprecated in iOS 13.0 - No longer supported. Use Network.framework. [-Wdeprecated-declarations]
+  371 |     ret = SSLRead(c->ssl_context, buf, size, &processed);
+      |           ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:1689:1: note: 'SSLRead' has been explicitly marked deprecated here
+ 1689 | SSLRead                                         (SSLContextRef          context,
+      | ^
+libavformat/tls_securetransport.c:384:15: warning: 'SSLWrite' is deprecated: first deprecated in iOS 13.0 - No longer supported. Use Network.framework. [-Wdeprecated-declarations]
+  384 |     int ret = SSLWrite(c->ssl_context, buf, size, &processed);
+      |               ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Security.framework/Headers/SecureTransport.h:1670:1: note: 'SSLWrite' has been explicitly marked deprecated here
+ 1670 | SSLWrite                                        (SSLContextRef          context,
+      | ^
+17 warnings generated.
+CC	libavformat/udp.o
+CC	libavformat/uncodedframecrcenc.o
+CC	libavformat/url.o
+CC	libavformat/urldecode.o
+CC	libavformat/usmdec.o
+CC	libavformat/utils.o
+CC	libavformat/vag.o
+CC	libavformat/vc1dec.o
+CC	libavformat/vc1test.o
+CC	libavformat/vc1testenc.o
+CC	libavformat/version.o
+CC	libavformat/vividas.o
+CC	libavformat/vivo.o
+CC	libavformat/voc.o
+CC	libavformat/voc_packet.o
+CC	libavformat/vocdec.o
+CC	libavformat/vocenc.o
+CC	libavformat/vorbiscomment.o
+CC	libavformat/vpcc.o
+CC	libavformat/vpk.o
+CC	libavformat/vplayerdec.o
+CC	libavformat/vqf.o
+CC	libavformat/vvcdec.o
+CC	libavformat/w64.o
+CC	libavformat/wady.o
+CC	libavformat/wavarc.o
+CC	libavformat/wavdec.o
+CC	libavformat/wavenc.o
+CC	libavformat/wc3movie.o
+CC	libavformat/webm_chunk.o
+CC	libavformat/webmdashenc.o
+CC	libavformat/webpenc.o
+CC	libavformat/webvttdec.o
+CC	libavformat/webvttenc.o
+CC	libavformat/westwood_aud.o
+CC	libavformat/westwood_audenc.o
+CC	libavformat/westwood_vqa.o
+CC	libavformat/wsddec.o
+CC	libavformat/wtv_common.o
+CC	libavformat/wtvdec.o
+CC	libavformat/wtvenc.o
+CC	libavformat/wv.o
+CC	libavformat/wvdec.o
+CC	libavformat/wvedec.o
+CC	libavformat/wvenc.o
+CC	libavformat/xa.o
+CC	libavformat/xmd.o
+CC	libavformat/xmv.o
+CC	libavformat/xvag.o
+CC	libavformat/xwma.o
+CC	libavformat/yop.o
+CC	libavformat/yuv4mpegdec.o
+CC	libavformat/yuv4mpegenc.o
+CC	libavformat/ac3_channel_layout_tab.o
+CC	libavformat/dca_sample_rate_tab.o
+CC	libavformat/golomb_tab.o
+CC	libavformat/jpegtables.o
+CC	libavformat/jpegxl_parse.o
+CC	libavformat/log2_tab.o
+CC	libavformat/mpeg4audio_sample_rates.o
+CC	libavformat/mpegaudiotabs.o
+CC	libavformat/rangecoder_dec.o
+CC	libavformat/to_upper4.o
+CC	libavcodec/012v.o
+CC	libavcodec/4xm.o
+CC	libavcodec/8bps.o
+CC	libavcodec/8svx.o
+CC	libavcodec/a64multienc.o
+CC	libavcodec/aac_ac3_parser.o
+CC	libavcodec/aac_adtstoasc_bsf.o
+CC	libavcodec/aac_parser.o
+CC	libavcodec/aaccoder.o
+CC	libavcodec/aacdec.o
+CC	libavcodec/aacdec_fixed.o
+CC	libavcodec/aacenc.o
+CC	libavcodec/aacenc_is.o
+CC	libavcodec/aacenc_ltp.o
+CC	libavcodec/aacenc_pred.o
+CC	libavcodec/aacenc_tns.o
+CC	libavcodec/aacenctab.o
+CC	libavcodec/aacps_common.o
+CC	libavcodec/aacps_fixed.o
+CC	libavcodec/aacps_float.o
+CC	libavcodec/aacpsdsp_fixed.o
+CC	libavcodec/aacpsdsp_float.o
+CC	libavcodec/aacpsy.o
+CC	libavcodec/aacsbr.o
+CC	libavcodec/aacsbr_fixed.o
+CC	libavcodec/aactab.o
+CC	libavcodec/aandcttab.o
+CC	libavcodec/aarch64/aacpsdsp_init_aarch64.o
+AS	libavcodec/aarch64/aacpsdsp_neon.o
+CC	libavcodec/aarch64/fmtconvert_init.o
+AS	libavcodec/aarch64/fmtconvert_neon.o
+CC	libavcodec/aarch64/h264chroma_init_aarch64.o
+AS	libavcodec/aarch64/h264cmc_neon.o
+CC	libavcodec/aarch64/h264dsp_init_aarch64.o
+AS	libavcodec/aarch64/h264dsp_neon.o
+AS	libavcodec/aarch64/h264idct_neon.o
+CC	libavcodec/aarch64/h264pred_init.o
+AS	libavcodec/aarch64/h264pred_neon.o
+CC	libavcodec/aarch64/h264qpel_init_aarch64.o
+AS	libavcodec/aarch64/h264qpel_neon.o
+AS	libavcodec/aarch64/hevcdsp_deblock_neon.o
+AS	libavcodec/aarch64/hevcdsp_epel_neon.o
+AS	libavcodec/aarch64/hevcdsp_idct_neon.o
+CC	libavcodec/aarch64/hevcdsp_init_aarch64.o
+AS	libavcodec/aarch64/hevcdsp_qpel_neon.o
+AS	libavcodec/aarch64/hevcdsp_sao_neon.o
+CC	libavcodec/aarch64/hpeldsp_init_aarch64.o
+AS	libavcodec/aarch64/hpeldsp_neon.o
+CC	libavcodec/aarch64/idctdsp_init_aarch64.o
+AS	libavcodec/aarch64/idctdsp_neon.o
+CC	libavcodec/aarch64/me_cmp_init_aarch64.o
+AS	libavcodec/aarch64/me_cmp_neon.o
+CC	libavcodec/aarch64/mpegaudiodsp_init.o
+AS	libavcodec/aarch64/mpegaudiodsp_neon.o
+CC	libavcodec/aarch64/opusdsp_init.o
+AS	libavcodec/aarch64/opusdsp_neon.o
+CC	libavcodec/aarch64/pixblockdsp_init_aarch64.o
+AS	libavcodec/aarch64/pixblockdsp_neon.o
+CC	libavcodec/aarch64/rv40dsp_init_aarch64.o
+CC	libavcodec/aarch64/sbrdsp_init_aarch64.o
+AS	libavcodec/aarch64/sbrdsp_neon.o
+AS	libavcodec/aarch64/simple_idct_neon.o
+CC	libavcodec/aarch64/synth_filter_init.o
+AS	libavcodec/aarch64/synth_filter_neon.o
+CC	libavcodec/aarch64/vc1dsp_init_aarch64.o
+AS	libavcodec/aarch64/vc1dsp_neon.o
+AS	libavcodec/aarch64/videodsp.o
+CC	libavcodec/aarch64/videodsp_init.o
+CC	libavcodec/aarch64/vorbisdsp_init.o
+AS	libavcodec/aarch64/vorbisdsp_neon.o
+CC	libavcodec/aarch64/vp8dsp_init_aarch64.o
+AS	libavcodec/aarch64/vp8dsp_neon.o
+CC	libavcodec/aarch64/vp9dsp_init_10bpp_aarch64.o
+CC	libavcodec/aarch64/vp9dsp_init_12bpp_aarch64.o
+CC	libavcodec/aarch64/vp9dsp_init_aarch64.o
+AS	libavcodec/aarch64/vp9itxfm_16bpp_neon.o
+AS	libavcodec/aarch64/vp9itxfm_neon.o
+AS	libavcodec/aarch64/vp9lpf_16bpp_neon.o
+AS	libavcodec/aarch64/vp9lpf_neon.o
+AS	libavcodec/aarch64/vp9mc_16bpp_neon.o
+AS	libavcodec/aarch64/vp9mc_aarch64.o
+AS	libavcodec/aarch64/vp9mc_neon.o
+CC	libavcodec/aasc.o
+CC	libavcodec/ac3.o
+CC	libavcodec/ac3_channel_layout_tab.o
+CC	libavcodec/ac3_parser.o
+CC	libavcodec/ac3dec_data.o
+CC	libavcodec/ac3dec_fixed.o
+CC	libavcodec/ac3dec_float.o
+CC	libavcodec/ac3dsp.o
+CC	libavcodec/ac3enc.o
+CC	libavcodec/ac3enc_fixed.o
+CC	libavcodec/ac3enc_float.o
+CC	libavcodec/ac3tab.o
+CC	libavcodec/acelp_filters.o
+CC	libavcodec/acelp_pitch_delay.o
+CC	libavcodec/acelp_vectors.o
+CC	libavcodec/adpcm.o
+CC	libavcodec/adpcm_data.o
+CC	libavcodec/adpcmenc.o
+CC	libavcodec/adts_header.o
+CC	libavcodec/adts_parser.o
+CC	libavcodec/adx.o
+CC	libavcodec/adx_parser.o
+CC	libavcodec/adxdec.o
+CC	libavcodec/adxenc.o
+CC	libavcodec/agm.o
+CC	libavcodec/aic.o
+CC	libavcodec/alac.o
+CC	libavcodec/alac_data.o
+CC	libavcodec/alacdsp.o
+CC	libavcodec/alacenc.o
+CC	libavcodec/aliaspixdec.o
+CC	libavcodec/aliaspixenc.o
+CC	libavcodec/allcodecs.o
+CC	libavcodec/alsdec.o
+CC	libavcodec/amr_parser.o
+CC	libavcodec/amrnbdec.o
+CC	libavcodec/amrwbdec.o
+CC	libavcodec/anm.o
+CC	libavcodec/ansi.o
+CC	libavcodec/apac.o
+CC	libavcodec/apedec.o
+CC	libavcodec/aptx.o
+CC	libavcodec/aptxdec.o
+CC	libavcodec/aptxenc.o
+CC	libavcodec/arbc.o
+CC	libavcodec/argo.o
+CC	libavcodec/ass.o
+CC	libavcodec/ass_split.o
+CC	libavcodec/assdec.o
+CC	libavcodec/assenc.o
+CC	libavcodec/asv.o
+CC	libavcodec/asvdec.o
+CC	libavcodec/asvenc.o
+CC	libavcodec/atrac.o
+CC	libavcodec/atrac1.o
+CC	libavcodec/atrac3.o
+CC	libavcodec/atrac3plus.o
+CC	libavcodec/atrac3plusdec.o
+CC	libavcodec/atrac3plusdsp.o
+CC	libavcodec/atrac9dec.o
+CC	libavcodec/atsc_a53.o
+CC	libavcodec/audio_frame_queue.o
+CC	libavcodec/audiodsp.o
+CC	libavcodec/audiotoolboxdec.o
+CC	libavcodec/audiotoolboxenc.o
+libavcodec/audiotoolboxdec.c:38:5: warning: '__MAC_OS_X_VERSION_MIN_REQUIRED' is not defined, evaluates to 0 [-Wundef]
+   38 | #if __MAC_OS_X_VERSION_MIN_REQUIRED < 101100
+      |     ^
+1 warning generated.
+CC	libavcodec/aura.o
+CC	libavcodec/av1_frame_merge_bsf.o
+CC	libavcodec/av1_frame_split_bsf.o
+CC	libavcodec/av1_metadata_bsf.o
+CC	libavcodec/av1_parse.o
+CC	libavcodec/av1_parser.o
+CC	libavcodec/av1dec.o
+CC	libavcodec/avcodec.o
+CC	libavcodec/avdct.o
+CC	libavcodec/avfft.o
+CC	libavcodec/avpacket.o
+CC	libavcodec/avrndec.o
+CC	libavcodec/avs.o
+CC	libavcodec/avs2.o
+CC	libavcodec/avs2_parser.o
+CC	libavcodec/avs3_parser.o
+CC	libavcodec/avuidec.o
+CC	libavcodec/avuienc.o
+CC	libavcodec/bethsoftvideo.o
+CC	libavcodec/bfi.o
+CC	libavcodec/bgmc.o
+CC	libavcodec/bink.o
+CC	libavcodec/binkaudio.o
+CC	libavcodec/binkdsp.o
+CC	libavcodec/bintext.o
+CC	libavcodec/bitpacked_dec.o
+CC	libavcodec/bitpacked_enc.o
+CC	libavcodec/bitstream.o
+CC	libavcodec/bitstream_filters.o
+CC	libavcodec/blockdsp.o
+CC	libavcodec/bmp.o
+CC	libavcodec/bmp_parser.o
+CC	libavcodec/bmpenc.o
+CC	libavcodec/bmvaudio.o
+CC	libavcodec/bmvvideo.o
+CC	libavcodec/bonk.o
+CC	libavcodec/brenderpix.o
+CC	libavcodec/bsf.o
+CC	libavcodec/bswapdsp.o
+CC	libavcodec/c93.o
+CC	libavcodec/cabac.o
+CC	libavcodec/canopus.o
+CC	libavcodec/cavs.o
+CC	libavcodec/cavs_parser.o
+CC	libavcodec/cavsdata.o
+CC	libavcodec/cavsdec.o
+CC	libavcodec/cavsdsp.o
+CC	libavcodec/cbrt_data.o
+CC	libavcodec/cbrt_data_fixed.o
+CC	libavcodec/cbs.o
+CC	libavcodec/cbs_av1.o
+CC	libavcodec/cbs_bsf.o
+CC	libavcodec/cbs_h2645.o
+CC	libavcodec/cbs_mpeg2.o
+CC	libavcodec/cbs_sei.o
+CC	libavcodec/cbs_vp9.o
+CC	libavcodec/ccaption_dec.o
+CC	libavcodec/cdgraphics.o
+CC	libavcodec/cdtoons.o
+CC	libavcodec/cdxl.o
+CC	libavcodec/celp_filters.o
+CC	libavcodec/celp_math.o
+CC	libavcodec/cfhd.o
+CC	libavcodec/cfhddata.o
+CC	libavcodec/cfhddsp.o
+CC	libavcodec/cfhdenc.o
+CC	libavcodec/cfhdencdsp.o
+CC	libavcodec/cga_data.o
+CC	libavcodec/chomp_bsf.o
+CC	libavcodec/cinepak.o
+CC	libavcodec/cinepakenc.o
+CC	libavcodec/clearvideo.o
+CC	libavcodec/cljrdec.o
+CC	libavcodec/cljrenc.o
+CC	libavcodec/cllc.o
+CC	libavcodec/cngdec.o
+CC	libavcodec/cngenc.o
+CC	libavcodec/codec_desc.o
+CC	libavcodec/codec_par.o
+CC	libavcodec/cook.o
+CC	libavcodec/cook_parser.o
+CC	libavcodec/cpia.o
+CC	libavcodec/cri.o
+CC	libavcodec/cri_parser.o
+CC	libavcodec/cscd.o
+CC	libavcodec/cyuv.o
+CC	libavcodec/d3d11va.o
+CC	libavcodec/dca.o
+CC	libavcodec/dca_core.o
+CC	libavcodec/dca_core_bsf.o
+CC	libavcodec/dca_exss.o
+CC	libavcodec/dca_lbr.o
+CC	libavcodec/dca_parser.o
+CC	libavcodec/dca_sample_rate_tab.o
+CC	libavcodec/dca_xll.o
+CC	libavcodec/dcaadpcm.o
+CC	libavcodec/dcadata.o
+CC	libavcodec/dcadct.o
+CC	libavcodec/dcadec.o
+CC	libavcodec/dcadsp.o
+CC	libavcodec/dcaenc.o
+CC	libavcodec/dcahuff.o
+CC	libavcodec/dct32_fixed.o
+CC	libavcodec/dct32_float.o
+CC	libavcodec/dds.o
+CC	libavcodec/decode.o
+CC	libavcodec/dfa.o
+CC	libavcodec/dfpwmdec.o
+CC	libavcodec/dfpwmenc.o
+CC	libavcodec/dirac.o
+CC	libavcodec/dirac_arith.o
+CC	libavcodec/dirac_dwt.o
+CC	libavcodec/dirac_parser.o
+CC	libavcodec/dirac_vlc.o
+CC	libavcodec/diracdec.o
+CC	libavcodec/diracdsp.o
+CC	libavcodec/diractab.o
+CC	libavcodec/dnxhd_parser.o
+CC	libavcodec/dnxhddata.o
+CC	libavcodec/dnxhddec.o
+CC	libavcodec/dnxhdenc.o
+CC	libavcodec/dolby_e.o
+CC	libavcodec/dolby_e_parse.o
+CC	libavcodec/dolby_e_parser.o
+CC	libavcodec/dovi_rpu.o
+CC	libavcodec/dpcm.o
+CC	libavcodec/dpx.o
+CC	libavcodec/dpx_parser.o
+CC	libavcodec/dpxenc.o
+CC	libavcodec/dsd.o
+CC	libavcodec/dsddec.o
+CC	libavcodec/dsicinaudio.o
+CC	libavcodec/dsicinvideo.o
+CC	libavcodec/dss_sp.o
+CC	libavcodec/dstdec.o
+CC	libavcodec/dts2pts_bsf.o
+CC	libavcodec/dump_extradata_bsf.o
+CC	libavcodec/dv.o
+CC	libavcodec/dv_error_marker_bsf.o
+CC	libavcodec/dv_profile.o
+CC	libavcodec/dvaudio_parser.o
+CC	libavcodec/dvaudiodec.o
+CC	libavcodec/dvbsub_parser.o
+CC	libavcodec/dvbsubdec.o
+CC	libavcodec/dvbsubenc.o
+CC	libavcodec/dvd_nav_parser.o
+CC	libavcodec/dvdata.o
+CC	libavcodec/dvdec.o
+CC	libavcodec/dvdsub.o
+CC	libavcodec/dvdsub_parser.o
+CC	libavcodec/dvdsubdec.o
+CC	libavcodec/dvdsubenc.o
+CC	libavcodec/dvenc.o
+CC	libavcodec/dxa.o
+CC	libavcodec/dxtory.o
+CC	libavcodec/dxv.o
+CC	libavcodec/dynamic_hdr_vivid.o
+CC	libavcodec/eac3_core_bsf.o
+CC	libavcodec/eac3_data.o
+CC	libavcodec/eac3enc.o
+CC	libavcodec/eacmv.o
+CC	libavcodec/eaidct.o
+CC	libavcodec/eamad.o
+CC	libavcodec/eatgq.o
+CC	libavcodec/eatgv.o
+CC	libavcodec/eatqi.o
+CC	libavcodec/elbg.o
+CC	libavcodec/elsdec.o
+CC	libavcodec/encode.o
+CC	libavcodec/error_resilience.o
+CC	libavcodec/escape124.o
+CC	libavcodec/escape130.o
+CC	libavcodec/evc_frame_merge_bsf.o
+CC	libavcodec/evc_parse.o
+CC	libavcodec/evc_parser.o
+CC	libavcodec/evc_ps.o
+CC	libavcodec/evrcdec.o
+CC	libavcodec/exif.o
+CC	libavcodec/exr.o
+CC	libavcodec/exrdsp.o
+CC	libavcodec/exrenc.o
+CC	libavcodec/extract_extradata_bsf.o
+CC	libavcodec/faandct.o
+CC	libavcodec/faanidct.o
+CC	libavcodec/fastaudio.o
+CC	libavcodec/faxcompr.o
+CC	libavcodec/fdctdsp.o
+CC	libavcodec/ffv1.o
+CC	libavcodec/ffv1dec.o
+CC	libavcodec/ffv1enc.o
+CC	libavcodec/ffwavesynth.o
+CC	libavcodec/fic.o
+CC	libavcodec/filter_units_bsf.o
+CC	libavcodec/fits.o
+CC	libavcodec/fitsdec.o
+CC	libavcodec/fitsenc.o
+CC	libavcodec/flac.o
+CC	libavcodec/flac_parser.o
+CC	libavcodec/flacdata.o
+CC	libavcodec/flacdec.o
+CC	libavcodec/flacdsp.o
+CC	libavcodec/flacenc.o
+CC	libavcodec/flacencdsp.o
+CC	libavcodec/flashsv.o
+CC	libavcodec/flashsv2enc.o
+CC	libavcodec/flashsvenc.o
+CC	libavcodec/flicvideo.o
+CC	libavcodec/float2half.o
+CC	libavcodec/flvdec.o
+CC	libavcodec/flvenc.o
+CC	libavcodec/fmtconvert.o
+CC	libavcodec/fmvc.o
+CC	libavcodec/frame_thread_encoder.o
+CC	libavcodec/fraps.o
+CC	libavcodec/frwu.o
+CC	libavcodec/ftr.o
+CC	libavcodec/ftr_parser.o
+CC	libavcodec/g2meet.o
+CC	libavcodec/g722.o
+CC	libavcodec/g722dec.o
+CC	libavcodec/g722dsp.o
+CC	libavcodec/g722enc.o
+CC	libavcodec/g723_1.o
+CC	libavcodec/g723_1_parser.o
+CC	libavcodec/g723_1dec.o
+CC	libavcodec/g723_1enc.o
+CC	libavcodec/g726.o
+CC	libavcodec/g729_parser.o
+CC	libavcodec/g729dec.o
+CC	libavcodec/g729postfilter.o
+CC	libavcodec/gdv.o
+CC	libavcodec/gemdec.o
+CC	libavcodec/get_buffer.o
+CC	libavcodec/gif.o
+CC	libavcodec/gif_parser.o
+CC	libavcodec/gifdec.o
+CC	libavcodec/golomb.o
+CC	libavcodec/gsm_parser.o
+CC	libavcodec/gsmdec.o
+CC	libavcodec/gsmdec_data.o
+CC	libavcodec/h261.o
+CC	libavcodec/h261_parser.o
+CC	libavcodec/h261data.o
+CC	libavcodec/h261dec.o
+CC	libavcodec/h261enc.o
+CC	libavcodec/h263.o
+CC	libavcodec/h263_parser.o
+CC	libavcodec/h263data.o
+CC	libavcodec/h263dec.o
+CC	libavcodec/h263dsp.o
+CC	libavcodec/h2645_parse.o
+CC	libavcodec/h2645_sei.o
+CC	libavcodec/h2645_vui.o
+CC	libavcodec/h2645data.o
+CC	libavcodec/h264_cabac.o
+CC	libavcodec/h264_cavlc.o
+CC	libavcodec/h264_direct.o
+CC	libavcodec/h264_levels.o
+CC	libavcodec/h264_loopfilter.o
+CC	libavcodec/h264_mb.o
+CC	libavcodec/h264_metadata_bsf.o
+CC	libavcodec/h264_mp4toannexb_bsf.o
+CC	libavcodec/h264_parse.o
+CC	libavcodec/h264_parser.o
+CC	libavcodec/h264_picture.o
+CC	libavcodec/h264_ps.o
+CC	libavcodec/h264_redundant_pps_bsf.o
+CC	libavcodec/h264_refs.o
+CC	libavcodec/h264_sei.o
+CC	libavcodec/h264_slice.o
+CC	libavcodec/h264chroma.o
+CC	libavcodec/h264data.o
+CC	libavcodec/h264dec.o
+CC	libavcodec/h264dsp.o
+CC	libavcodec/h264idct.o
+CC	libavcodec/h264pred.o
+CC	libavcodec/h264qpel.o
+CC	libavcodec/h265_metadata_bsf.o
+CC	libavcodec/h265_profile_level.o
+CC	libavcodec/h266_metadata_bsf.o
+CC	libavcodec/h274.o
+CC	libavcodec/half2float.o
+CC	libavcodec/hap.o
+CC	libavcodec/hapdec.o
+CC	libavcodec/hapqa_extract_bsf.o
+CC	libavcodec/hcadec.o
+CC	libavcodec/hcom.o
+CC	libavcodec/hdr_parser.o
+CC	libavcodec/hdrdec.o
+CC	libavcodec/hdrenc.o
+CC	libavcodec/hevc_cabac.o
+CC	libavcodec/hevc_data.o
+libavcodec/hevc_cabac.c:37:21: warning: variable 'num_bins_in_se' is not needed and will not be emitted [-Wunneeded-internal-declaration]
+   37 | static const int8_t num_bins_in_se[] = {
+      |                     ^~~~~~~~~~~~~~
+CC	libavcodec/hevc_filter.o
+1 warning generated.
+CC	libavcodec/hevc_mp4toannexb_bsf.o
+CC	libavcodec/hevc_mvs.o
+CC	libavcodec/hevc_parse.o
+CC	libavcodec/hevc_parser.o
+CC	libavcodec/hevc_ps.o
+CC	libavcodec/hevc_refs.o
+CC	libavcodec/hevc_sei.o
+CC	libavcodec/hevcdec.o
+CC	libavcodec/hevcdsp.o
+CC	libavcodec/hevcpred.o
+CC	libavcodec/hnm4video.o
+CC	libavcodec/hpeldsp.o
+CC	libavcodec/hq_hqa.o
+CC	libavcodec/hq_hqadata.o
+CC	libavcodec/hq_hqadsp.o
+CC	libavcodec/hqx.o
+CC	libavcodec/hqxdsp.o
+CC	libavcodec/hqxvlc.o
+CC	libavcodec/htmlsubtitles.o
+CC	libavcodec/huffman.o
+CC	libavcodec/huffyuv.o
+CC	libavcodec/huffyuvdec.o
+CC	libavcodec/huffyuvdsp.o
+CC	libavcodec/huffyuvenc.o
+CC	libavcodec/huffyuvencdsp.o
+CC	libavcodec/idcinvideo.o
+CC	libavcodec/idctdsp.o
+CC	libavcodec/iff.o
+CC	libavcodec/iirfilter.o
+CC	libavcodec/ilbcdec.o
+CC	libavcodec/imc.o
+CC	libavcodec/imgconvert.o
+CC	libavcodec/imm4.o
+CC	libavcodec/imm5.o
+CC	libavcodec/imx.o
+CC	libavcodec/imx_dump_header_bsf.o
+CC	libavcodec/indeo2.o
+CC	libavcodec/indeo3.o
+CC	libavcodec/indeo4.o
+CC	libavcodec/indeo5.o
+CC	libavcodec/intelh263dec.o
+CC	libavcodec/interplayacm.o
+CC	libavcodec/interplayvideo.o
+CC	libavcodec/intrax8.o
+CC	libavcodec/intrax8dsp.o
+CC	libavcodec/ipu_parser.o
+CC	libavcodec/ituh263dec.o
+CC	libavcodec/ituh263enc.o
+CC	libavcodec/ivi.o
+CC	libavcodec/ivi_dsp.o
+CC	libavcodec/j2kenc.o
+CC	libavcodec/jacosubdec.o
+CC	libavcodec/jfdctfst.o
+CC	libavcodec/jfdctint.o
+CC	libavcodec/jni.o
+CC	libavcodec/jpeg2000.o
+CC	libavcodec/jpeg2000_parser.o
+CC	libavcodec/jpeg2000dec.o
+CC	libavcodec/jpeg2000dsp.o
+CC	libavcodec/jpeg2000dwt.o
+CC	libavcodec/jpeg2000htdec.o
+CC	libavcodec/jpegls.o
+CC	libavcodec/jpeglsdec.o
+CC	libavcodec/jpeglsenc.o
+CC	libavcodec/jpegquanttables.o
+CC	libavcodec/jpegtables.o
+CC	libavcodec/jpegxl_parse.o
+CC	libavcodec/jpegxl_parser.o
+CC	libavcodec/jrevdct.o
+CC	libavcodec/jvdec.o
+CC	libavcodec/kbdwin.o
+CC	libavcodec/kgv1dec.o
+CC	libavcodec/kmvc.o
+CC	libavcodec/lagarith.o
+CC	libavcodec/lagarithrac.o
+CC	libavcodec/latm_parser.o
+CC	libavcodec/lcldec.o
+CC	libavcodec/lclenc.o
+CC	libavcodec/libmp3lame.o
+CC	libavcodec/ljpegenc.o
+CC	libavcodec/loco.o
+CC	libavcodec/lossless_audiodsp.o
+CC	libavcodec/lossless_videodsp.o
+CC	libavcodec/lossless_videoencdsp.o
+CC	libavcodec/lpc.o
+CC	libavcodec/lscrdec.o
+CC	libavcodec/lsp.o
+CC	libavcodec/lzf.o
+CC	libavcodec/lzw.o
+CC	libavcodec/lzwenc.o
+CC	libavcodec/m101.o
+CC	libavcodec/mace.o
+CC	libavcodec/magicyuv.o
+CC	libavcodec/magicyuvenc.o
+CC	libavcodec/mathtables.o
+CC	libavcodec/mdec.o
+CC	libavcodec/me_cmp.o
+CC	libavcodec/media100_to_mjpegb_bsf.o
+CC	libavcodec/mediacodec.o
+CC	libavcodec/metasound.o
+CC	libavcodec/microdvddec.o
+CC	libavcodec/midivid.o
+CC	libavcodec/mimic.o
+CC	libavcodec/misc4.o
+CC	libavcodec/misc4_parser.o
+CC	libavcodec/mjpeg2jpeg_bsf.o
+CC	libavcodec/mjpeg_parser.o
+CC	libavcodec/mjpega_dump_header_bsf.o
+CC	libavcodec/mjpegbdec.o
+CC	libavcodec/mjpegdec.o
+CC	libavcodec/mjpegdec_common.o
+CC	libavcodec/mjpegenc.o
+CC	libavcodec/mjpegenc_common.o
+CC	libavcodec/mjpegenc_huffman.o
+CC	libavcodec/mlp.o
+CC	libavcodec/mlp_parse.o
+CC	libavcodec/mlp_parser.o
+CC	libavcodec/mlpdec.o
+CC	libavcodec/mlpdsp.o
+CC	libavcodec/mlpenc.o
+CC	libavcodec/mlz.o
+CC	libavcodec/mmvideo.o
+CC	libavcodec/mobiclip.o
+CC	libavcodec/motion_est.o
+CC	libavcodec/motionpixels.o
+CC	libavcodec/movsub_bsf.o
+CC	libavcodec/movtextdec.o
+CC	libavcodec/movtextenc.o
+CC	libavcodec/mp3_header_decompress_bsf.o
+CC	libavcodec/mpc.o
+CC	libavcodec/mpc7.o
+CC	libavcodec/mpc8.o
+CC	libavcodec/mpeg12.o
+CC	libavcodec/mpeg12data.o
+CC	libavcodec/mpeg12dec.o
+CC	libavcodec/mpeg12enc.o
+CC	libavcodec/mpeg12framerate.o
+CC	libavcodec/mpeg2_metadata_bsf.o
+CC	libavcodec/mpeg4_unpack_bframes_bsf.o
+CC	libavcodec/mpeg4audio.o
+CC	libavcodec/mpeg4audio_sample_rates.o
+CC	libavcodec/mpeg4video.o
+CC	libavcodec/mpeg4video_parser.o
+CC	libavcodec/mpeg4videodec.o
+CC	libavcodec/mpeg4videodsp.o
+libavcodec/mpeg4videodec.c:740:13: warning: variable 'time_incr' set but not used [-Wunused-but-set-variable]
+  740 |         int time_incr = 0;
+      |             ^
+CC	libavcodec/mpeg4videoenc.o
+CC	libavcodec/mpeg_er.o
+CC	libavcodec/mpegaudio.o
+CC	libavcodec/mpegaudio_parser.o
+CC	libavcodec/mpegaudiodata.o
+CC	libavcodec/mpegaudiodec_common.o
+CC	libavcodec/mpegaudiodec_fixed.o
+CC	libavcodec/mpegaudiodec_float.o
+CC	libavcodec/mpegaudiodecheader.o
+CC	libavcodec/mpegaudiodsp.o
+1 warning generated.
+CC	libavcodec/mpegaudiodsp_data.o
+CC	libavcodec/mpegaudiodsp_fixed.o
+CC	libavcodec/mpegaudiodsp_float.o
+CC	libavcodec/mpegaudioenc_fixed.o
+CC	libavcodec/mpegaudioenc_float.o
+CC	libavcodec/mpegaudiotabs.o
+CC	libavcodec/mpegpicture.o
+CC	libavcodec/mpegutils.o
+CC	libavcodec/mpegvideo.o
+CC	libavcodec/mpegvideo_dec.o
+CC	libavcodec/mpegvideo_enc.o
+CC	libavcodec/mpegvideo_motion.o
+CC	libavcodec/mpegvideo_parser.o
+CC	libavcodec/mpegvideodata.o
+CC	libavcodec/mpegvideoencdsp.o
+CC	libavcodec/mpl2dec.o
+CC	libavcodec/mqc.o
+CC	libavcodec/mqcdec.o
+CC	libavcodec/mqcenc.o
+CC	libavcodec/mscc.o
+CC	libavcodec/msgsmdec.o
+CC	libavcodec/msmpeg4.o
+CC	libavcodec/msmpeg4_vc1_data.o
+CC	libavcodec/msmpeg4data.o
+CC	libavcodec/msmpeg4dec.o
+CC	libavcodec/msmpeg4enc.o
+CC	libavcodec/msp2dec.o
+CC	libavcodec/msrle.o
+CC	libavcodec/msrledec.o
+CC	libavcodec/msrleenc.o
+CC	libavcodec/mss1.o
+CC	libavcodec/mss12.o
+CC	libavcodec/mss2.o
+CC	libavcodec/mss2dsp.o
+CC	libavcodec/mss3.o
+CC	libavcodec/mss34dsp.o
+CC	libavcodec/mss4.o
+CC	libavcodec/msvideo1.o
+CC	libavcodec/msvideo1enc.o
+CC	libavcodec/mv30.o
+CC	libavcodec/mvcdec.o
+CC	libavcodec/mvha.o
+CC	libavcodec/mwsc.o
+CC	libavcodec/mxpegdec.o
+CC	libavcodec/nellymoser.o
+CC	libavcodec/nellymoserdec.o
+CC	libavcodec/nellymoserenc.o
+CC	libavcodec/neon/mpegvideo.o
+CC	libavcodec/noise_bsf.o
+CC	libavcodec/notchlc.o
+CC	libavcodec/null.o
+CC	libavcodec/null_bsf.o
+CC	libavcodec/nuv.o
+CC	libavcodec/on2avc.o
+CC	libavcodec/on2avcdata.o
+CC	libavcodec/options.o
+CC	libavcodec/opus_celt.o
+CC	libavcodec/opus_metadata_bsf.o
+CC	libavcodec/opus_parse.o
+CC	libavcodec/opus_parser.o
+CC	libavcodec/opus_pvq.o
+CC	libavcodec/opus_rc.o
+CC	libavcodec/opus_silk.o
+CC	libavcodec/opusdec.o
+CC	libavcodec/opusdec_celt.o
+CC	libavcodec/opusdsp.o
+CC	libavcodec/opusenc.o
+CC	libavcodec/opusenc_psy.o
+CC	libavcodec/opustab.o
+CC	libavcodec/osq.o
+CC	libavcodec/pafaudio.o
+CC	libavcodec/pafvideo.o
+CC	libavcodec/pamenc.o
+CC	libavcodec/parser.o
+CC	libavcodec/parsers.o
+CC	libavcodec/pcm-bluray.o
+CC	libavcodec/pcm-blurayenc.o
+CC	libavcodec/pcm-dvd.o
+CC	libavcodec/pcm-dvdenc.o
+libavcodec/pcm-dvdenc.c:60:5: warning: variable 'quant' is used uninitialized whenever switch default is taken [-Wsometimes-uninitialized]
+   60 |     default:
+      |     ^~~~~~~
+libavcodec/pcm-dvdenc.c:64:41: note: uninitialized use occurs here
+   64 |     avctx->bits_per_coded_sample = 16 + quant * 4;
+      |                                         ^~~~~
+libavcodec/pcm-dvdenc.c:38:14: note: initialize the variable 'quant' to silence this warning
+   38 |     int quant, freq, frame_size;
+      |              ^
+      |               = 0
+1 warning generated.
+CC	libavcodec/pcm.o
+CC	libavcodec/pcm_rechunk_bsf.o
+CC	libavcodec/pcx.o
+CC	libavcodec/pcxenc.o
+CC	libavcodec/pdvdec.o
+CC	libavcodec/pgs_frame_merge_bsf.o
+CC	libavcodec/pgssubdec.o
+CC	libavcodec/pgxdec.o
+CC	libavcodec/photocd.o
+CC	libavcodec/pictordec.o
+CC	libavcodec/pixblockdsp.o
+CC	libavcodec/pixlet.o
+CC	libavcodec/png.o
+CC	libavcodec/png_parser.o
+CC	libavcodec/pngdec.o
+CC	libavcodec/pngdsp.o
+CC	libavcodec/pngenc.o
+CC	libavcodec/pnm.o
+CC	libavcodec/pnm_parser.o
+CC	libavcodec/pnmdec.o
+CC	libavcodec/pnmenc.o
+CC	libavcodec/profiles.o
+CC	libavcodec/prores_metadata_bsf.o
+CC	libavcodec/proresdata.o
+CC	libavcodec/proresdec2.o
+CC	libavcodec/proresdsp.o
+CC	libavcodec/proresenc_anatoliy.o
+CC	libavcodec/proresenc_kostya.o
+CC	libavcodec/prosumer.o
+CC	libavcodec/psd.o
+CC	libavcodec/psymodel.o
+CC	libavcodec/pthread.o
+CC	libavcodec/pthread_frame.o
+CC	libavcodec/pthread_slice.o
+CC	libavcodec/ptx.o
+CC	libavcodec/qcelpdec.o
+CC	libavcodec/qdm2.o
+CC	libavcodec/qdmc.o
+CC	libavcodec/qdrw.o
+CC	libavcodec/qoi_parser.o
+CC	libavcodec/qoidec.o
+CC	libavcodec/qoienc.o
+CC	libavcodec/qpeg.o
+CC	libavcodec/qpeldsp.o
+CC	libavcodec/qsv_api.o
+CC	libavcodec/qtrle.o
+CC	libavcodec/qtrleenc.o
+CC	libavcodec/r210dec.o
+CC	libavcodec/r210enc.o
+CC	libavcodec/ra144.o
+CC	libavcodec/ra144dec.o
+CC	libavcodec/ra144enc.o
+CC	libavcodec/ra288.o
+CC	libavcodec/ralf.o
+CC	libavcodec/rangecoder.o
+CC	libavcodec/rasc.o
+CC	libavcodec/ratecontrol.o
+CC	libavcodec/raw.o
+CC	libavcodec/rawdec.o
+CC	libavcodec/rawenc.o
+CC	libavcodec/realtextdec.o
+CC	libavcodec/refstruct.o
+CC	libavcodec/remove_extradata_bsf.o
+CC	libavcodec/rka.o
+CC	libavcodec/rl.o
+CC	libavcodec/rl2.o
+CC	libavcodec/rle.o
+CC	libavcodec/roqaudioenc.o
+CC	libavcodec/roqvideo.o
+CC	libavcodec/roqvideodec.o
+CC	libavcodec/roqvideoenc.o
+CC	libavcodec/rpza.o
+CC	libavcodec/rpzaenc.o
+CC	libavcodec/rscc.o
+CC	libavcodec/rtjpeg.o
+CC	libavcodec/rtv1.o
+CC	libavcodec/rv10.o
+CC	libavcodec/rv10enc.o
+CC	libavcodec/rv20enc.o
+CC	libavcodec/rv30.o
+CC	libavcodec/rv30dsp.o
+CC	libavcodec/rv34.o
+CC	libavcodec/rv34_parser.o
+CC	libavcodec/rv34dsp.o
+CC	libavcodec/rv40.o
+CC	libavcodec/rv40dsp.o
+CC	libavcodec/s302m.o
+CC	libavcodec/s302menc.o
+CC	libavcodec/samidec.o
+CC	libavcodec/sanm.o
+CC	libavcodec/sbc.o
+CC	libavcodec/sbc_parser.o
+CC	libavcodec/sbcdec.o
+CC	libavcodec/sbcdec_data.o
+CC	libavcodec/sbcdsp.o
+CC	libavcodec/sbcdsp_data.o
+CC	libavcodec/sbcenc.o
+CC	libavcodec/sbrdsp.o
+CC	libavcodec/sbrdsp_fixed.o
+CC	libavcodec/scpr.o
+CC	libavcodec/screenpresso.o
+CC	libavcodec/setts_bsf.o
+CC	libavcodec/sga.o
+CC	libavcodec/sgidec.o
+CC	libavcodec/sgienc.o
+CC	libavcodec/sgirledec.o
+CC	libavcodec/sheervideo.o
+CC	libavcodec/shorten.o
+CC	libavcodec/simple_idct.o
+CC	libavcodec/sinewin.o
+CC	libavcodec/sipr.o
+CC	libavcodec/sipr16k.o
+CC	libavcodec/sipr_parser.o
+CC	libavcodec/siren.o
+CC	libavcodec/smacker.o
+CC	libavcodec/smc.o
+CC	libavcodec/smcenc.o
+CC	libavcodec/snappy.o
+CC	libavcodec/snow.o
+CC	libavcodec/snow_dwt.o
+CC	libavcodec/snowdec.o
+CC	libavcodec/snowenc.o
+CC	libavcodec/sonic.o
+CC	libavcodec/sp5xdec.o
+CC	libavcodec/speedhq.o
+CC	libavcodec/speedhqdec.o
+CC	libavcodec/speedhqenc.o
+CC	libavcodec/speexdec.o
+CC	libavcodec/srtdec.o
+CC	libavcodec/srtenc.o
+CC	libavcodec/startcode.o
+CC	libavcodec/subviewerdec.o
+CC	libavcodec/sunrast.o
+CC	libavcodec/sunrastenc.o
+CC	libavcodec/svq1.o
+CC	libavcodec/svq1dec.o
+CC	libavcodec/svq1enc.o
+CC	libavcodec/svq3.o
+CC	libavcodec/synth_filter.o
+CC	libavcodec/tak.o
+CC	libavcodec/tak_parser.o
+CC	libavcodec/takdec.o
+CC	libavcodec/takdsp.o
+CC	libavcodec/targa.o
+CC	libavcodec/targa_y216dec.o
+CC	libavcodec/targaenc.o
+CC	libavcodec/tdsc.o
+CC	libavcodec/textdec.o
+CC	libavcodec/texturedsp.o
+CC	libavcodec/texturedspenc.o
+CC	libavcodec/tiertexseqv.o
+CC	libavcodec/tiff.o
+CC	libavcodec/tiff_common.o
+CC	libavcodec/tiffenc.o
+CC	libavcodec/tmv.o
+libavcodec/tiff.c:430:17: warning: unused variable 'ret' [-Wunused-variable]
+  430 |             int ret = init_get_bits8(&gb, src, width);
+      |                 ^~~
+libavcodec/tiff.c:465:9: warning: unused variable 'ret' [-Wunused-variable]
+  465 |     int ret = init_get_bits8(&gb, src, width);
+      |         ^~~
+CC	libavcodec/to_upper4.o
+CC	libavcodec/tpeldsp.o
+CC	libavcodec/trace_headers_bsf.o
+CC	libavcodec/truehd_core_bsf.o
+CC	libavcodec/truemotion1.o
+CC	libavcodec/truemotion2.o
+CC	libavcodec/truemotion2rt.o
+CC	libavcodec/truespeech.o
+CC	libavcodec/tscc.o
+CC	libavcodec/tscc2.o
+CC	libavcodec/tta.o
+2 warnings generated.
+CC	libavcodec/ttadata.o
+CC	libavcodec/ttadsp.o
+CC	libavcodec/ttaenc.o
+CC	libavcodec/ttaencdsp.o
+CC	libavcodec/ttmlenc.o
+CC	libavcodec/twinvq.o
+CC	libavcodec/twinvqdec.o
+CC	libavcodec/txd.o
+CC	libavcodec/ulti.o
+CC	libavcodec/utils.o
+CC	libavcodec/utvideodec.o
+CC	libavcodec/utvideodsp.o
+CC	libavcodec/utvideoenc.o
+CC	libavcodec/v210dec.o
+CC	libavcodec/v210enc.o
+CC	libavcodec/v210x.o
+CC	libavcodec/v308dec.o
+CC	libavcodec/v308enc.o
+CC	libavcodec/v408dec.o
+CC	libavcodec/v408enc.o
+CC	libavcodec/v410dec.o
+CC	libavcodec/v410enc.o
+CC	libavcodec/vb.o
+CC	libavcodec/vble.o
+CC	libavcodec/vbndec.o
+CC	libavcodec/vbnenc.o
+CC	libavcodec/vc1.o
+CC	libavcodec/vc1_block.o
+CC	libavcodec/vc1_loopfilter.o
+CC	libavcodec/vc1_mc.o
+CC	libavcodec/vc1_parser.o
+CC	libavcodec/vc1_pred.o
+CC	libavcodec/vc1data.o
+CC	libavcodec/vc1dec.o
+CC	libavcodec/vc1dsp.o
+CC	libavcodec/vc2enc.o
+CC	libavcodec/vc2enc_dwt.o
+CC	libavcodec/vcr1.o
+CC	libavcodec/version.o
+CC	libavcodec/videodsp.o
+CC	libavcodec/videotoolbox.o
+CC	libavcodec/videotoolbox_vp9.o
+CC	libavcodec/videotoolboxenc.o
+CC	libavcodec/vima.o
+CC	libavcodec/vlc.o
+CC	libavcodec/vmdaudio.o
+CC	libavcodec/vmdvideo.o
+CC	libavcodec/vmixdec.o
+CC	libavcodec/vmnc.o
+CC	libavcodec/vorbis.o
+CC	libavcodec/vorbis_data.o
+CC	libavcodec/vorbis_parser.o
+CC	libavcodec/vorbisdec.o
+CC	libavcodec/vorbisdsp.o
+CC	libavcodec/vorbisenc.o
+CC	libavcodec/vp3.o
+CC	libavcodec/vp3_parser.o
+CC	libavcodec/vp3dsp.o
+CC	libavcodec/vp5.o
+CC	libavcodec/vp56.o
+CC	libavcodec/vp56data.o
+CC	libavcodec/vp56dsp.o
+CC	libavcodec/vp6.o
+CC	libavcodec/vp6dsp.o
+CC	libavcodec/vp8.o
+CC	libavcodec/vp8_parser.o
+CC	libavcodec/vp8data.o
+CC	libavcodec/vp8dsp.o
+CC	libavcodec/vp9.o
+CC	libavcodec/vp9_metadata_bsf.o
+CC	libavcodec/vp9_parser.o
+CC	libavcodec/vp9_raw_reorder_bsf.o
+CC	libavcodec/vp9_superframe_bsf.o
+CC	libavcodec/vp9_superframe_split_bsf.o
+CC	libavcodec/vp9block.o
+CC	libavcodec/vp9data.o
+CC	libavcodec/vp9dsp.o
+CC	libavcodec/vp9dsp_10bpp.o
+CC	libavcodec/vp9dsp_12bpp.o
+CC	libavcodec/vp9dsp_8bpp.o
+CC	libavcodec/vp9lpf.o
+CC	libavcodec/vp9mvs.o
+CC	libavcodec/vp9prob.o
+CC	libavcodec/vp9recon.o
+CC	libavcodec/vpx_rac.o
+CC	libavcodec/vqavideo.o
+CC	libavcodec/vqcdec.o
+CC	libavcodec/vvc_mp4toannexb_bsf.o
+CC	libavcodec/vvc_parser.o
+CC	libavcodec/wavarc.o
+CC	libavcodec/wavpack.o
+CC	libavcodec/wavpackdata.o
+CC	libavcodec/wavpackenc.o
+CC	libavcodec/wbmpdec.o
+CC	libavcodec/wbmpenc.o
+CC	libavcodec/wcmv.o
+CC	libavcodec/webp.o
+CC	libavcodec/webp_parser.o
+CC	libavcodec/webvttdec.o
+CC	libavcodec/webvttenc.o
+CC	libavcodec/wma.o
+CC	libavcodec/wma_common.o
+CC	libavcodec/wma_freqs.o
+CC	libavcodec/wmadec.o
+CC	libavcodec/wmaenc.o
+CC	libavcodec/wmalosslessdec.o
+CC	libavcodec/wmaprodec.o
+CC	libavcodec/wmavoice.o
+CC	libavcodec/wmv2.o
+CC	libavcodec/wmv2data.o
+CC	libavcodec/wmv2dec.o
+CC	libavcodec/wmv2dsp.o
+CC	libavcodec/wmv2enc.o
+CC	libavcodec/wnv1.o
+CC	libavcodec/wrapped_avframe.o
+CC	libavcodec/ws-snd1.o
+CC	libavcodec/xan.o
+CC	libavcodec/xbm_parser.o
+CC	libavcodec/xbmdec.o
+CC	libavcodec/xbmenc.o
+CC	libavcodec/xface.o
+CC	libavcodec/xfacedec.o
+CC	libavcodec/xfaceenc.o
+CC	libavcodec/xiph.o
+CC	libavcodec/xl.o
+CC	libavcodec/xma_parser.o
+CC	libavcodec/xpmdec.o
+CC	libavcodec/xsubdec.o
+CC	libavcodec/xsubenc.o
+CC	libavcodec/xvididct.o
+CC	libavcodec/xwd_parser.o
+CC	libavcodec/xwddec.o
+CC	libavcodec/xwdenc.o
+CC	libavcodec/xxan.o
+CC	libavcodec/y41pdec.o
+CC	libavcodec/y41penc.o
+CC	libavcodec/ylc.o
+CC	libavcodec/yop.o
+CC	libavcodec/yuv4dec.o
+CC	libavcodec/yuv4enc.o
+CC	libavcodec/zerocodec.o
+CC	libavcodec/zlib_wrapper.o
+CC	libavcodec/zmbv.o
+CC	libavcodec/zmbvenc.o
+CC	libavcodec/log2_tab.o
+CC	libavcodec/reverse.o
+CC	libswresample/aarch64/audio_convert_init.o
+AS	libswresample/aarch64/audio_convert_neon.o
+AS	libswresample/aarch64/resample.o
+CC	libswresample/aarch64/resample_init.o
+CC	libswresample/audioconvert.o
+CC	libswresample/dither.o
+CC	libswresample/options.o
+CC	libswresample/rematrix.o
+CC	libswresample/resample.o
+CC	libswresample/resample_dsp.o
+CC	libswresample/swresample.o
+CC	libswresample/swresample_frame.o
+CC	libswresample/version.o
+CC	libswresample/log2_tab.o
+GEN	libavfilter/libavfilter.pc
+GEN	libavformat/libavformat.pc
+GEN	libavcodec/libavcodec.pc
+GEN	libswresample/libswresample.pc
+GEN	libswscale/libswscale.pc
+GEN	libavutil/libavutil.pc
+HOSTLD	ffbuild/bin2c
+xcrun -sdk macosx metallib --split-module-without-linking libavfilter/metal/vf_yadif_videotoolbox.metal.air -o libavfilter/metal/vf_yadif_videotoolbox.metallib
+GEN	libswscale/libswscale.ver
+GEN	libavutil/libavutil.ver
+GEN	libavformat/libavformat.ver
+GEN	libavcodec/libavcodec.ver
+GEN	libswresample/libswresample.ver
+LD	libavutil/libavutil.58.dylib
+ld: warning: -single_module is obsolete
+LD	libswscale/libswscale.7.dylib
+LD	libswresample/libswresample.4.dylib
+ld: warning: -single_module is obsolete
+ld: warning: ignoring duplicate libraries: '-lavutil', '-lm'
+ld: warning: -single_module is obsolete
+ld: warning: ignoring duplicate libraries: '-lm'
+LD	libavcodec/libavcodec.60.dylib
+ld: warning: -single_module is obsolete
+ld: warning: ignoring duplicate libraries: '-lm'
+ld: warning: reducing alignment of section __DATA,__common from 0x8000 to 0x4000 because it exceeds segment maximum alignment
+LD	libavformat/libavformat.60.dylib
+ld: warning: -single_module is obsolete
+ld: warning: ignoring duplicate libraries: '-lm', '-lz'
+BIN2C	libavfilter/metal/vf_yadif_videotoolbox.metallib.c
+CC	libavfilter/metal/vf_yadif_videotoolbox.metallib.o
+GEN	libavfilter/libavfilter.ver
+LD	libavfilter/libavfilter.9.dylib
+ld: warning: -single_module is obsolete
+ld: warning: ignoring duplicate libraries: '-lm', '-lz'
+rm libavfilter/metal/vf_yadif_videotoolbox.metal.air libavfilter/metal/vf_yadif_videotoolbox.metallib libavfilter/metal/vf_yadif_videotoolbox.metallib.c
+INSTALL	doc/examples/avio_http_serve_files.c
+INSTALL	doc/examples/avio_list_dir.c
+INSTALL	doc/examples/avio_read_callback.c
+INSTALL	doc/examples/decode_audio.c
+INSTALL	doc/examples/decode_filter_audio.c
+INSTALL	doc/examples/decode_filter_video.c
+INSTALL	doc/examples/decode_video.c
+INSTALL	doc/examples/demux_decode.c
+INSTALL	doc/examples/encode_audio.c
+INSTALL	doc/examples/encode_video.c
+INSTALL	doc/examples/extract_mvs.c
+INSTALL	doc/examples/filter_audio.c
+INSTALL	doc/examples/hw_decode.c
+INSTALL	doc/examples/mux.c
+INSTALL	doc/examples/qsv_decode.c
+INSTALL	doc/examples/qsv_transcode.c
+INSTALL	doc/examples/remux.c
+INSTALL	doc/examples/resample_audio.c
+INSTALL	doc/examples/scale_video.c
+INSTALL	doc/examples/show_metadata.c
+INSTALL	doc/examples/transcode_aac.c
+INSTALL	doc/examples/transcode.c
+INSTALL	doc/examples/vaapi_encode.c
+INSTALL	doc/examples/vaapi_transcode.c
+INSTALL	doc/examples/README
+INSTALL	doc/examples/Makefile
+INSTALL	doc/examples/avio_http_serve_files.c
+INSTALL	doc/examples/avio_list_dir.c
+INSTALL	doc/examples/avio_read_callback.c
+INSTALL	doc/examples/decode_audio.c
+INSTALL	doc/examples/decode_filter_audio.c
+INSTALL	doc/examples/decode_filter_video.c
+INSTALL	doc/examples/decode_video.c
+INSTALL	doc/examples/demux_decode.c
+INSTALL	doc/examples/encode_audio.c
+INSTALL	doc/examples/encode_video.c
+INSTALL	doc/examples/extract_mvs.c
+INSTALL	doc/examples/filter_audio.c
+INSTALL	doc/examples/hw_decode.c
+INSTALL	doc/examples/mux.c
+INSTALL	doc/examples/qsv_decode.c
+INSTALL	doc/examples/qsv_transcode.c
+INSTALL	doc/examples/remux.c
+INSTALL	doc/examples/resample_audio.c
+INSTALL	doc/examples/scale_video.c
+INSTALL	doc/examples/show_metadata.c
+INSTALL	doc/examples/transcode_aac.c
+INSTALL	doc/examples/transcode.c
+INSTALL	doc/examples/vaapi_encode.c
+INSTALL	doc/examples/vaapi_transcode.c
+INSTALL	doc/examples/README
+INSTALL	doc/examples/Makefile
+xcrun -sdk macosx metal libavfilter/metal/vf_yadif_videotoolbox.metal -o libavfilter/metal/vf_yadif_videotoolbox.metal.air
+xcrun -sdk macosx metallib --split-module-without-linking libavfilter/metal/vf_yadif_videotoolbox.metal.air -o libavfilter/metal/vf_yadif_videotoolbox.metallib
+BIN2C	libavfilter/metal/vf_yadif_videotoolbox.metallib.c
+CC	libavfilter/metal/vf_yadif_videotoolbox.metallib.o
+GEN	libavfilter/libavfilter.ver
+LD	libavfilter/libavfilter.9.dylib
+ld: warning: -single_module is obsolete
+ld: warning: ignoring duplicate libraries: '-lm', '-lz'
+INSTALL	libavfilter/libavfilter.dylib
+STRIP	install-libavfilter-shared
+INSTALL	libavformat/libavformat.dylib
+STRIP	install-libavformat-shared
+INSTALL	libavcodec/libavcodec.dylib
+STRIP	install-libavcodec-shared
+INSTALL	libswresample/libswresample.dylib
+STRIP	install-libswresample-shared
+INSTALL	libswscale/libswscale.dylib
+STRIP	install-libswscale-shared
+INSTALL	libavutil/libavutil.dylib
+STRIP	install-libavutil-shared
+INSTALL	libavfilter/avfilter.h
+INSTALL	libavfilter/buffersink.h
+INSTALL	libavfilter/buffersrc.h
+INSTALL	libavfilter/version.h
+INSTALL	libavfilter/version_major.h
+INSTALL	libavfilter/libavfilter.pc
+INSTALL	libavformat/avformat.h
+INSTALL	libavformat/avio.h
+INSTALL	libavformat/version.h
+INSTALL	libavformat/version_major.h
+INSTALL	libavformat/libavformat.pc
+INSTALL	libavcodec/ac3_parser.h
+INSTALL	libavcodec/adts_parser.h
+INSTALL	libavcodec/avcodec.h
+INSTALL	libavcodec/avdct.h
+INSTALL	libavcodec/avfft.h
+INSTALL	libavcodec/bsf.h
+INSTALL	libavcodec/codec.h
+INSTALL	libavcodec/codec_desc.h
+INSTALL	libavcodec/codec_id.h
+INSTALL	libavcodec/codec_par.h
+INSTALL	libavcodec/d3d11va.h
+INSTALL	libavcodec/defs.h
+INSTALL	libavcodec/dirac.h
+INSTALL	libavcodec/dv_profile.h
+INSTALL	libavcodec/dxva2.h
+INSTALL	libavcodec/jni.h
+INSTALL	libavcodec/mediacodec.h
+INSTALL	libavcodec/packet.h
+INSTALL	libavcodec/qsv.h
+INSTALL	libavcodec/vdpau.h
+INSTALL	libavcodec/version.h
+INSTALL	libavcodec/version_major.h
+INSTALL	libavcodec/videotoolbox.h
+INSTALL	libavcodec/vorbis_parser.h
+INSTALL	libavcodec/xvmc.h
+INSTALL	libavcodec/libavcodec.pc
+INSTALL	libswresample/swresample.h
+INSTALL	libswresample/version.h
+INSTALL	libswresample/version_major.h
+INSTALL	libswresample/libswresample.pc
+INSTALL	libswscale/swscale.h
+INSTALL	libswscale/version.h
+INSTALL	libswscale/version_major.h
+INSTALL	libswscale/libswscale.pc
+INSTALL	libavutil/adler32.h
+INSTALL	libavutil/aes.h
+INSTALL	libavutil/aes_ctr.h
+INSTALL	libavutil/ambient_viewing_environment.h
+INSTALL	libavutil/attributes.h
+INSTALL	libavutil/audio_fifo.h
+INSTALL	libavutil/avassert.h
+INSTALL	libavutil/avstring.h
+INSTALL	libavutil/avutil.h
+INSTALL	libavutil/base64.h
+INSTALL	libavutil/blowfish.h
+INSTALL	libavutil/bprint.h
+INSTALL	libavutil/bswap.h
+INSTALL	libavutil/buffer.h
+INSTALL	libavutil/cast5.h
+INSTALL	libavutil/camellia.h
+INSTALL	libavutil/channel_layout.h
+INSTALL	libavutil/common.h
+INSTALL	libavutil/cpu.h
+INSTALL	libavutil/crc.h
+INSTALL	libavutil/csp.h
+INSTALL	libavutil/des.h
+INSTALL	libavutil/detection_bbox.h
+INSTALL	libavutil/dict.h
+INSTALL	libavutil/display.h
+INSTALL	libavutil/dovi_meta.h
+INSTALL	libavutil/downmix_info.h
+INSTALL	libavutil/encryption_info.h
+INSTALL	libavutil/error.h
+INSTALL	libavutil/eval.h
+INSTALL	libavutil/executor.h
+INSTALL	libavutil/fifo.h
+INSTALL	libavutil/file.h
+INSTALL	libavutil/frame.h
+INSTALL	libavutil/hash.h
+INSTALL	libavutil/hdr_dynamic_metadata.h
+INSTALL	libavutil/hdr_dynamic_vivid_metadata.h
+INSTALL	libavutil/hmac.h
+INSTALL	libavutil/hwcontext.h
+INSTALL	libavutil/hwcontext_cuda.h
+INSTALL	libavutil/hwcontext_d3d11va.h
+INSTALL	libavutil/hwcontext_drm.h
+INSTALL	libavutil/hwcontext_dxva2.h
+INSTALL	libavutil/hwcontext_qsv.h
+INSTALL	libavutil/hwcontext_mediacodec.h
+INSTALL	libavutil/hwcontext_opencl.h
+INSTALL	libavutil/hwcontext_vaapi.h
+INSTALL	libavutil/hwcontext_videotoolbox.h
+INSTALL	libavutil/hwcontext_vdpau.h
+INSTALL	libavutil/hwcontext_vulkan.h
+INSTALL	libavutil/imgutils.h
+INSTALL	libavutil/intfloat.h
+INSTALL	libavutil/intreadwrite.h
+INSTALL	libavutil/lfg.h
+INSTALL	libavutil/log.h
+INSTALL	libavutil/lzo.h
+INSTALL	libavutil/macros.h
+INSTALL	libavutil/mathematics.h
+INSTALL	libavutil/mastering_display_metadata.h
+INSTALL	libavutil/md5.h
+INSTALL	libavutil/mem.h
+INSTALL	libavutil/motion_vector.h
+INSTALL	libavutil/murmur3.h
+INSTALL	libavutil/opt.h
+INSTALL	libavutil/parseutils.h
+INSTALL	libavutil/pixdesc.h
+INSTALL	libavutil/pixelutils.h
+INSTALL	libavutil/pixfmt.h
+INSTALL	libavutil/random_seed.h
+INSTALL	libavutil/rc4.h
+INSTALL	libavutil/rational.h
+INSTALL	libavutil/replaygain.h
+INSTALL	libavutil/ripemd.h
+INSTALL	libavutil/samplefmt.h
+INSTALL	libavutil/sha.h
+INSTALL	libavutil/sha512.h
+INSTALL	libavutil/spherical.h
+INSTALL	libavutil/stereo3d.h
+INSTALL	libavutil/threadmessage.h
+INSTALL	libavutil/time.h
+INSTALL	libavutil/timecode.h
+INSTALL	libavutil/timestamp.h
+INSTALL	libavutil/tree.h
+INSTALL	libavutil/twofish.h
+INSTALL	libavutil/uuid.h
+INSTALL	libavutil/version.h
+INSTALL	libavutil/video_enc_params.h
+INSTALL	libavutil/xtea.h
+INSTALL	libavutil/tea.h
+INSTALL	libavutil/tx.h
+INSTALL	libavutil/film_grain_params.h
+INSTALL	libavutil/video_hint.h
+INSTALL	libavutil/avconfig.h
+INSTALL	libavutil/ffversion.h
+INSTALL	libavutil/libavutil.pc
+rm libavfilter/metal/vf_yadif_videotoolbox.metal.air libavfilter/metal/vf_yadif_videotoolbox.metallib
+[0;32m✅ FFmpeg built and installed[0m
+[0;34mℹ️  Building fftools (ffmpeg_main)...[0m
+[0;34mℹ️  Copying stdio redirect patch files...[0m
+[0;34mℹ️    Compiling fftools/ffmpeg.c...[0m
+fftools/ffmpeg.c:179:41: warning: macro 'ATOMIC_VAR_INIT' has been marked as deprecated [-Wdeprecated-pragma]
+  179 | static atomic_int transcode_init_done = ATOMIC_VAR_INIT(0);
+      |                                         ^
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stdatomic.h:62:41: note: macro marked 'deprecated' here
+   62 | #pragma clang deprecated(ATOMIC_VAR_INIT)
+      |                                         ^
+fftools/ffmpeg.c:653:35: warning: passing 'char *' to parameter of type 'const unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  653 |         avio_write(progress_avio, buf_script.str,
+      |                                   ^~~~~~~~~~~~~~
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/libavformat/avio.h:435:54: note: passing argument to parameter 'buf' here
+  435 | void avio_write(AVIOContext *s, const unsigned char *buf, int size);
+      |                                                      ^
+2 warnings generated.
+[0;34mℹ️    Compiling fftools/ffmpeg_dec.c...[0m
+[0;34mℹ️    Compiling fftools/ffmpeg_demux.c...[0m
+fftools/ffmpeg_demux.c:336:13: warning: 5 enumeration values not handled in switch: 'AVMEDIA_TYPE_UNKNOWN', 'AVMEDIA_TYPE_DATA', 'AVMEDIA_TYPE_SUBTITLE'... [-Wswitch]
+  336 |     switch (par->codec_type) {
+      |             ^~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:336:13: note: add missing switch cases
+  336 |     switch (par->codec_type) {
+      |             ^
+fftools/ffmpeg_demux.c:899:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  899 |     MATCH_PER_STREAM_OPT(codec_names, str, codec_name, s, st);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:922:40: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+  922 |                 for (int j = 0; config = avcodec_get_hw_config(c, j); j++) {
+      |                                 ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:922:40: note: place parentheses around the assignment to silence this warning
+  922 |                 for (int j = 0; config = avcodec_get_hw_config(c, j); j++) {
+      |                                        ^                            
+      |                                 (                                   )
+fftools/ffmpeg_demux.c:922:40: note: use '==' to turn this assignment into an equality comparison
+  922 |                 for (int j = 0; config = avcodec_get_hw_config(c, j); j++) {
+      |                                        ^
+      |                                        ==
+fftools/ffmpeg_demux.c:1068:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1068 |     MATCH_PER_STREAM_OPT(codec_tags, str, codec_tag, ic, st);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:1085:9: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1085 |         MATCH_PER_STREAM_OPT(hwaccels, str, hwaccel, ic, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:1086:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1086 |         MATCH_PER_STREAM_OPT(hwaccel_output_formats, str,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1087 |                              hwaccel_output_format, ic, st);
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:1146:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1146 |         MATCH_PER_STREAM_OPT(hwaccel_devices, str, hwaccel_device, ic, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:1167:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1167 |     MATCH_PER_STREAM_OPT(discard, str, discard_str, ic, st);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:1201:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1201 |         MATCH_PER_STREAM_OPT(frame_rates, str, framerate, ic, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:1229:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1229 |         MATCH_PER_STREAM_OPT(canvas_sizes, str, canvas_size, ic, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:1428:58: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1428 |             av_dict_set(&o->g->format_opts, "ch_layout", o->audio_ch_layouts[o->nb_audio_ch_layouts - 1].u.str, 0);
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/libavutil/dict.h:165:65: note: passing argument to parameter 'value' here
+  165 | int av_dict_set(AVDictionary **pm, const char *key, const char *value, int flags);
+      |                                                                 ^
+fftools/ffmpeg_demux.c:1439:25: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1439 |                         o->frame_rates[o->nb_frame_rates - 1].u.str, 0);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/libavutil/dict.h:165:65: note: passing argument to parameter 'value' here
+  165 | int av_dict_set(AVDictionary **pm, const char *key, const char *value, int flags);
+      |                                                                 ^
+fftools/ffmpeg_demux.c:1443:55: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1443 |         av_dict_set(&o->g->format_opts, "video_size", o->frame_sizes[o->nb_frame_sizes - 1].u.str, 0);
+      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/libavutil/dict.h:165:65: note: passing argument to parameter 'value' here
+  165 | int av_dict_set(AVDictionary **pm, const char *key, const char *value, int flags);
+      |                                                                 ^
+fftools/ffmpeg_demux.c:1446:57: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1446 |         av_dict_set(&o->g->format_opts, "pixel_format", o->frame_pix_fmts[o->nb_frame_pix_fmts - 1].u.str, 0);
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/libavutil/dict.h:165:65: note: passing argument to parameter 'value' here
+  165 | int av_dict_set(AVDictionary **pm, const char *key, const char *value, int flags);
+      |                                                                 ^
+fftools/ffmpeg_demux.c:1448:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1448 |     MATCH_PER_TYPE_OPT(codec_names, str,    video_codec_name, ic, "v");
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:935:20: note: expanded from macro 'MATCH_PER_TYPE_OPT'
+  935 |             outvar = o->name[i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:1449:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1449 |     MATCH_PER_TYPE_OPT(codec_names, str,    audio_codec_name, ic, "a");
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:935:20: note: expanded from macro 'MATCH_PER_TYPE_OPT'
+  935 |             outvar = o->name[i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:1450:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1450 |     MATCH_PER_TYPE_OPT(codec_names, str, subtitle_codec_name, ic, "s");
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:935:20: note: expanded from macro 'MATCH_PER_TYPE_OPT'
+  935 |             outvar = o->name[i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:1451:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1451 |     MATCH_PER_TYPE_OPT(codec_names, str,     data_codec_name, ic, "d");
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:935:20: note: expanded from macro 'MATCH_PER_TYPE_OPT'
+  935 |             outvar = o->name[i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:1677:44: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1677 |                 ret = dump_attachment(ist, o->dump_attachment[i].u.str);
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_demux.c:1283:58: note: passing argument to parameter 'filename' here
+ 1283 | static int dump_attachment(InputStream *ist, const char *filename)
+      |                                                          ^
+19 warnings generated.
+[0;34mℹ️    Compiling fftools/ffmpeg_enc.c...[0m
+fftools/ffmpeg_enc.c:158:20: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  158 |         av_strlcpy(encoder_string, LIBAVCODEC_IDENT " ", encoder_string_len);
+      |                    ^~~~~~~~~~~~~~
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/libavutil/avstring.h:100:25: note: passing argument to parameter 'dst' here
+  100 | size_t av_strlcpy(char *dst, const char *src, size_t size);
+      |                         ^
+fftools/ffmpeg_enc.c:160:20: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  160 |         av_strlcpy(encoder_string, "Lavc ", encoder_string_len);
+      |                    ^~~~~~~~~~~~~~
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/libavutil/avstring.h:100:25: note: passing argument to parameter 'dst' here
+  100 | size_t av_strlcpy(char *dst, const char *src, size_t size);
+      |                         ^
+fftools/ffmpeg_enc.c:161:16: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  161 |     av_strlcat(encoder_string, cname, encoder_string_len);
+      |                ^~~~~~~~~~~~~~
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/libavutil/avstring.h:118:25: note: passing argument to parameter 'dst' here
+  118 | size_t av_strlcat(char *dst, const char *src, size_t size);
+      |                         ^
+fftools/ffmpeg_enc.c:162:49: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  162 |     av_dict_set(&ost->st->metadata, "encoder",  encoder_string,
+      |                                                 ^~~~~~~~~~~~~~
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/libavutil/dict.h:165:65: note: passing argument to parameter 'value' here
+  165 | int av_dict_set(AVDictionary **pm, const char *key, const char *value, int flags);
+      |                                                                 ^
+fftools/ffmpeg_enc.c:504:17: warning: 7 enumeration values not handled in switch: 'ENC_STATS_DTS', 'ENC_STATS_DTS_TIME', 'ENC_STATS_SAMPLE_NUM'... [-Wswitch]
+  504 |         switch (c->type) {
+      |                 ^~~~~~~
+fftools/ffmpeg_enc.c:504:17: note: add missing switch cases
+  504 |         switch (c->type) {
+      |                 ^
+  505 |         case ENC_STATS_LITERAL:         avio_write (io, c->str,     c->str_len);                    continue;
+  506 |         case ENC_STATS_FILE_IDX:        avio_printf(io, "%d",       ost->file_index);               continue;
+  507 |         case ENC_STATS_STREAM_IDX:      avio_printf(io, "%d",       ost->index);                    continue;
+  508 |         case ENC_STATS_TIMEBASE:        avio_printf(io, "%d/%d",    tb.num, tb.den);                continue;
+  509 |         case ENC_STATS_TIMEBASE_IN:     avio_printf(io, "%d/%d",    tbi.num, tbi.den);              continue;
+  510 |         case ENC_STATS_PTS:             avio_printf(io, "%"PRId64,  pts);                           continue;
+  511 |         case ENC_STATS_PTS_IN:          avio_printf(io, "%"PRId64,  ptsi);                          continue;
+  512 |         case ENC_STATS_PTS_TIME:        avio_printf(io, "%g",       pts * av_q2d(tb));              continue;
+  513 |         case ENC_STATS_PTS_TIME_IN:     avio_printf(io, "%g",       ptsi == INT64_MAX ?
+  514 |                                                                     INFINITY : ptsi * av_q2d(tbi)); continue;
+  515 |         case ENC_STATS_FRAME_NUM:       avio_printf(io, "%"PRIu64,  frame_num);                     continue;
+  516 |         case ENC_STATS_FRAME_NUM_IN:    avio_printf(io, "%"PRIu64,  fd ? fd->dec.frame_num : -1);   continue;
+  517 |         }
+5 warnings generated.
+[0;34mℹ️    Compiling fftools/ffmpeg_filter.c...[0m
+fftools/ffmpeg_filter.c:301:18: warning: assigning to 'int8_t *' (aka 'signed char *') from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  301 |     dst          = frame->data    [0];
+      |                  ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_filter.c:304:29: warning: passing 'int8_t *' (aka 'signed char *') to parameter of type 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  304 |         sub2video_copy_rect(dst, dst_linesize, frame->width, frame->height, sub->rects[i]);
+      |                             ^~~
+fftools/ffmpeg_filter.c:225:42: note: passing argument to parameter 'dst' here
+  225 | static void sub2video_copy_rect(uint8_t *dst, int dst_linesize, int w, int h,
+      |                                          ^
+fftools/ffmpeg_filter.c:681:13: warning: 5 enumeration values not handled in switch: 'AVMEDIA_TYPE_UNKNOWN', 'AVMEDIA_TYPE_DATA', 'AVMEDIA_TYPE_SUBTITLE'... [-Wswitch]
+  681 |     switch (ost->enc_ctx->codec_type) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_filter.c:681:13: note: add missing switch cases
+  681 |     switch (ost->enc_ctx->codec_type) {
+      |             ^
+  682 |     case AVMEDIA_TYPE_VIDEO:
+fftools/ffmpeg_filter.c:910:24: warning: assigning to 'uint8_t *' (aka 'unsigned char *') from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  910 |         ifp->linklabel = cur->name;
+      |                        ^ ~~~~~~~~~
+fftools/ffmpeg_filter.c:915:24: warning: assigning to 'uint8_t *' (aka 'unsigned char *') from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  915 |         ifilter->name  = describe_filter_link(fg, cur, 1);
+      |                        ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_filter.c:928:28: warning: assigning to 'uint8_t *' (aka 'unsigned char *') from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  928 |         ofilter->linklabel = cur->name;
+      |                            ^ ~~~~~~~~~
+fftools/ffmpeg_filter.c:933:28: warning: assigning to 'uint8_t *' (aka 'unsigned char *') from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  933 |         ofilter->name      = describe_filter_link(fg, cur, 0);
+      |                            ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_filter.c:1016:31: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1016 |         int file_idx = strtol(ifp->linklabel, &p, 0);
+      |                               ^~~~~~~~~~~~~~
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/_stdlib.h:186:26: note: passing argument to parameter '__str' here
+  186 | long     strtol(const char *__str, char *_LIBC_CSTR *__endptr, int __base);
+      |                             ^
+fftools/ffmpeg_filter.c:2365:13: warning: 5 enumeration values not handled in switch: 'AVMEDIA_TYPE_UNKNOWN', 'AVMEDIA_TYPE_DATA', 'AVMEDIA_TYPE_SUBTITLE'... [-Wswitch]
+ 2365 |     switch (ifp->type) {
+      |             ^~~~~~~~~
+fftools/ffmpeg_filter.c:2365:13: note: add missing switch cases
+ 2365 |     switch (ifp->type) {
+      |             ^
+ 2366 |     case AVMEDIA_TYPE_AUDIO:
+ 2367 |         need_reinit |= ifp->sample_rate    != frame->sample_rate ||
+ 2368 |                        av_channel_layout_compare(&ifp->ch_layout, &frame->ch_layout);
+ 2369 |         break;
+ 2370 |     case AVMEDIA_TYPE_VIDEO:
+ 2371 |         need_reinit |= ifp->width  != frame->width ||
+ 2372 |                        ifp->height != frame->height;
+ 2373 |         break;
+ 2374 |     }
+fftools/ffmpeg_filter.c:2383:12: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 2383 |     if (sd = av_frame_get_side_data(frame, AV_FRAME_DATA_DISPLAYMATRIX)) {
+      |         ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_filter.c:2383:12: note: place parentheses around the assignment to silence this warning
+ 2383 |     if (sd = av_frame_get_side_data(frame, AV_FRAME_DATA_DISPLAYMATRIX)) {
+      |            ^                                                           
+      |         (                                                              )
+fftools/ffmpeg_filter.c:2383:12: note: use '==' to turn this assignment into an equality comparison
+ 2383 |     if (sd = av_frame_get_side_data(frame, AV_FRAME_DATA_DISPLAYMATRIX)) {
+      |            ^
+      |            ==
+10 warnings generated.
+[0;34mℹ️    Compiling fftools/ffmpeg_hw.c...[0m
+[0;34mℹ️    Compiling fftools/ffmpeg_mux.c...[0m
+fftools/ffmpeg_mux.c:784:18: warning: passing 'uint8_t[16]' (aka 'unsigned char[16]') to parameter of type 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  784 |         snprintf(overhead, sizeof(overhead), "%f%%",
+      |                  ^~~~~~~~
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/secure/_stdio.h:60:29: note: expanded from macro 'snprintf'
+   60 |   __builtin___snprintf_chk (str, len, 0, __darwin_obsz(str), __VA_ARGS__)
+      |                             ^~~
+1 warning generated.
+[0;34mℹ️    Compiling fftools/ffmpeg_mux_init.c...[0m
+fftools/ffmpeg_mux_init.c:116:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  116 |     MATCH_PER_STREAM_OPT(codec_names, str, codec_name, s, ost->st);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:297:55: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+  297 |         { ENC_STATS_FRAME_NUM_IN,   "ni",       0, 0, 1         },
+      |                                                       ^
+fftools/ffmpeg_mux_init.c:299:55: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+  299 |         { ENC_STATS_TIMEBASE_IN,    "tbi",      0, 0, 1         },
+      |                                                       ^
+fftools/ffmpeg_mux_init.c:302:55: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+  302 |         { ENC_STATS_PTS_IN,         "ptsi",     0, 0, 1         },
+      |                                                       ^
+fftools/ffmpeg_mux_init.c:303:55: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+  303 |         { ENC_STATS_PTS_TIME_IN,    "ti",       0, 0, 1         },
+      |                                                       ^
+fftools/ffmpeg_mux_init.c:304:52: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+  304 |         { ENC_STATS_DTS,            "dts",      0, 1            },
+      |                                                    ^
+fftools/ffmpeg_mux_init.c:305:52: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+  305 |         { ENC_STATS_DTS_TIME,       "dt",       0, 1            },
+      |                                                    ^
+fftools/ffmpeg_mux_init.c:306:49: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+  306 |         { ENC_STATS_SAMPLE_NUM,     "sn",       1               },
+      |                                                 ^
+fftools/ffmpeg_mux_init.c:307:49: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+  307 |         { ENC_STATS_NB_SAMPLES,     "samp",     1               },
+      |                                                 ^
+fftools/ffmpeg_mux_init.c:308:52: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+  308 |         { ENC_STATS_PKT_SIZE,       "size",     0, 1            },
+      |                                                    ^
+fftools/ffmpeg_mux_init.c:309:52: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+  309 |         { ENC_STATS_BITRATE,        "br",       0, 1            },
+      |                                                    ^
+fftools/ffmpeg_mux_init.c:310:52: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+  310 |         { ENC_STATS_AVG_BITRATE,    "abr",      0, 1            },
+      |                                                    ^
+fftools/ffmpeg_mux_init.c:335:24: warning: assigning to 'uint8_t *' (aka 'unsigned char *') from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  335 |             c->str     = val;
+      |                        ^ ~~~
+fftools/ffmpeg_mux_init.c:450:5: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  450 |     MATCH_PER_STREAM_OPT(filter_scripts, str, filters_script, oc, ost->st);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:451:5: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  451 |     MATCH_PER_STREAM_OPT(filters,        str, filters,        oc, ost->st);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:599:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  599 |     MATCH_PER_STREAM_OPT(frame_rates, str, frame_rate, oc, st);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:605:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  605 |     MATCH_PER_STREAM_OPT(max_frame_rates, str, max_frame_rate, oc, st);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:616:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  616 |     MATCH_PER_STREAM_OPT(frame_aspect_ratios, str, frame_aspect_ratio, oc, st);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:637:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  637 |         MATCH_PER_STREAM_OPT(frame_sizes, str, frame_size, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:646:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  646 |         MATCH_PER_STREAM_OPT(frame_pix_fmts, str, frame_pix_fmt, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:658:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  658 |         MATCH_PER_STREAM_OPT(intra_matrices, str, intra_matrix, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:667:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  667 |         MATCH_PER_STREAM_OPT(chroma_intra_matrices, str, chroma_intra_matrix, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:677:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  677 |         MATCH_PER_STREAM_OPT(inter_matrices, str, inter_matrix, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:686:9: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  686 |         MATCH_PER_STREAM_OPT(rc_overrides, str, p, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:736:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  736 |         MATCH_PER_STREAM_OPT(passlogfiles, str, ost->logfile_prefix, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:790:9: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  790 |         MATCH_PER_STREAM_OPT(fps_mode, str, fps_mode, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:855:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  855 |         MATCH_PER_STREAM_OPT(audio_ch_layouts, str, layout, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:876:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  876 |         MATCH_PER_STREAM_OPT(sample_fmts, str, sample_fmt, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:885:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  885 |         MATCH_PER_STREAM_OPT(apad, str, ost->apad, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:948:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  948 |         MATCH_PER_STREAM_OPT(frame_sizes, str, frame_size, mux->fc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1073:13: warning: 5 enumeration values not handled in switch: 'AVMEDIA_TYPE_UNKNOWN', 'AVMEDIA_TYPE_DATA', 'AVMEDIA_TYPE_SUBTITLE'... [-Wswitch]
+ 1073 |     switch (par->codec_type) {
+      |             ^~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1073:13: note: add missing switch cases
+ 1073 |     switch (par->codec_type) {
+      |             ^
+fftools/ffmpeg_mux_init.c:1220:9: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1220 |         MATCH_PER_STREAM_OPT(presets, str, preset, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1253:9: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1253 |         MATCH_PER_STREAM_OPT(enc_stats_pre, str, enc_stats_pre, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1258:13: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1258 |             MATCH_PER_STREAM_OPT(enc_stats_pre_fmt, str, format, oc, st);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1265:9: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1265 |         MATCH_PER_STREAM_OPT(enc_stats_post, str, enc_stats_post, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1270:13: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1270 |             MATCH_PER_STREAM_OPT(enc_stats_post_fmt, str, format, oc, st);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1277:9: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1277 |         MATCH_PER_STREAM_OPT(mux_stats, str, mux_stats, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1282:13: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1282 |             MATCH_PER_STREAM_OPT(mux_stats_fmt, str, format, oc, st);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1289:9: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1289 |         MATCH_PER_STREAM_OPT(enc_time_bases, str, enc_time_base, oc, st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1330:5: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1330 |     MATCH_PER_STREAM_OPT(time_bases, str, time_base, oc, st);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1354:5: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1354 |     MATCH_PER_STREAM_OPT(bitstream_filters, str, bsfs, oc, st);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1363:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1363 |     MATCH_PER_STREAM_OPT(codec_tags, str, codec_tag, oc, st);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1409:13: warning: enumeration values 'AVMEDIA_TYPE_UNKNOWN', 'AVMEDIA_TYPE_DATA', and 'AVMEDIA_TYPE_NB' not handled in switch [-Wswitch]
+ 1409 |     switch (type) {
+      |             ^~~~
+fftools/ffmpeg_mux_init.c:1409:13: note: add missing switch cases
+ 1409 |     switch (type) {
+      |             ^
+ 1410 |     case AVMEDIA_TYPE_VIDEO:      ret = new_stream_video     (mux, o, ost); break;
+ 1411 |     case AVMEDIA_TYPE_AUDIO:      ret = new_stream_audio     (mux, o, ost); break;
+ 1412 |     case AVMEDIA_TYPE_SUBTITLE:   ret = new_stream_subtitle  (mux, o, ost); break;
+ 1413 |     case AVMEDIA_TYPE_ATTACHMENT: ret = new_stream_attachment(mux, o, ost); break;
+ 1414 |     }
+fftools/ffmpeg_mux_init.c:1569:5: warning: assigning to 'char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1569 |     MATCH_PER_TYPE_OPT(codec_names, str, subtitle_codec_name, oc, "s");
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:935:20: note: expanded from macro 'MATCH_PER_TYPE_OPT'
+  935 |             outvar = o->name[i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1641:29: warning: initializing 'const char *' with an expression of type 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1641 |                 const char *linklabel = fg->outputs[k]->linklabel;
+      |                             ^           ~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1956:43: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1956 |         ret = av_dict_parse_string(&dict, o->program[i].u.str, "=", ":",
+      |                                           ^~~~~~~~~~~~~~~~~~~
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/libavutil/dict.h:192:57: note: passing argument to parameter 'str' here
+  192 | int av_dict_parse_string(AVDictionary **pm, const char *str,
+      |                                                         ^
+fftools/ffmpeg_mux_init.c:1983:18: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 1983 |         while (e = av_dict_get(dict, "st", e, 0)) {
+      |                ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1983:18: note: place parentheses around the assignment to silence this warning
+ 1983 |         while (e = av_dict_get(dict, "st", e, 0)) {
+      |                  ^                              
+      |                (                                )
+fftools/ffmpeg_mux_init.c:1983:18: note: use '==' to turn this assignment into an equality comparison
+ 1983 |         while (e = av_dict_get(dict, "st", e, 0)) {
+      |                  ^
+      |                  ==
+fftools/ffmpeg_mux_init.c:1990:18: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 1990 |         while (e = av_dict_iterate(dict, e)) {
+      |                ~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:1990:18: note: place parentheses around the assignment to silence this warning
+ 1990 |         while (e = av_dict_iterate(dict, e)) {
+      |                  ^                         
+      |                (                           )
+fftools/ffmpeg_mux_init.c:1990:18: note: use '==' to turn this assignment into an equality comparison
+ 1990 |         while (e = av_dict_iterate(dict, e)) {
+      |                  ^
+      |                  ==
+fftools/ffmpeg_mux_init.c:2054:22: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 2054 |         val = strchr(o->metadata[i].u.str, '=');
+      |                      ^~~~~~~~~~~~~~~~~~~~
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/_string.h:88:37: note: passing argument to parameter '__s' here
+   88 | char *_LIBC_CSTR strchr(const char *__s, int __c);
+      |                                     ^
+fftools/ffmpeg_mux_init.c:2071:33: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 2071 |                     if (!strcmp(o->metadata[i].u.str, "rotate")) {
+      |                                 ^~~~~~~~~~~~~~~~~~~~
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/_string.h:89:25: note: passing argument to parameter '__s1' here
+   89 | int      strcmp(const char *__s1, const char *__s2);
+      |                             ^
+fftools/ffmpeg_mux_init.c:2086:64: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 2086 |                         av_dict_set(&oc->streams[j]->metadata, o->metadata[i].u.str, *val ? val : NULL, 0);
+      |                                                                ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/libavutil/dict.h:165:48: note: passing argument to parameter 'key' here
+  165 | int av_dict_set(AVDictionary **pm, const char *key, const char *value, int flags);
+      |                                                ^
+fftools/ffmpeg_mux_init.c:2116:28: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 2116 |             av_dict_set(m, o->metadata[i].u.str, *val ? val : NULL, 0);
+      |                            ^~~~~~~~~~~~~~~~~~~~
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ffmpeg-6.1.2/libavutil/dict.h:165:48: note: passing argument to parameter 'key' here
+  165 | int av_dict_set(AVDictionary **pm, const char *key, const char *value, int flags);
+      |                                                ^
+fftools/ffmpeg_mux_init.c:2266:36: warning: passing 'uint8_t *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 2266 |         int in_file_index = strtol(o->metadata_map[i].u.str, &p, 0);
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~~
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/_stdlib.h:186:26: note: passing argument to parameter '__str' here
+  186 | long     strtol(const char *__str, char *_LIBC_CSTR *__endptr, int __base);
+      |                             ^
+fftools/ffmpeg_mux_init.c:2351:9: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 2351 |         MATCH_PER_STREAM_OPT(disposition, str, dispositions[i], ctx, ost->st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_mux_init.c:2493:9: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 2493 |         MATCH_PER_STREAM_OPT(forced_key_frames, str, forced_keyframes, mux->fc, ost->st);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:919:20: note: expanded from macro 'MATCH_PER_STREAM_OPT'
+  919 |             outvar = o->name[_i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~~
+55 warnings generated.
+[0;34mℹ️    Compiling fftools/ffmpeg_opt.c...[0m
+fftools/ffmpeg_opt.c:241:89: warning: operator '?:' has lower precedence than '+'; '+' will be evaluated first [-Wparentheses]
+  241 |                 abs_start_seek = is->start_time + (ifile->start_time != AV_NOPTS_VALUE) ? ifile->start_time : 0;
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+fftools/ffmpeg_opt.c:241:89: note: place parentheses around the '+' expression to silence this warning
+  241 |                 abs_start_seek = is->start_time + (ifile->start_time != AV_NOPTS_VALUE) ? ifile->start_time : 0;
+      |                                                                                         ^
+      |                                  (                                                     )
+fftools/ffmpeg_opt.c:241:89: note: place parentheses around the '?:' expression to evaluate it first
+  241 |                 abs_start_seek = is->start_time + (ifile->start_time != AV_NOPTS_VALUE) ? ifile->start_time : 0;
+      |                                                                                         ^                      
+      |                                                   (                                                            )
+fftools/ffmpeg_opt.c:417:26: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+  417 |         if (allow_unused = strchr(map, '?'))
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_opt.c:417:26: note: place parentheses around the assignment to silence this warning
+  417 |         if (allow_unused = strchr(map, '?'))
+      |                          ^                 
+      |             (                              )
+fftools/ffmpeg_opt.c:417:26: note: use '==' to turn this assignment into an equality comparison
+  417 |         if (allow_unused = strchr(map, '?'))
+      |                          ^
+      |                          ==
+fftools/ffmpeg_opt.c:555:22: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+  555 |     if (allow_unused = strchr(mapchan, '?'))
+      |         ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg_opt.c:555:22: note: place parentheses around the assignment to silence this warning
+  555 |     if (allow_unused = strchr(mapchan, '?'))
+      |                      ^                     
+      |         (                                  )
+fftools/ffmpeg_opt.c:555:22: note: use '==' to turn this assignment into an equality comparison
+  555 |     if (allow_unused = strchr(mapchan, '?'))
+      |                      ^
+      |                      ==
+fftools/ffmpeg_opt.c:1021:5: warning: assigning to 'const char *' from 'uint8_t *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1021 |     MATCH_PER_TYPE_OPT(codec_names, str, codec_name, NULL, tmp_line);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/ffmpeg.h:935:20: note: expanded from macro 'MATCH_PER_TYPE_OPT'
+  935 |             outvar = o->name[i].u.type;\
+      |                    ^ ~~~~~~~~~~~~~~~~~
+4 warnings generated.
+[0;34mℹ️    Compiling fftools/objpool.c...[0m
+[0;34mℹ️    Compiling fftools/sync_queue.c...[0m
+[0;34mℹ️    Compiling fftools/thread_queue.c...[0m
+[0;34mℹ️    Compiling fftools/cmdutils.c...[0m
+fftools/cmdutils.c:147:18: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+  147 |     while (child = av_opt_child_class_iterate(class, &iter))
+      |            ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/cmdutils.c:147:18: note: place parentheses around the assignment to silence this warning
+  147 |     while (child = av_opt_child_class_iterate(class, &iter))
+      |                  ^                                         
+      |            (                                               )
+fftools/cmdutils.c:147:18: note: use '==' to turn this assignment into an equality comparison
+  147 |     while (child = av_opt_child_class_iterate(class, &iter))
+      |                  ^
+      |                  ==
+fftools/cmdutils.c:445:12: warning: assigning to 'const unsigned char *' from 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  445 |     for (p = a; *p; p++)
+      |            ^ ~
+fftools/cmdutils.c:454:12: warning: assigning to 'const unsigned char *' from 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  454 |     for (p = a; *p; p++) {
+      |            ^ ~
+fftools/cmdutils.c:940:13: warning: 4 enumeration values not handled in switch: 'AVMEDIA_TYPE_UNKNOWN', 'AVMEDIA_TYPE_DATA', 'AVMEDIA_TYPE_ATTACHMENT'... [-Wswitch]
+  940 |     switch (st->codecpar->codec_type) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~
+fftools/cmdutils.c:940:13: note: add missing switch cases
+  940 |     switch (st->codecpar->codec_type) {
+      |             ^
+  941 |     case AVMEDIA_TYPE_VIDEO:
+  942 |         prefix  = 'v';
+  943 |         flags  |= AV_OPT_FLAG_VIDEO_PARAM;
+  944 |         break;
+  945 |     case AVMEDIA_TYPE_AUDIO:
+  946 |         prefix  = 'a';
+  947 |         flags  |= AV_OPT_FLAG_AUDIO_PARAM;
+  948 |         break;
+  949 |     case AVMEDIA_TYPE_SUBTITLE:
+  950 |         prefix  = 's';
+  951 |         flags  |= AV_OPT_FLAG_SUBTITLE_PARAM;
+  952 |         break;
+  953 |     }
+fftools/cmdutils.c:955:14: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+  955 |     while (t = av_dict_iterate(opts, t)) {
+      |            ~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/cmdutils.c:955:14: note: place parentheses around the assignment to silence this warning
+  955 |     while (t = av_dict_iterate(opts, t)) {
+      |              ^                         
+      |            (                           )
+fftools/cmdutils.c:955:14: note: use '==' to turn this assignment into an equality comparison
+  955 |     while (t = av_dict_iterate(opts, t)) {
+      |              ^
+      |              ==
+5 warnings generated.
+[0;34mℹ️    Compiling fftools/opt_common.c...[0m
+fftools/opt_common.c:955:22: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+  955 |     for (i = 0; name = av_get_known_color_name(i, &rgb); i++)
+      |                 ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/opt_common.c:955:22: note: place parentheses around the assignment to silence this warning
+  955 |     for (i = 0; name = av_get_known_color_name(i, &rgb); i++)
+      |                      ^                                 
+      |                 (                                      )
+fftools/opt_common.c:955:22: note: use '==' to turn this assignment into an equality comparison
+  955 |     for (i = 0; name = av_get_known_color_name(i, &rgb); i++)
+      |                      ^
+      |                      ==
+fftools/opt_common.c:1017:22: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 1017 |     while (ch_layout = av_channel_layout_standard(&iter)) {
+      |            ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fftools/opt_common.c:1017:22: note: place parentheses around the assignment to silence this warning
+ 1017 |     while (ch_layout = av_channel_layout_standard(&iter)) {
+      |                      ^                                  
+      |            (                                            )
+fftools/opt_common.c:1017:22: note: use '==' to turn this assignment into an equality comparison
+ 1017 |     while (ch_layout = av_channel_layout_standard(&iter)) {
+      |                      ^
+      |                      ==
+2 warnings generated.
+[0;34mℹ️    Compiling fftools/fftools_stdio_redirect.c...[0m
+[0;32m✅ fftools built (14 source files)[0m
+[0;34mℹ️  Packaging individual .framework bundles + FFmpeg.framework...[0m
+[0;34mℹ️  Found: libavcodec.60.31.102.dylib[0m
+[0;34mℹ️  Found: libavformat.60.16.100.dylib[0m
+[0;34mℹ️  Found: libavutil.58.29.100.dylib[0m
+[0;34mℹ️  Found: libavfilter.9.12.100.dylib[0m
+[0;34mℹ️  Found: libswresample.4.12.100.dylib[0m
+[0;34mℹ️  Found: libswscale.7.5.100.dylib[0m
+[0;34mℹ️  Creating libavcodec.framework...[0m
+[0;32m✅ libavcodec.framework created[0m
+[0;34mℹ️  Creating libavformat.framework...[0m
+[0;32m✅ libavformat.framework created[0m
+[0;34mℹ️  Creating libavutil.framework...[0m
+[0;32m✅ libavutil.framework created[0m
+[0;34mℹ️  Creating libavfilter.framework...[0m
+[0;32m✅ libavfilter.framework created[0m
+[0;34mℹ️  Creating libswresample.framework...[0m
+[0;32m✅ libswresample.framework created[0m
+[0;34mℹ️  Creating libswscale.framework...[0m
+[0;32m✅ libswscale.framework created[0m
+[0;34mℹ️  Creating umbrella FFmpeg.framework (with ffmpeg_main)...[0m
+[0;34mℹ️  Copying headers...[0m
+[0;34mℹ️  Code signing FFmpeg.framework...[0m
+[0;32m✅ All frameworks packaged[0m
+[0;34mℹ️  Packaging .xcframework bundles...[0m
+[0;32m✅ FFmpeg.xcframework (1 platform(s))[0m
+[0;32m✅ libavcodec.xcframework (1 platform(s))[0m
+[0;32m✅ libavformat.xcframework (1 platform(s))[0m
+[0;32m✅ libavutil.xcframework (1 platform(s))[0m
+[0;32m✅ libavfilter.xcframework (1 platform(s))[0m
+[0;32m✅ libswresample.xcframework (1 platform(s))[0m
+[0;32m✅ libswscale.xcframework (1 platform(s))[0m
+
+============================================================
+[0;32m🎉 FFmpeg 6.1.2 iOS Framework Build Complete![0m
+============================================================
+
+Umbrella: /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/frameworks/FFmpeg.framework
+-rwxr-xr-x  1 runner  staff   300K Dec 10 02:35 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/frameworks/FFmpeg.framework/FFmpeg
+
+Individual frameworks:
+  [0;32m✅[0m libavcodec.framework  7.6M
+  [0;32m✅[0m libavformat.framework  1.8M
+  [0;32m✅[0m libavutil.framework  531K
+  [0;32m✅[0m libavfilter.framework  2.4M
+  [0;32m✅[0m libswresample.framework  119K
+  [0;32m✅[0m libswscale.framework  346K
+
+Architecture:
+/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/frameworks/FFmpeg.framework/FFmpeg: Mach-O 64-bit dynamically linked shared library arm64
+
+[0;32m✅ ffmpeg_main symbol found[0m
+
+============================================================

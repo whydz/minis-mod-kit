@@ -1,0 +1,455 @@
+
+## build/diagnostics/48456393343/integration-logs-52/brew.log
+131:   export CMAKE_PREFIX_PATH="/usr/local/opt/llvm"
+132: [34m==>[0m [1mlibarchive[0m
+133: libarchive is keg-only, which means it was not symlinked into /usr/local,
+134: because macOS already provides this software and installing another version in
+135: parallel can cause all kinds of trouble.
+136: 
+137: If you need to have libarchive first in your PATH, run:
+138:   echo 'export PATH="/usr/local/opt/libarchive/bin:$PATH"' >> /Users/runner/.bash_profile
+139: 
+140: For compilers to find libarchive you may need to set:
+141:   export LDFLAGS="-L/usr/local/opt/libarchive/lib"
+142:   export CPPFLAGS="-I/usr/local/opt/libarchive/include"
+143: 
+144: For pkgconf to find libarchive you may need to set:
+145:   export PKG_CONFIG_PATH="/usr/local/opt/libarchive/lib/pkgconfig"
+
+## build/diagnostics/48456393343/integration-logs-52/ffmpeg.log
+3842: 
+3843: Individual frameworks:
+3844:   [0;32m✅[0m libavcodec.framework  7.6M
+3845:   [0;32m✅[0m libavformat.framework  1.8M
+3846:   [0;32m✅[0m libavutil.framework  531K
+3847:   [0;32m✅[0m libavfilter.framework  2.4M
+3848:   [0;32m✅[0m libswresample.framework  119K
+3849:   [0;32m✅[0m libswscale.framework  346K
+3850: 
+3851: Architecture:
+3852: /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/frameworks/FFmpeg.framework/FFmpeg: Mach-O 64-bit dynamically linked shared library arm64
+3853: 
+3854: [0;32m✅ ffmpeg_main symbol found[0m
+3855: 
+3856: ============================================================
+
+## build/diagnostics/48456393343/integration-logs-52/gem.log
+1: WARNING:  You don't have /Users/runner/.local/share/gem/ruby/3.3.0/bin in your PATH,
+2: 	  gem executables (xcodeproj) will not run.
+3: Successfully installed xcodeproj-1.28.1
+4: 1 gem installed
+
+## build/diagnostics/48456393343/integration-logs-52/integration.log
+35: [*] 暂存到 upstream/src/ios/default_mount/ReverseBin
+36: [*] 二进制暂存 24 份
+37: [!] 模板编译失败（不阻断）：
+38: /Users/runner/work/minis-mod-kit/minis-mod-kit/kit/features/04-hook-compiler/src/Engine/FuckEngine.m:26:45: error: string literal must be prefixed by '@'
+39:    26 | static NSString *const kEngineSectionName = "__fuckeng_hk";
+40:       |                                             ^
+41:       |                                             @
+42: /Users/runner/work/minis-mod-kit/minis-mod-kit/kit/features/04-hook-compiler/src/Engine/FuckEngine.m:27:45: error: string literal must be prefixed by '@'
+43:    27 | static NSString *const kEngineSegmentName = "__DATA";
+44:       |                                             ^
+45:       |                                             @
+46: 2 errors generated.
+47: 
+48: 
+
+## build/diagnostics/48456393343/integration-logs-52/ish.log
+1147: -rw-r--r--  1 runner  staff    23K Dec 10 02:35 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/libs/libfakefs.a
+1148: -rw-r--r--  1 runner  staff   720B Dec 10 02:35 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/libs/libish_aot.a
+1149: -rw-r--r--  1 runner  staff   511K Dec 10 02:35 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/libs/libish_emu.a
+1150: -rw-r--r--  1 runner  staff   540K Dec 10 02:35 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/libs/libish.a
+1151: 
+1152: Headers:   /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/include/ish/
+1153: Resources: /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/resources/
+1154: 
+1155: To integrate with Xcode:
+1156:   1. Add libs/*.a to 'Link Binary With Libraries'
+1157:   2. Add include/ to 'Header Search Paths'
+1158:   3. Add resources/ to 'Copy Bundle Resources'
+1159:   4. Link with: libsqlite3.tbd
+1160: 
+1161: ============================================================
+
+## build/diagnostics/48456393343/integration-logs-52/lame.log
+96: checking for -force_load linker flag... yes
+97: checking for dlfcn.h... yes
+98: checking for objdir... .libs
+99: checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang supports -fno-rtti -fno-exceptions... yes
+100: checking for /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang option to produce PIC... -fno-common -DPIC
+101: checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang PIC flag -fno-common -DPIC works... yes
+102: checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang static flag -static works... no
+103: checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang supports -c -o file.o... yes
+104: checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang supports -c -o file.o... (cached) yes
+105: checking whether the /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang linker (/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld) supports shared libraries... yes
+
+## build/diagnostics/48456393343/integration-logs-52/librt-shim.log
+1: total 24
+2: drwxr-xr-x  4 runner  staff   128 Dec 10 02:28 .
+3: drwxr-xr-x  8 runner  staff   256 Dec 10 02:28 ..
+4: -rwxr-xr-x  1 runner  staff  4248 Dec 10 02:28 librt.dylib
+5: -rw-r--r--  1 runner  staff    34 Dec 10 02:28 rt.c
+6: librt shim OK
+
+## build/diagnostics/48456393343/integration-logs-52/meson/meson-log.txt
+23: Detecting linker via: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 -Wl,--version -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/lib` -> 1
+24: stderr:
+25: ld: unknown options: --version 
+26: clang: error: linker command failed with exit code 1 (use -v to see invocation)
+27: -----------
+28: -----------
+29: Detecting Apple linker via: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 -Wl,-v -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/lib` -> 0
+30: stderr:
+31: @(#)PROGRAM:ld PROJECT:ld-1167.5
+32: BUILD 01:44:07 Apr 30 2025
+72: Detecting linker via: `cc -Wl,--version` -> 1
+73: stderr:
+74: ld: unknown options: --version 
+75: clang: error: linker command failed with exit code 1 (use -v to see invocation)
+76: -----------
+77: -----------
+78: Detecting Apple linker via: `cc -Wl,-v` -> 0
+79: stderr:
+80: @(#)PROGRAM:ld PROJECT:ld-1167.5
+81: BUILD 01:44:07 Apr 30 2025
+182: stderr:
+183: ld: warning: -undefined dynamic_lookup is deprecated on iOS
+184: ld: library 'unicorn' not found
+185: clang: error: linker command failed with exit code 1 (use -v to see invocation)
+186: -----------
+187: Running compile:
+188: Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpaqoarp5r
+189: Code:
+190: 
+191:         #include <stddef.h>
+218:     3 |         #ifndef sizeof(void *)
+219:       |                       ^
+220:       |                       //
+221: /var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmpd8c4ju18/testfile.c:4:30: error: expected comma in macro parameter list
+222:     4 |         # define sizeof(void *) "MESON_GET_DEFINE_UNDEFINED_SENTINEL"
+223:       |                              ^
+224: 1 warning and 1 error generated.
+225: -----------
+226: Running compile:
+227: Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp2e01q82o
+272: -----------
+273: Command line: `/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -miphoneos-version-min=14.0 /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpd13x4ld3/testfile.c -o /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpd13x4ld3/output.obj -c -O0 -U_FORTIFY_SOURCE -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument` -> 1
+274: stderr:
+275: /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmpd13x4ld3/testfile.c:3:39: error: 'a' declared as an array with a negative size
+276:     3 |         int main(void) { static int a[1-2*!(sizeof(void *) > 15)]; a[0]=0; return 0; }
+277:       |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~
+278: 1 error generated.
+279: -----------
+280: Running compile:
+281: Working directory:  /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-ios/meson-private/tmp3mrzl_g7
+
+## build/diagnostics/48456393343/integration-logs-52/metal.log
+1: 2026-12-10 02:30:55.938 xcodebuild[7271:24756] Writing error result bundle to /var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/ResultBundle_2026-10-12_02-30-0055.xcresult
+2: xcodebuild: error: invalid option '-downloadComponent'
+3: 
+4: Usage: xcodebuild [-project <projectname>] [[-target <targetname>]...|-alltargets] [-configuration <configurationname>] [-arch <architecture>]... [-sdk [<sdkname>|<sdkpath>]] [-showBuildSettings [-json]] [<buildsetting>=<value>]... [<buildaction>]...
+5:        xcodebuild [-project <projectname>] -scheme <schemeName> [-destination <destinationspecifier>]... [-configuration <configurationname>] [-arch <architecture>]... [-sdk [<sdkname>|<sdkpath>]] [-showBuildSettings [-json]] [-showdestinations] [<buildsetting>=<value>]... [<buildaction>]...
+6:        xcodebuild -workspace <workspacename> -scheme <schemeName> [-destination <destinationspecifier>]... [-configuration <configurationname>] [-arch <architecture>]... [-sdk [<sdkname>|<sdkpath>]] [-showBuildSettings] [-showdestinations] [<buildsetting>=<value>]... [<buildaction>]...
+7:        xcodebuild -version [-sdk [<sdkfullpath>|<sdkname>] [-json] [<infoitem>] ]
+8:        xcodebuild -list [[-project <projectname>]|[-workspace <workspacename>]] [-json]
+
+## build/diagnostics/48456393343/integration-logs-52/package-features_03-host-access_reconstruction.log
+1: Building for debugging...
+2: [0/2] Write sources
+3: [1/2] Write swift-version--79AA4F9932D1E87A.txt
+4: [3/6] Compiling HostAccessKit HostAccessManager.swift
+5: [4/6] Compiling HostAccessKit HostFileAccess.swift
+6: [5/6] Emitting module HostAccessKit
+7: [6/6] Compiling HostAccessKit HostAccessSettingsView.swift
+8: Build complete! (21.34s)
+
+## build/diagnostics/48456393343/integration-logs-52/package-features_05-reverse-toolchain_reconstruction.log
+1: Building for debugging...
+2: [0/2] Write sources
+3: [1/2] Write swift-version--79AA4F9932D1E87A.txt
+4: [3/6] Compiling ReverseAnalysisKit AppCatalog.swift
+5: [4/6] Compiling ReverseAnalysisKit AnalysisViews.swift
+6: [5/6] Compiling ReverseAnalysisKit BinaryInspector.swift
+7: [6/6] Emitting module ReverseAnalysisKit
+8: [7/7] Compiling ReverseAnalysisKit ReverseTools.swift
+9: Build complete! (23.45s)
+
+## build/diagnostics/48456393343/integration-logs-52/package-features_07-persona-injection_reconstruction.log
+1: warning: 'reconstruction': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+2:     /Users/runner/work/minis-mod-kit/minis-mod-kit/kit/features/07-persona-injection/reconstruction/original-persona.json
+3: Building for debugging...
+4: [0/2] Write sources
+5: [1/2] Write swift-version--79AA4F9932D1E87A.txt
+6: [3/5] Compiling PersonaInjectionKit PersonaEngine.swift
+7: [4/5] Emitting module PersonaInjectionKit
+8: [5/5] Compiling PersonaInjectionKit PersonaViews.swift
+9: Build complete! (14.93s)
+
+## build/diagnostics/48456393343/integration-logs-52/package-features_15-github-connection.log
+1: Building for debugging...
+2: [0/2] Write sources
+3: [1/2] Write swift-version--79AA4F9932D1E87A.txt
+4: [3/6] Compiling GitHubConnectionKit GitHubTool.swift
+5: [4/6] Emitting module GitHubConnectionKit
+6: [5/6] Compiling GitHubConnectionKit GitHubSettingsView.swift
+7: [6/6] Compiling GitHubConnectionKit GitHubService.swift
+8: Build complete! (14.66s)
+
+## build/diagnostics/48456393343/integration-logs-52/package-features_16-terminal.log
+1: Building for debugging...
+2: [0/2] Write sources
+3: [1/2] Write swift-version--79AA4F9932D1E87A.txt
+4: [3/5] Emitting module TerminalFeatureKit
+5: [4/5] Compiling TerminalFeatureKit TerminalFeature.swift
+6: [5/5] Compiling TerminalFeatureKit TerminalViews.swift
+7: Build complete! (14.42s)
+
+## build/diagnostics/48456393343/integration-logs-52/package-features_17-context-window.log
+1: Building for debugging...
+2: [0/2] Write sources
+3: [1/2] Write swift-version--79AA4F9932D1E87A.txt
+4: [3/5] Compiling ContextWindowKit ContextWindow.swift
+5: [4/5] Emitting module ContextWindowKit
+6: [5/5] Compiling ContextWindowKit ContextLimitSettingsView.swift
+7: Build complete! (14.33s)
+
+## build/diagnostics/48456393343/integration-logs-52/patch-ios26.log
+1: iphoneos SDK: 18.5 (major 18)
+2:   intent dialogs: 4 interpolation(s) wrapped in String()
+3:   keep-alive: 4 edit(s), 0 symbol reference(s) left
+4:   alarm bridge: call site guarded with canImport(AlarmKit)
+5:   content view: body split into 8 chunks at [100, 225, 343, 417, 553, 653, 801]
+6: adapted 10 site(s) for the iOS 18 SDK
+
+## build/diagnostics/48456393343/integration-logs-52/patch-stat.txt
+16:  src/ios/MinisApp-Bridging-Header.h                 |    4 +
+17:  src/ios/MinisApp.swift                             |    3 +-
+18:  src/ios/Views/Alarms/AlarmListView.swift           |   15 +
+19:  .../Chat/AIChatView/AIChatView+InputPopups.swift   |    2 +-
+20:  .../Chat/AIChatView/Composer/ComposerSurface.swift |    4 +-
+21:  src/ios/Views/Chat/ChatMessageViews.swift          |    4 +-
+22:  src/ios/Views/Chat/ChatShareSelectionView.swift    |    2 +-
+23:  src/ios/Views/Chat/ToolLiveSheet.swift             |    2 +-
+24:  src/ios/Views/ContentView/ContentView+FAB.swift    |    5 +-
+25:  .../Views/ContentView/ContentView+Navigation.swift |    5 +
+26:  src/ios/Views/ContentView/ContentView.swift        | 1417 ++++++++++----------
+27:  .../ContentView/Sidebar/SidebarSurfaces.swift      |    4 +-
+28:  .../Support/MacOS27GlassWorkaround.swift           |    2 +-
+29:  src/ios/Views/Settings/SettingsSheet.swift         |    1 +
+30:  29 files changed, 826 insertions(+), 810 deletions(-)
+
+## build/diagnostics/48456393343/integration-logs-52/rclone.log
+110: go: downloading github.com/google/btree v1.1.3
+111: go: downloading filippo.io/edwards25519 v1.1.0
+112: go: downloading github.com/mattn/go-isatty v0.0.23
+113: go: downloading github.com/x448/float16 v0.8.4
+114: go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+115: go: downloading github.com/ebitengine/purego v0.10.1
+116: go: downloading github.com/clipperhouse/uax29/v2 v2.7.0
+117: go: downloading github.com/klauspost/cpuid/v2 v2.4.0
+118: go: downloading github.com/jcmturner/aescts/v2 v2.0.0
+119: go: downloading github.com/jcmturner/rpc/v2 v2.0.3
+120: go: downloading github.com/go-playground/locales v0.14.1
+121: go: downloading github.com/tklauser/go-sysconf v0.4.0
+122: ==> simulator
+123: ==> /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/frameworks/Rclone.xcframework
+124:     size: 108M
+
+## build/diagnostics/48456393343/integration-logs-52/reverse-rootfs.log
+32: Program ./check-cc-arm64.sh found: YES (/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/vdso/arm64/./check-cc-arm64.sh)
+33: Program tools/staticdefine.sh found: YES (/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/tools/staticdefine.sh)
+34: 
+35: meson.build:138:13: ERROR: File asbestos/guest-arm64/gadgets-x86_64/entry.S does not exist.
+36: 
+37: A full log can be found at /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-native/meson-logs/meson-log.txt
+38: ::group::==== CI platform detected, click here for meson-log.txt contents. ====
+39: Build started at 2026-12-10T02:37:53.794423
+40: Main binary: /Users/runner/work/_temp/bt/bin/python3.14
+41: Build Options: -Dbuildtype=release -Dlog= -Dkernel=ish -Dengine=asbestos -Dguest_arch=arm64
+61: Detecting linker via: `cc -Wl,--version -L/Users/runner/work/_temp/librt-shim -I/Users/runner/work/_temp/librt-shim` -> 1
+62: stderr:
+63: ld: unknown options: --version 
+64: clang: error: linker command failed with exit code 1 (use -v to see invocation)
+65: -----------
+66: -----------
+67: Detecting Apple linker via: `cc -Wl,-v -L/Users/runner/work/_temp/librt-shim -I/Users/runner/work/_temp/librt-shim` -> 0
+68: stderr:
+69: @(#)PROGRAM:ld PROJECT:ld-1167.5
+70: BUILD 01:44:07 Apr 30 2025
+113: Detecting linker via: `cc -Wl,--version -L/Users/runner/work/_temp/librt-shim -I/Users/runner/work/_temp/librt-shim` -> 1
+114: stderr:
+115: ld: unknown options: --version 
+116: clang: error: linker command failed with exit code 1 (use -v to see invocation)
+117: -----------
+118: -----------
+119: Detecting Apple linker via: `cc -Wl,-v -L/Users/runner/work/_temp/librt-shim -I/Users/runner/work/_temp/librt-shim` -> 0
+120: stderr:
+121: @(#)PROGRAM:ld PROJECT:ld-1167.5
+122: BUILD 01:44:07 Apr 30 2025
+193: 
+194: Program tools/staticdefine.sh found: YES (/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/tools/staticdefine.sh)
+195: 
+196: meson.build:138:13: ERROR: File asbestos/guest-arm64/gadgets-x86_64/entry.S does not exist.
+197: 
+198: ::endgroup::
+199: 
+200: Traceback (most recent call last):
+201:   File "/Users/runner/work/minis-mod-kit/minis-mod-kit/kit/build/prepare_reverse_tools.py", line 127, in <module>
+202:     main()
+203:     ~~~~^^
+204:   File "/Users/runner/work/minis-mod-kit/minis-mod-kit/kit/build/prepare_reverse_tools.py", line 87, in main
+205:     convert(upstream, args.input_tar.resolve())
+206:     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+213:   File "/usr/local/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+214:     raise CalledProcessError(retcode, process.args,
+215:                              output=stdout, stderr=stderr)
+216: subprocess.CalledProcessError: Command '['bash', '/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/.prepare_reverse_rootfs.sh']' returned non-zero exit status 1.
+
+## build/diagnostics/48456393343/integration-logs-52/rootfs-prefetch.log
+1: ==> trying https://dl-cdn.alpinelinux.org/alpine/v3.21/releases/aarch64/alpine-minirootfs-3.21.0-aarch64.tar.gz
+2: OK from https://dl-cdn.alpinelinux.org/alpine: 3.7M
+3: archive integrity OK
+
+## build/diagnostics/48456393343/integration-logs-52/rootfs.log
+31: Program ./check-cc-arm64.sh found: YES (/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/vdso/arm64/./check-cc-arm64.sh)
+32: Program tools/staticdefine.sh found: YES (/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/tools/staticdefine.sh)
+33: 
+34: meson.build:138:13: ERROR: File asbestos/guest-arm64/gadgets-x86_64/entry.S does not exist.
+35: 
+36: A full log can be found at /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/build-native/meson-logs/meson-log.txt
+37: ::group::==== CI platform detected, click here for meson-log.txt contents. ====
+38: Build started at 2026-12-10T02:35:39.481151
+39: Main binary: /Users/runner/work/_temp/bt/bin/python3.14
+40: Build Options: -Dbuildtype=release -Dlog= -Dkernel=ish -Dengine=asbestos -Dguest_arch=arm64
+60: Detecting linker via: `cc -Wl,--version -L/Users/runner/work/_temp/librt-shim -I/Users/runner/work/_temp/librt-shim` -> 1
+61: stderr:
+62: ld: unknown options: --version 
+63: clang: error: linker command failed with exit code 1 (use -v to see invocation)
+64: -----------
+65: -----------
+66: Detecting Apple linker via: `cc -Wl,-v -L/Users/runner/work/_temp/librt-shim -I/Users/runner/work/_temp/librt-shim` -> 0
+67: stderr:
+68: @(#)PROGRAM:ld PROJECT:ld-1167.5
+69: BUILD 01:44:07 Apr 30 2025
+112: Detecting linker via: `cc -Wl,--version -L/Users/runner/work/_temp/librt-shim -I/Users/runner/work/_temp/librt-shim` -> 1
+113: stderr:
+114: ld: unknown options: --version 
+115: clang: error: linker command failed with exit code 1 (use -v to see invocation)
+116: -----------
+117: -----------
+118: Detecting Apple linker via: `cc -Wl,-v -L/Users/runner/work/_temp/librt-shim -I/Users/runner/work/_temp/librt-shim` -> 0
+119: stderr:
+120: @(#)PROGRAM:ld PROJECT:ld-1167.5
+121: BUILD 01:44:07 Apr 30 2025
+192: 
+193: Program tools/staticdefine.sh found: YES (/Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/deps/ish/tools/staticdefine.sh)
+194: 
+195: meson.build:138:13: ERROR: File asbestos/guest-arm64/gadgets-x86_64/entry.S does not exist.
+196: 
+197: ::endgroup::
+198: 
+
+## build/diagnostics/48456393343/integration-logs-52/strip-glass.log
+1:   AIChatView+InputPopups.swift: 1
+2:   ComposerSurface.swift: 2
+3:   ChatMessageViews.swift: 2
+4:   ChatShareSelectionView.swift: 1
+5:   ToolLiveSheet.swift: 1
+6:   ContentView+FAB.swift: 1
+7:   SidebarSurfaces.swift: 2
+8:   MacOS27GlassWorkaround.swift: 1
+9: stripped 11 edits in 8 files
+
+## build/diagnostics/48456393343/integration-logs-52/upstream-sha.txt
+1: 1a71df0f381cefde80bf912b723de6f9831bc177
+
+## build/diagnostics/48456393343/integration-logs-52/xcodebuild.log
+mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/TextKit/SelectableMarkdownTextView+CellSizing.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/Attachments/Table/TableScrollView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/Media/MediaPreviewPresentation.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/TextKit/SelectableMarkdownTextView+BlockquoteBars.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/Attachments/Table/TableLayoutPlanning.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/TextKit/SelectableMarkdownTextView+AttachmentViews.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/Attachments/Table/TableCellViews.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/Bridge/SelectableMarkdownView+WatchdogProbe.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/TextKit/SelectableMarkdownTextView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/Attachments/Table/TableAttachment.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/Bridge/SelectableMarkdownView+Sizing.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/TextKit/MinisLayoutManager.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Markdown/Bridge/SelectableMarkdownView+FirstSeed.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Search/ChatSearchDebugRPC.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Cells/BridgedAssistantFooterV3.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Coordinator/MessageListV3Coordinator+FooterHeight.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Search/ChatSearchController.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Cells/BridgedAssistantBlockV3.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Coordinator/MessageListV3Coordinator+DecelDisplayLink.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/CollectionViewMessageListV3.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Support/QueuedCandidateSpacing.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Coordinator/MessageListV3Coordinator.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Coordinator/MessageListV3Coordinator+ToolFolding.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Support/MessageListV3HeightCache.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Coordinator/MessageListV3Coordinator+Bindings.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Coordinator/MessageListV3Coordinator+Streaming.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Support/ComposerShrinkAbsorption.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Coordinator/MessageListV3Coordinator+BridgeUpdates.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Coordinator/MessageListV3Coordinator+Snapshot.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Coordinator/MessageListV3Coordinator+CellConfiguration.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Coordinator/MessageListV3Coordinator+Setup.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/MessageList/CollectionViewMessageListV3/Sheets/RetryLogSheet.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Shared/AppLocalization.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Shared/Environment/ChatSessionIdEnvironment.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Shared/FontSettings.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/ICloudBackupManager.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Backup/ICloudBackupView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Shared/DeviceIdentity.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/CloudSyncEngine.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Session/SessionForkManager.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Settings/CloudSyncSettingsView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/SyncDirtyScanner.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/PortableRecord.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupFormat.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupRestoreJournal.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupSecretsImporter.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupOpenRouter.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Settings/BackupRestoreView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupDelivery.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupDestinations.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupActivityLock.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupKeepAlive.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/ModKitReverseTools.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/TerminalEmulator.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/4_ReverseTools.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/15_ContextWindow.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/ModKitLocalReceipt.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ANSIParser.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/1_HostFileAccess.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/12_TerminalFeature.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/ModKitContextGate.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/9_GitHubService.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/ModKitViews.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/TerminalKeyboardAccessory.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/6_AppCatalog.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/core_JailbreakRoot.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/ModKitNativeTerminal.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/TerminalCanvasView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/3_AnalysisViews.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/14_ContextLimitSettingsView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/ModKitIntegration.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/v00_08_StealthJS.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/0_HostAccessManager.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/11_GitHubSettingsView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/ModKitBundleLocator.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/8_PersonaViews.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/core_ToolError.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/ModKitShim.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/TerminalInputView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/5_BinaryInspector.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/TerminalBuffer.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/2_HostAccessSettingsView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/13_TerminalViews.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/ModKitInstalledCatalog.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/upstream_HookKit.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/10_GitHubTool.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/upstream_DynamicInjector.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/TerminalTypes.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/7_PersonaEngine.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/iSH/Terminal/ModKit/core_POSIXRunner.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupProgressReporter.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupZipWriter.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupTransferStatus.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Settings/BackupSkippedFilesView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupExportJournal.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupRescueIndex.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupRunController.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupHistory.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/Remote/RcloneBridge.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/Remote/RcloneBackendCatalog.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/Remote/RcloneChunkedUpload.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/Remote/RcloneRemoteStore.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Settings/BackupSettingsView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Settings/BackupAndRestoreView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Settings/RcloneAddServerView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Settings/BackupDestinationPicker.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Settings/BackupHistoryDetailView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Settings/BackupCategoryIcon.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Settings/BackupHUD.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Settings/BackupDestinationDetailView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupCrypto.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupSecrets.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupImporter.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupZipExtractor.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupImporter+Categories.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupPackageReader.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Debug/DebugRPCBackup.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupFileTreeExporter.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupExporter.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupBlobStore.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Backup/BackupJSONLWriter.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/Syncable.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/SyncableTypeRegistry.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/SyncTransport.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/LANTransport.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/SyncedTypes.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/SyncCore.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/SyncCoreHydrators.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/ForceSyncHelper.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/ICloudSharedZoneTransport.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/MigrationEngine.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/TombstoneManager.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/SyncV2Bootstrap.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/ChatStoreSyncHydrators.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Sync/V2/SessionFileChangeTracker.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Agent/Offload/OffloadPermissionManager.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/OffloadPermissionDialog.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Settings/OffloadPermissionSettingsView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/VoiceInputModels.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/VoiceProvider.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/VoiceProvider+Vendors.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/VoiceProvider+System.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/SystemVoiceCatalog.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/VoiceProviderFactory.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/VoiceProviderResolver.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/VoiceActivityDetector.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/VoiceOutputPlayer.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Voice/VoiceWaveformView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Voice/VoiceInputPanel.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/VoiceProviderTemplate.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Providers/GroupVoiceModelsView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Voice/InlineVoiceInputView.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Providers/GroupSlotPicker.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/VoiceLog.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Views/Chat/Voice/SpeechPlayerControl.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/AudioSessionCoordinator.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/upstream/src/ios/Providers/Voice/VoiceTextSanitizer.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/dd/Build/Intermediates.noindex/Minis.build/Release-iphoneos/Minis.build/DerivedSources/GeneratedAssetSymbols.swift /Users/runner/work/minis-mod-kit/minis-mod-kit/dd/Build/Intermediates.noindex/PrecompiledHeaders/MinisApp-Bridging-Header.pch (in target 'Minis' from project 'Minis')
+5462: 	Building project Minis with scheme Minis and configuration Release
+5463: (3 failures)
+
+## build/diagnostics/48456393343/reverse-tools-logs-52/pdg-smoke.txt
+13: INFO: Recovering local variables (afva@@@F)
+14: INFO: Type matching analysis for all functions (aaft)
+15: INFO: Propagate noreturn information (aanr)
+16: INFO: Integrate dwarf function information
+17: INFO: Use -AA or aaaa to perform additional experimental analysis
+18: INFO: Finding xrefs in noncode sections (e anal.in=io.maps.x; aav)
+19: WARN: Skipping aav because base address is zero. Use -B 0x800000 or aav0
+20: 
+21: int32_t dbg.reverse_probe(int32_t param_1)
+22: 
+23: {
+24:     //int reverse_probe(int x);
+25:     return param_1 + 0x2a;
+26: }
+27: 
+
+## build/diagnostics/48456393343/reverse-tools-logs-52/provenance.txt
+85: radare2-libs-5.9.8-r0
+86: readline-8.2.13-r0
+87: scanelf-1.3.8-r1
+88: sqlite-3.48.0-r4
+89: sqlite-libs-3.48.0-r4
+90: ssl_client-1.37.0-r8
+91: xxhash-dev-0.8.2-r2
+92: xz-5.8.5-r0
+93: xz-dev-5.8.5-r0
+94: xz-libs-5.8.5-r0
+95: zlib-1.4-r0
+96: zlib-dev-1.4-r0
+97: zstd-1.6.0-r1
+98: zstd-dev-1.6.0-r1
+99: zstd-libs-1.6.0-r1
+
+## build/diagnostics/48456393343/reverse-tools-logs-52/reverse-build.log
+623: (25/31) Purging mpc1 (1.3.1-r1)
+624: (26/31) Purging mpfr4 (4.2.1-r0)
+625: (27/31) Purging musl-dev (1.2.5-r12)
+626: (28/31) Purging pcre2 (10.43-r1)
+627: (29/31) Purging xxhash-dev (0.8.2-r2)
+628: (30/31) Purging gmp (6.3.0-r2)
+629: (31/31) Purging pkgconf (2.3.0-r0)
+630: Executing busybox-1.37.0-r8.trigger
+631: OK: 346 MiB in 63 packages
+632: WARNING: opening from cache https://dl-cdn.alpinelinux.org/alpine/v3.21/main: No such file or directory
+633: WARNING: opening from cache https://dl-cdn.alpinelinux.org/alpine/v3.21/community: No such file or directory
+634: + docker export -o /home/runner/work/minis-mod-kit/minis-mod-kit/guest-build/deps/.cache/reverse-u7rbgvgc/reverse-rootfs.tar 144dea8b28262e8fa085bb8448142ab63de6586bdcd25bf595478b6085c8b63f
+635: + docker cp 144dea8b28262e8fa085bb8448142ab63de6586bdcd25bf595478b6085c8b63f:/usr/share/reverse-tools/. /home/runner/work/minis-mod-kit/minis-mod-kit/logs
+636: + docker rm -f 144dea8b28262e8fa085bb8448142ab63de6586bdcd25bf595478b6085c8b63f
+637: 144dea8b28262e8fa085bb8448142ab63de6586bdcd25bf595478b6085c8b63f
+
+## build/diagnostics/48456393343/reverse-tools-logs-52/runtime-packages.txt
+49: py3-setuptools-pyc-70.3.0-r0
+50: pyc-3.12.16-r0
+51: python3-3.12.16-r0
+52: python3-pyc-3.12.16-r0
+53: python3-pycache-pyc0-3.12.16-r0
+54: radare2-5.9.8-r0
+55: radare2-libs-5.9.8-r0
+56: readline-8.2.13-r0
+57: scanelf-1.3.8-r1
+58: sqlite-3.48.0-r4
+59: sqlite-libs-3.48.0-r4
+60: ssl_client-1.37.0-r8
+61: xz-libs-5.8.5-r0
+62: zlib-1.4-r0
+63: zstd-libs-1.6.0-r1
+
+## build/diagnostics/48456393343/reverse-tools-logs-52/runtime-smoke.txt
+89: WARN: Relocs has not been applied. Please use `-e bin.relocs.apply=true` or `-e bin.cache=true` next time
+90: Usage:[33m pdg  # Native Ghidra decompiler plugin[0m
+91: | [37mpdg[33m           [32m# Decompile current function with the Ghidra decompiler[0m
+92: | [37mpdg*[33m          [32m# Decompiled code is returned to r2 as comment[0m
+93: | [37mpdga[33m          [32m# Side by side two column disasm and decompilation[0m
+94: | [37mpdgd[33m          [32m# Dump the debug XML Dump[0m
+95: | [37mpdgj[33m          [32m# Dump the current decompiled function as JSON[0m
+96: | [37mpdgo[33m          [32m# Decompile current function side by side with offsets[0m
+97: | [37mpdgp[33m          [32m# Switch to RAsm and RAnal plugins driven by SLEIGH from Ghidra[0m
+98: | [37mpdgs[33m          [32m# Display loaded Sleigh Languages (alias for pdgL)[0m
+99: | [37mpdgsd[33m N       [32m# Disassemble N instructions with Sleigh and print pcode[0m
+100: | [37mpdgss[33m         [32m# Display automatically matched Sleigh Language ID[0m
+101: | [37mpdgx[33m          [32m# Dump the XML of the current decompiled function[0m
+102: [32mEnvironment:[0m
+103: | [37m%SLEIGHHOME[33m   [32m# Path to ghidra sleigh directory (same as r2ghidra.sleighhome)[0m
